@@ -1,31 +1,78 @@
 ---
 paths:
-  - "src/gameplay/**"
+  - "Assets/GamePlay/**/Systems/**"
+  - "Assets/GamePlay/**/Model/**"
 ---
 
 # Gameplay Code Rules
 
-- ALL gameplay values MUST come from external config/data files, NEVER hardcoded
-- Use delta time for ALL time-dependent calculations (frame-rate independence)
-- NO direct references to UI code — use events/signals for cross-system communication
-- Every gameplay system must implement a clear interface
-- State machines must have explicit transition tables with documented states
-- Write unit tests for all gameplay logic — separate logic from presentation
-- Document which design doc each feature implements in code comments
-- No static singletons for game state — use dependency injection
+System 和 Model 层规范。
 
-## Examples
+## 核心原则
 
-**Correct** (data-driven):
+- 所有游戏数值**必须**从 Model/Config 获取，禁止硬编码
+- 使用 deltaTime 进行帧率无关的计算
+- System 间通信通过事件系统，禁止直接 require
+- 实现 MVC 架构：Model-View-System 分离
 
-```gdscript
-var damage: float = config.get_value("combat", "base_damage", 10.0)
-var speed: float = stats_resource.movement_speed * delta
+## 数据驱动
+
+```lua
+-- ✅ 正确：数据驱动
+local config = GetMod("GameConfig")
+local damage = config:GetValue("combat", "base_damage", 10)
+
+-- ❌ 错误：硬编码
+local damage = 25  -- 违反数据驱动原则
 ```
 
-**Incorrect** (hardcoded):
+## 帧率无关
 
-```gdscript
-var damage: float = 25.0   # VIOLATION: hardcoded gameplay value
-var speed: float = 5.0      # VIOLATION: not from config, not using delta
+```lua
+-- ✅ 正确：使用 deltaTime
+function MySystem:Update(deltaTime)
+    self._timer = self._timer + deltaTime
+    if self._timer > CFG.UPDATE_INTERVAL then
+        self._timer = 0
+        -- 执行逻辑
+    end
+end
+
+-- ❌ 错误：未使用 deltaTime
+function MySystem:Update()
+    self._timer = self._timer + 1  -- 帧率相关
+end
 ```
+
+## System 间通信
+
+```lua
+-- ✅ 正确：通过事件通信
+EvtMsgSystem:Emit("OnRequestDoSomething", data)
+
+-- ❌ 错误：直接调用其他 System
+local otherSystem = require("OtherSystem")
+otherSystem:DoSomething()
+```
+
+## IOC 容器
+
+```lua
+-- ✅ 正确：使用全局方法获取
+local system = GetSys("CoinSystem")
+local model = GetMod("CoinModel")
+
+-- ✅ 正确：在 __init 中注册
+function MySystem:__init()
+    BaseSystem.__init(self)  -- 必须调用父类
+    IOCContainer:RegisterSystem("MySystem", self)
+end
+```
+
+## MVC 分离
+
+| 层 | 职责 | 禁止 |
+|---|------|------|
+| Model | 存储数据、通知变化 | 直接调用 System/View |
+| View | 显示数据、用户交互 | 直接修改 Model |
+| System | 处理逻辑、修改 Model | 直接操作 UI |

@@ -1,242 +1,142 @@
-# Game Studio Agent Architecture -- Quick Start Guide
+# Game Studio Agent Architecture — Quick Start Guide
 
 ## What Is This?
 
-This is a complete Claude Code agent architecture for game development. It
-organizes 48 specialized AI agents into a studio hierarchy that mirrors
-real game development teams, with defined responsibilities, delegation
-rules, and coordination protocols. It includes engine-specialist agents
-for Godot, Unity, and Unreal — each with dedicated sub-specialists for
-major engine subsystems. All design agents and templates are grounded in
-established game design theory (MDA Framework, Self-Determination Theory,
-Flow State, Bartle Player Types). Use whichever engine set matches your project.
+这是一个专为抖音虚拟世界开发设计的 Claude Code agent 架构。它将 33 个专业化 AI agents 组织成一个类似真实游戏开发团队的层级结构，有明确的职责、委托规则和协调协议。所有设计 agents 和模板都基于成熟的游戏设计理论（MDA 框架、自我决定理论、心流状态、Bartle 玩家类型）。
 
 ## How to Use
 
 ### 1. Understand the Hierarchy
 
-There are three tiers of agents:
+有三个层级的 agents：
 
-- **Tier 1 (Opus)**: Directors who make high-level decisions
-  - `creative-director` -- vision and creative conflict resolution
-  - `technical-director` -- architecture and technology decisions
-  - `producer` -- scheduling, coordination, and risk management
+- **Tier 1 (Opus)**: 做出高层决策的总监
+  - `creative-director` — 愿景和创意冲突解决
+  - `technical-director` — 架构和技术决策
+  - `producer` — 排期、协调和风险管理
 
-- **Tier 2 (Sonnet)**: Department leads who own their domain
+- **Tier 2 (Sonnet)**: 拥有自己领域的部门主管
   - `game-designer`, `lead-programmer`, `art-director`, `audio-director`,
     `narrative-director`, `qa-lead`, `release-manager`, `localization-lead`
 
-- **Tier 3 (Sonnet/Haiku)**: Specialists who execute within their domain
-  - Designers, programmers, artists, writers, testers, engineers
+- **Tier 3 (Sonnet/Haiku)**: 在自己领域内执行的专家
+  - 设计师、程序员、艺术家、作家、测试人员、工程师
+
+- **Platform Specialists**: 平台专家
+  - `unity-specialist` — Unity 编辑器配置
+  - `douyin-vworld-specialist` — Lua/SDK/框架专家
 
 ### 2. Pick the Right Agent for the Job
 
-Ask yourself: "What department would handle this in a real studio?"
+问自己："在真实工作室中，哪个部门会处理这个？"
 
-| I need to... | Use this agent |
-|-------------|---------------|
-| Design a new mechanic | `game-designer` |
-| Write combat code | `gameplay-programmer` |
-| Create a shader | `technical-artist` |
-| Write dialogue | `writer` |
-| Plan the next sprint | `producer` |
-| Review code quality | `lead-programmer` |
-| Write test cases | `qa-tester` |
-| Design a level | `level-designer` |
-| Fix a performance problem | `performance-analyst` |
-| Set up CI/CD | `devops-engineer` |
-| Design a loot table | `economy-designer` |
-| Resolve a creative conflict | `creative-director` |
-| Make an architecture decision | `technical-director` |
-| Manage a release | `release-manager` |
-| Prepare strings for translation | `localization-lead` |
-| Test a mechanic idea quickly | `prototyper` |
-| Review code for security issues | `security-engineer` |
-| Check accessibility compliance | `accessibility-specialist` |
-| Get Unreal Engine advice | `unreal-specialist` |
-| Get Unity advice | `unity-specialist` |
-| Get Godot advice | `godot-specialist` |
-| Design GAS abilities/effects | `ue-gas-specialist` |
-| Define BP/C++ boundaries | `ue-blueprint-specialist` |
-| Implement UE replication | `ue-replication-specialist` |
-| Build UMG/CommonUI widgets | `ue-umg-specialist` |
-| Design DOTS/ECS architecture | `unity-dots-specialist` |
-| Write Unity shaders/VFX | `unity-shader-specialist` |
-| Manage Addressable assets | `unity-addressables-specialist` |
-| Build UI Toolkit/UGUI screens | `unity-ui-specialist` |
-| Write idiomatic GDScript | `godot-gdscript-specialist` |
-| Create Godot shaders | `godot-shader-specialist` |
-| Build GDExtension modules | `godot-gdextension-specialist` |
-| Plan live events and seasons | `live-ops-designer` |
-| Write patch notes for players | `community-manager` |
-| Brainstorm a new game idea | Use `/brainstorm` skill |
+| 我需要... | 使用这个 agent |
+|-----------|----------------|
+| 设计新机制 | `game-designer` |
+| 编写游戏代码 | `gameplay-programmer` |
+| 编写对话 | `writer` |
+| 计划下一个冲刺 | `producer` |
+| 审查代码质量 | `lead-programmer` |
+| 编写测试用例 | `qa-tester` |
+| 设计关卡 | `level-designer` |
+| 修复性能问题 | `performance-analyst` |
+| 设置 CI/CD | `devops-engineer` |
+| 设计掉落表 | `economy-designer` |
+| 解决创意冲突 | `creative-director` |
+| 做出架构决策 | `technical-director` |
+| 管理发布 | `release-manager` |
+| 准备翻译字符串 | `localization-lead` |
+| 快速测试机制想法 | `prototyper` |
+| 审查安全问题 | `security-engineer` |
+| 检查无障碍合规 | `accessibility-specialist` |
+| Unity 编辑器配置 | `unity-specialist` |
+| Lua/SDK/框架问题 | `douyin-vworld-specialist` |
+| 规划直播活动和赛季 | `live-ops-designer` |
+| 为玩家编写更新说明 | `community-manager` |
+| 头脑风暴游戏创意 | 使用 `/brainstorm` 技能 |
 
 ### 3. Use Slash Commands for Common Tasks
 
-| Command | What it does |
-|---------|-------------|
-| `/start` | First-time onboarding — asks where you are, guides you to the right workflow |
-| `/design-review` | Reviews a design document |
-| `/code-review` | Reviews code for quality and architecture |
-| `/playtest-report` | Creates or analyzes playtest feedback |
-| `/balance-check` | Analyzes game balance data |
-| `/sprint-plan` | Creates or updates sprint plans |
-| `/architecture-decision` | Creates an ADR |
-| `/asset-audit` | Audits assets for compliance |
-| `/milestone-review` | Reviews milestone progress |
-| `/onboard` | Generates onboarding docs for a role |
-| `/prototype` | Scaffolds a throwaway prototype |
-| `/release-checklist` | Validates pre-release checklist |
-| `/changelog` | Generates changelog from git history |
-| `/retrospective` | Runs sprint/milestone retrospective |
-| `/estimate` | Produces structured effort estimates |
-| `/hotfix` | Emergency fix with audit trail |
-| `/tech-debt` | Scan, track, and prioritize tech debt |
-| `/scope-check` | Detect scope creep against plan |
-| `/localize` | Localization scan, extract, validate |
-| `/perf-profile` | Performance profiling and bottleneck ID |
-| `/gate-check` | Validate phase readiness (PASS/CONCERNS/FAIL) |
-| `/project-stage-detect` | Analyze project state, detect stage, identify gaps |
-| `/reverse-document` | Generate design/architecture docs from existing code |
-| `/setup-engine` | Configure engine + version, populate reference docs |
-| `/map-systems` | Decompose concept into systems, map dependencies, guide per-system GDDs |
-| `/design-system` | Guided, section-by-section GDD authoring for a single game system |
-| `/team-combat` | Orchestrate full combat team pipeline |
-| `/team-narrative` | Orchestrate full narrative team pipeline |
-| `/team-ui` | Orchestrate full UI team pipeline |
-| `/team-release` | Orchestrate full release team pipeline |
-| `/team-polish` | Orchestrate full polish team pipeline |
-| `/team-audio` | Orchestrate full audio team pipeline |
-| `/team-level` | Orchestrate full level creation pipeline |
-| `/launch-checklist` | Complete launch readiness validation |
-| `/patch-notes` | Generate player-facing patch notes |
-| `/brainstorm` | Guided game concept ideation from scratch |
+| Command | 功能 |
+|---------|------|
+| `/douyin-vworld-dev` | 抖音虚拟世界开发（全局技能）|
+| `/start` | 首次上手引导 |
+| `/brainstorm` | 游戏创意头脑风暴 |
+| `/design-system` | 系统设计文档编写 |
+| `/design-review` | 设计文档审查 |
+| `/code-review` | 代码质量审查 |
+| `/sprint-plan` | 冲刺计划 |
+| `/map-systems` | 系统分解和依赖映射 |
+| `/prototype` | 搭建一次性原型 |
+| `/project-stage-detect` | 项目状态分析 |
 
-### 4. Use Templates for New Documents
+### 4. Follow the Coordination Rules
 
-Templates are in `.claude/docs/templates/`:
+1. 工作沿层级向下流动：总监 → 主管 → 专家
+2. 冲突沿层级向上升级
+3. 跨部门工作由 `producer` 协调
+4. Agents 不修改其领域外的文件（除非有委托）
+5. 所有决策都要文档化
 
-- `game-design-document.md` -- for new mechanics and systems
-- `architecture-decision-record.md` -- for technical decisions
-- `risk-register-entry.md` -- for new risks
-- `narrative-character-sheet.md` -- for new characters
-- `test-plan.md` -- for feature test plans
-- `sprint-plan.md` -- for sprint planning
-- `milestone-definition.md` -- for new milestones
-- `level-design-document.md` -- for new levels
-- `game-pillars.md` -- for core design pillars
-- `art-bible.md` -- for visual style reference
-- `technical-design-document.md` -- for per-system technical designs
-- `post-mortem.md` -- for project/milestone retrospectives
-- `sound-bible.md` -- for audio style reference
-- `release-checklist-template.md` -- for platform release checklists
-- `changelog-template.md` -- for player-facing patch notes
-- `release-notes.md` -- for player-facing release notes
-- `incident-response.md` -- for live incident response playbooks
-- `game-concept.md` -- for initial game concepts (MDA, SDT, Flow, Bartle)
-- `pitch-document.md` -- for pitching the game to stakeholders
-- `economy-model.md` -- for virtual economy design (sink/faucet model)
-- `faction-design.md` -- for faction identity, lore, and gameplay role
-- `systems-index.md` -- for systems decomposition and dependency mapping
-- `project-stage-report.md` -- for project stage detection output
-- `design-doc-from-implementation.md` -- for reverse-documenting existing code into GDDs
-- `architecture-doc-from-code.md` -- for reverse-documenting code into architecture docs
-- `concept-doc-from-prototype.md` -- for reverse-documenting prototypes into concept docs
+## First Steps for a Douyin Virtual World Project
 
-### 5. Follow the Coordination Rules
+### Path A: "我有一个游戏想法"
 
-1. Work flows down the hierarchy: Directors -> Leads -> Specialists
-2. Conflicts escalate up the hierarchy
-3. Cross-department work is coordinated by the `producer`
-4. Agents do not modify files outside their domain without delegation
-5. All decisions are documented
+1. **头脑风暴** — 使用 `/brainstorm` 或 `/douyin-vworld-dev` 全局技能
+2. **设计文档** — 委托给 `game-designer`，考虑"小火人"形象和平台约束
+3. **系统分解** — 运行 `/map-systems`
+4. **逐系统设计** — 运行 `/design-system [system-name]`
+5. **规划冲刺** — 运行 `/sprint-plan new`
+6. 开始开发
 
-## First Steps for a New Project
+### Path B: "我已有设计文档"
 
-**Don't know where to begin?** Run `/start`. It asks where you are and routes
-you to the right workflow. No assumptions about your game, engine, or experience level.
+1. **检查项目状态** — 运行 `/project-stage-detect`
+2. **验证阶段就绪** — 运行 `/gate-check`
+3. **规划冲刺** — 运行 `/sprint-plan new`
+4. 开始开发
 
-If you already know what you need, jump directly to the relevant path:
+### Path C: "我需要调试/修复问题"
 
-### Path A: "I have no idea what to build"
+1. **使用 `/douyin-vworld-dev`** 全局技能
+2. 描述问题，agent 会帮助分析并修复
 
-1. **Run `/start`** (or `/brainstorm open`) — guided creative exploration:
-   what excites you, what you've played, your constraints
-   - Generates 3 concepts, helps you pick one, defines core loop and pillars
-   - Produces a game concept document and recommends an engine
-2. **Set up the engine** — Run `/setup-engine` (uses the brainstorm recommendation)
-   - Configures CLAUDE.md, detects knowledge gaps, populates reference docs
-   - Creates `.claude/docs/technical-preferences.md` with naming conventions,
-     performance budgets, and engine-specific defaults
-   - If the engine version is newer than the LLM's training data, it fetches
-     current docs from the web so agents suggest correct APIs
-3. **Validate the concept** — Run `/design-review design/gdd/game-concept.md`
-4. **Decompose into systems** — Run `/map-systems` to map all systems and dependencies
-5. **Design each system** — Run `/design-system [system-name]` (or `/map-systems next`)
-   to write GDDs in dependency order
-6. **Test the core loop** — Run `/prototype [core-mechanic]`
-7. **Playtest it** — Run `/playtest-report` to validate the hypothesis
-8. **Plan the first sprint** — Run `/sprint-plan new`
-9. Start building
+## Platform Constraints
 
-### Path B: "I know what I want to build"
+设计游戏时，必须考虑以下平台约束：
 
-If you already have a game concept and engine choice:
+### 玩家形象
+- 所有玩家以"小火人"形象活动
+- 小火人由两个抖音用户合养
+- 设计需考虑可爱、社交属性
 
-1. **Set up the engine** — Run `/setup-engine [engine] [version]`
-   (e.g., `/setup-engine godot 4.6`) — also creates technical preferences
-2. **Write the Game Pillars** — delegate to `creative-director`
-3. **Decompose into systems** — Run `/map-systems` to enumerate systems and dependencies
-4. **Design each system** — Run `/design-system [system-name]` for GDDs in dependency order
-5. **Create the initial ADR** — Run `/architecture-decision`
-6. **Create the first milestone** in `production/milestones/`
-7. **Plan the first sprint** — Run `/sprint-plan new`
-8. Start building
+### 玩法设计
+- 多人在线互动为核心
+- 支持长时间沉浸体验、UGC玩法、自由探索
+- 触控操作
 
-### Path C: "I know the game but not the engine"
+### 技术约束
+- 仅使用 Lua 脚本
+- 网络同步使用平台 SDK
+- 禁止修改 SDK 和框架代码
 
-If you have a concept but don't know which engine fits:
-
-1. **Run `/setup-engine`** with no arguments — it will ask about your game's
-   needs (2D/3D, platforms, team size, language preferences) and recommend
-   an engine based on your answers
-2. Follow Path B from step 2 onward
-
-### Path D: "I have an existing project"
-
-If you have design docs, prototypes, or code already:
-
-1. **Run `/start`** (or `/project-stage-detect`) — analyzes what exists,
-   identifies gaps, and recommends next steps
-2. **Configure engine if needed** — Run `/setup-engine` if not yet configured
-3. **Validate phase readiness** — Run `/gate-check` to see where you stand
-4. **Plan the next sprint** — Run `/sprint-plan new`
+详细约束见 `docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md`。
 
 ## File Structure Reference
 
 ```
-CLAUDE.md                          -- Master config (read this first, ~60 lines)
+CLAUDE.md                          -- 主配置文件
 .claude/
-  settings.json                    -- Claude Code hooks and project settings
-  agents/                          -- 48 agent definitions (YAML frontmatter)
-  skills/                          -- 37 slash command definitions (YAML frontmatter)
-  hooks/                           -- 8 hook scripts (.sh) wired by settings.json
-  rules/                           -- 11 path-specific rule files
+  agents/                          -- 33 个 agent 定义
+  skills/                          -- 37 个技能定义
+  hooks/                           -- 8 个 hook 脚本
+  rules/                           -- 路径特定规则
   docs/
-    quick-start.md                 -- This file
-    technical-preferences.md       -- Project-specific standards (populated by /setup-engine)
-    coding-standards.md            -- Coding and design doc standards
-    coordination-rules.md          -- Agent coordination rules
-    context-management.md          -- Context budgets and compaction instructions
-    review-workflow.md             -- Review and sign-off process
-    directory-structure.md         -- Project directory layout
-    agent-roster.md                -- Full agent list with tiers
-    skills-reference.md            -- All slash commands
-    rules-reference.md             -- Path-specific rules
-    hooks-reference.md             -- Active hooks
-    agent-coordination-map.md      -- Full delegation and workflow map
-    setup-requirements.md          -- System prerequisites (Git Bash, jq, Python)
-    settings-local-template.md     -- Personal settings.local.json guide
-    hooks-reference/               -- Hook documentation and git hook examples
-    templates/                     -- 28 document templates
+    quick-start.md                 -- 本文件
+    technical-preferences.md       -- 项目特定标准
+    templates/                     -- 文档模板
+docs/
+  douyin-vworld-reference/         -- 抖音虚拟世界参考文档
+  collaborative-design-principle.md -- 协作设计原则
+Assets/GamePlay/                   -- 游戏代码目录（Lua 脚本）
 ```

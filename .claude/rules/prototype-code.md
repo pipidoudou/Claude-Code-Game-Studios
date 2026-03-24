@@ -1,40 +1,41 @@
 ---
 paths:
   - "prototypes/**"
+  - "Assets/GamePlay/**/Prototypes/**"
 ---
 
-# Prototype Code Standards (Relaxed)
+# Prototype Code Rules
 
-Prototypes are throwaway code for validating ideas. Standards are intentionally
-relaxed to maximize iteration speed. The goal is learning, not production quality.
+原型代码标准放宽，但必须遵守以下规则。
 
-## What's Allowed in Prototypes
-- Hardcoded values (no need for data-driven config)
-- Minimal or no doc comments
-- Simple architecture (no dependency injection required)
-- Singletons and global state
-- Copy-pasted code (no need for abstraction)
-- Debug output left in place
-- Placeholder art and audio
-- Quick-and-dirty solutions
+## 允许放宽
 
-## What's Still Required
-- Each prototype lives in its own subdirectory: `prototypes/[name]/`
-- Every prototype MUST have a `README.md` with:
-  - What hypothesis is being tested
-  - How to run the prototype
-  - Current status (in-progress / concluded)
-  - Findings (updated when prototype concludes)
-- No production code may reference or import from `prototypes/`
-- Prototypes must not modify files outside `prototypes/`
-- Prototypes must not be deployed or shipped
+- 硬编码数值（无需数据驱动）
+- 最少的文档注释
+- 简单架构（无需依赖注入）
+- 单例和全局状态
+- 复制粘贴代码
 
-## When a Prototype Succeeds
-If a prototype validates a concept and the feature moves to production:
-1. The prototype code is NOT migrated directly — it is rewritten to production standards
-2. The prototype `README.md` findings inform the production design document
-3. The prototype directory is preserved for reference but never extended
+## 必须遵守
 
-## Cleanup
-Concluded prototypes should be archived or deleted after findings are captured.
-Never let prototype code grow into production code through incremental "cleanup."
+- 每个原型在独立子目录：`prototypes/[name]/`
+- 必须有 `README.md` 包含：
+  - 测试假设
+  - 运行方式
+  - 当前状态（进行中/已结束）
+  - 结论（结束时更新）
+- 不引用生产代码
+- 不部署上线
+
+## 原型成功后
+
+如果原型验证成功并进入生产：
+
+1. 原型代码**不直接迁移**，按生产标准重写
+2. 原型 `README.md` 的结论指导生产设计文档
+3. 原型目录保留作为参考，不继续扩展
+
+## 清理
+
+已结束的原型应在结论记录后归档或删除。
+不要让原型代码通过"清理"演变成生产代码。

@@ -1,9 +1,36 @@
 ---
 name: brainstorm
-description: "Guided game concept ideation — from zero idea to a structured game concept document. Uses professional studio ideation techniques, player psychology frameworks, and structured creative exploration."
+description: "Guided game concept ideation — from zero idea to a structured game concept document. Uses professional studio ideation techniques, player psychology frameworks, and structured creative exploration. Optimized for Douyin Virtual World platform."
 argument-hint: "[genre or theme hint, or 'open' for fully open brainstorm]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, WebSearch, AskUserQuestion
+---
+
+## Platform Constraints (Douyin Virtual World)
+
+**此技能针对抖音虚拟世界平台优化。设计时必须考虑以下约束：**
+
+### 玩家形象
+- 所有玩家以"小火人"形象活动
+- 小火人由两个抖音用户合养
+- 设计需考虑可爱、社交属性
+
+### 玩法设计
+- **多人在线互动**为核心
+- 社交属性：合养、送礼、互动
+- 支持长时间沉浸体验、UGC玩法、自由探索
+- 触控操作：虚拟摇杆、点击、滑动
+
+### 视觉风格
+- 移动端友好：像素风、低多边形、卡通风格
+- 性能预算：移动端 30-60 FPS
+- 屏幕适配：竖屏/横屏兼容
+
+### 推荐玩法类型
+- ✅ 多人派对游戏、休闲竞技、合作闯关
+- ✅ 社交互动游戏、收集养成、小游戏合集
+- ⚠️ 不适合：单人深度剧情、复杂策略、大型开放世界
+
 ---
 
 When this skill is invoked:
@@ -58,8 +85,9 @@ conversationally (not as a checklist):
 **Practical constraints** (shape the sandbox before brainstorming):
 - Solo developer or team? What skills are available?
 - Timeline: weeks, months, or years?
-- Any platform constraints? (PC only? Mobile? Console?)
+- Platform: **抖音虚拟世界** (mobile-only, multiplayer-focused)
 - First game or experienced developer?
+- 熟悉 Lua 吗？（抖音虚拟世界使用 Lua 5.3）
 
 **Synthesize** the answers into a **Creative Brief** — a 3-5 sentence
 summary of the person's emotional goals, taste profile, and constraints.
@@ -177,14 +205,15 @@ who this game is actually for:
 
 Ground the concept in reality:
 
-- **Engine recommendation** (Godot / Unity / Unreal) with reasoning based
-  on concept needs, team expertise, and platform targets
-- **Art pipeline**: What's the art style and how labor-intensive is it?
+- **Platform**: 抖音虚拟世界 (Unity 2021.3.14f1 + Lua 5.3)
+- **Art pipeline**: What's the art style and how labor-intensive is it? (推荐：像素风、低多边形)
 - **Content scope**: Estimate level/area count, item count, gameplay hours
 - **MVP definition**: What's the absolute minimum build that tests "is the
   core loop fun?"
 - **Biggest risks**: Technical risks, design risks, market risks
 - **Scope tiers**: What's the full vision vs. what ships if time runs out?
+- **Multiplayer considerations**: How does the game leverage the platform's
+  social features (合养、送礼、互动)?
 
 ---
 
@@ -197,14 +226,14 @@ Ground the concept in reality:
 
 6. **Suggest next steps** (in this order — this is the professional studio
    pre-production pipeline):
-   - "Run `/setup-engine [engine] [version]` to configure the engine and populate version-aware reference docs"
+   - "使用全局技能 `/douyin-vworld-dev` 开始开发"
    - "Use `/design-review design/gdd/game-concept.md` to validate completeness"
    - "Discuss vision with the `creative-director` agent for pillar refinement"
    - "Decompose the concept into individual systems with `/map-systems` — maps dependencies, assigns priorities, and creates the systems index"
    - "Author per-system GDDs with `/design-system` — guided, section-by-section GDD writing"
-   - "Prototype the core loop with `/prototype [core-mechanic]`"
+   - "Prototype the core loop with `/prototype [core-mechanic]` (in Lua)"
    - "Playtest the prototype with `/playtest-report` to validate the hypothesis"
    - "If validated, plan the first sprint with `/sprint-plan new`"
 
 7. **Output a summary** with the chosen concept's elevator pitch, pillars,
-   primary player type, engine recommendation, biggest risk, and file path.
+   primary player type, biggest risk, and file path.

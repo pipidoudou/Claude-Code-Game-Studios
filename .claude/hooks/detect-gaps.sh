@@ -25,10 +25,18 @@ if [ -f "design/gdd/game-concept.md" ]; then
   FRESH_PROJECT=false
 fi
 
-# Check if source code exists
+# Check if source code exists (traditional engines or Lua)
 if [ -d "src" ]; then
   SRC_CHECK=$(find src -type f \( -name "*.gd" -o -name "*.cs" -o -name "*.cpp" -o -name "*.c" -o -name "*.h" -o -name "*.hpp" -o -name "*.rs" -o -name "*.py" -o -name "*.js" -o -name "*.ts" \) 2>/dev/null | head -1)
   if [ -n "$SRC_CHECK" ]; then
+    FRESH_PROJECT=false
+  fi
+fi
+
+# Check for Douyin Virtual World Lua scripts
+if [ -d "Assets/GamePlay" ]; then
+  LUA_CHECK=$(find Assets/GamePlay -type f -name "*.lua" 2>/dev/null | head -1)
+  if [ -n "$LUA_CHECK" ]; then
     FRESH_PROJECT=false
   fi
 fi
@@ -51,6 +59,17 @@ else
   SRC_FILES=0
 fi
 
+# Also count Lua files for Douyin Virtual World projects
+if [ -d "Assets/GamePlay" ]; then
+  LUA_FILES=$(find Assets/GamePlay -type f -name "*.lua" 2>/dev/null | wc -l)
+  LUA_FILES=$(echo "$LUA_FILES" | tr -d ' ')
+else
+  LUA_FILES=0
+fi
+
+# Total source files
+TOTAL_SRC_FILES=$((SRC_FILES + LUA_FILES))
+
 if [ -d "design/gdd" ]; then
   DESIGN_FILES=$(find design/gdd -type f -name "*.md" 2>/dev/null | wc -l)
 else
@@ -61,8 +80,8 @@ fi
 SRC_FILES=$(echo "$SRC_FILES" | tr -d ' ')
 DESIGN_FILES=$(echo "$DESIGN_FILES" | tr -d ' ')
 
-if [ "$SRC_FILES" -gt 50 ] && [ "$DESIGN_FILES" -lt 5 ]; then
-  echo "⚠️  GAP: Substantial codebase ($SRC_FILES source files) but sparse design docs ($DESIGN_FILES files)"
+if [ "$TOTAL_SRC_FILES" -gt 50 ] && [ "$DESIGN_FILES" -lt 5 ]; then
+  echo "⚠️  GAP: Substantial codebase ($TOTAL_SRC_FILES source files) but sparse design docs ($DESIGN_FILES files)"
   echo "    Suggested action: /reverse-document design src/[system]"
   echo "    Or run: /project-stage-detect to get full analysis"
 fi
@@ -139,10 +158,10 @@ if [ -d "src/gameplay" ]; then
 fi
 
 # --- Check 5: Production planning ---
-if [ "$SRC_FILES" -gt 100 ]; then
+if [ "$TOTAL_SRC_FILES" -gt 100 ]; then
   # For projects with substantial code, check for production planning
   if [ ! -d "production/sprints" ] && [ ! -d "production/milestones" ]; then
-    echo "⚠️  GAP: Large codebase ($SRC_FILES files) but no production planning found"
+    echo "⚠️  GAP: Large codebase ($TOTAL_SRC_FILES files) but no production planning found"
     echo "    Suggested action: /sprint-plan or create production/ directory"
   fi
 fi

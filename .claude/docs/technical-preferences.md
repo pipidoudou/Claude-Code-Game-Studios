@@ -1,48 +1,76 @@
 # Technical Preferences
 
-<!-- Populated by /setup-engine. Updated as the user makes decisions throughout development. -->
+<!-- Project-specific standards and conventions for Douyin Virtual World development. -->
 <!-- All agents reference this file for project-specific standards and conventions. -->
 
-## Engine & Language
+## Platform & Language
 
-- **Engine**: [TO BE CONFIGURED — run /setup-engine]
-- **Language**: [TO BE CONFIGURED]
-- **Rendering**: [TO BE CONFIGURED]
-- **Physics**: [TO BE CONFIGURED]
+- **Platform**: Douyin Virtual World (抖音虚拟世界)
+- **Language**: Lua 5.3
+- **Editor**: Unity 2021.3.14f1
+- **SDK**: DouyinVCreateSDK
+- **Framework**: DouyinGameplayLuaFramework
 
 ## Naming Conventions
 
-- **Classes**: [TO BE CONFIGURED]
-- **Variables**: [TO BE CONFIGURED]
-- **Signals/Events**: [TO BE CONFIGURED]
-- **Files**: [TO BE CONFIGURED]
-- **Scenes/Prefabs**: [TO BE CONFIGURED]
-- **Constants**: [TO BE CONFIGURED]
+### Lua Files
+- **Classes**: PascalCase (e.g., `PlayerManager.lua`, `CoinSystem.lua`)
+- **Variables**: camelCase (e.g., `local playerCount`, `local coinBalance`)
+- **Functions**: camelCase (e.g., `function self:getPlayerCount()`)
+- **Constants**: SCREAMING_SNAKE_CASE (e.g., `MAX_PLAYERS`, `DEFAULT_SPEED`)
+- **Private methods**: _camelCase (e.g., `function self:_internalMethod()`)
+
+### Unity Assets
+- **Prefabs**: PascalCase (e.g., `PlayerPrefab.prefab`)
+- **Scenes**: PascalCase (e.g., `MainMenu.unity`)
+- **Materials**: PascalCase (e.g., `GroundMaterial.mat`)
 
 ## Performance Budgets
 
-- **Target Framerate**: [TO BE CONFIGURED]
-- **Frame Budget**: [TO BE CONFIGURED]
-- **Draw Calls**: [TO BE CONFIGURED]
-- **Memory Ceiling**: [TO BE CONFIGURED]
+- **Target Framerate**: 30-60 FPS (mobile)
+- **Network Objects**: Minimize synchronized objects
+- **Memory**: Mobile-optimized
+- **Package Size**: Keep minimal
+
+## Project Structure
+
+```
+Assets/GamePlay/
+├── index.lua                         # Entry point (required)
+├── DouyinGameplayLuaFramework/       # Official framework (do not modify)
+└── YourGame/                         # Custom game modules
+    ├── Views/                        # View layer scripts
+    ├── Systems/                      # System layer scripts
+    ├── Model/                        # Data models
+    └── Prefabs/                      # Prefabs
+```
 
 ## Testing
 
-- **Framework**: [TO BE CONFIGURED]
-- **Minimum Coverage**: [TO BE CONFIGURED]
-- **Required Tests**: Balance formulas, gameplay systems, networking (if applicable)
+- **Framework**: Manual testing in Douyin Virtual World client
+- **Required Tests**: Gameplay logic, network sync, UI interactions
+- **Debug Tools**: Use SDK-provided debugging tools
 
 ## Forbidden Patterns
 
-<!-- Add patterns that should never appear in this project's codebase -->
-- [None configured yet — add as architectural decisions are made]
+- **Never** modify `DouyinGameplayLuaFramework/` code
+- **Never** use C# for game logic
+- **Never** use `actor.isLocal` for ownership check (use `self:HasOwnership()`)
+- **Never** listen to events in `Awake` (use `Start`)
+- **Never** put `index.lua` in subdirectory (must be in `Assets/GamePlay/`)
 
 ## Allowed Libraries / Addons
 
-<!-- Add approved third-party dependencies here -->
-- [None configured yet — add as dependencies are approved]
+- DouyinVCreateSDK (official)
+- DouyinGameplayLuaFramework (official)
+- Custom modules in `Assets/GamePlay/YourGame/`
 
 ## Architecture Decisions Log
 
 <!-- Quick reference linking to full ADRs in docs/architecture/ -->
 - [No ADRs yet — use /architecture-decision to create one]
+
+## Key References
+
+- Global Skill: `~/.claude/skills/douyin-vworld-dev/SKILL.md`
+- Platform Constraints: `docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md`

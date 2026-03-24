@@ -1,46 +1,56 @@
 ---
 paths:
-  - "assets/data/**"
+  - "Assets/GamePlay/**/Data/**"
+  - "Assets/GamePlay/**/Config/**"
 ---
 
 # Data File Rules
 
-- All JSON files must be valid JSON — broken JSON blocks the entire build pipeline
-- File naming: lowercase with underscores only, following `[system]_[name].json` pattern
-- Every data file must have a documented schema (either JSON Schema or documented in the corresponding design doc)
-- Numeric values must include comments or companion docs explaining what the numbers mean
-- Use consistent key naming: camelCase for keys within JSON files
-- No orphaned data entries — every entry must be referenced by code or another data file
-- Version data files when making breaking schema changes
-- Include sensible defaults for all optional fields
+配置数据规范。
 
-## Examples
+## 核心原则
 
-**Correct** naming and structure (`combat_enemies.json`):
+- 配置数据通过 Model 层管理
+- 使用 Lua table 格式返回配置
+- 命名规范：小写下划线，如 `game_config.lua`
+- 关键数值需有注释说明
 
-```json
-{
-  "goblin": {
-    "baseHealth": 50,
-    "baseDamage": 8,
-    "moveSpeed": 3.5,
-    "lootTable": "loot_goblin_common"
-  },
-  "goblin_chief": {
-    "baseHealth": 150,
-    "baseDamage": 20,
-    "moveSpeed": 2.8,
-    "lootTable": "loot_goblin_rare"
-  }
+## 示例
+
+```lua
+-- game_config.lua
+local GameConfig = {}
+
+GameConfig.COMBAT = {
+    BASE_DAMAGE = 10,           -- 基础伤害
+    CRITICAL_RATE = 0.2,        -- 暴击率 (20%)
+    CRITICAL_MULTIPLIER = 1.5,  -- 暴击倍率
 }
+
+GameConfig.PLAYER = {
+    MOVE_SPEED = 5.0,           -- 移动速度
+    JUMP_FORCE = 10.0,          -- 跳跃力度
+    MAX_HEALTH = 100,           -- 最大生命值
+}
+
+return GameConfig
 ```
 
-**Incorrect** (`EnemyData.json`):
+## 使用方式
 
-```json
-{
-  "Goblin": { "hp": 50 }
-}
+```lua
+-- ✅ 正确：通过 Model 获取配置
+local config = GetMod("GameConfig")
+local damage = config.COMBAT.BASE_DAMAGE
+
+-- ✅ 正确：提供默认值
+local speed = config.PLAYER.MOVE_SPEED or 5.0
 ```
 
-Violations: uppercase filename, uppercase key, no `[system]_[name]` pattern, missing required fields.
+## 命名规范
+
+| 类型 | 规范 | 示例 |
+|------|------|------|
+| 文件名 | 小写下划线 | `game_config.lua` |
+| 表名 | 大驼峰 | `GameConfig` |
+| 键名 | 大写下划线 | `BASE_DAMAGE` |

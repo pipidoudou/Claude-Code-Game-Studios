@@ -1,15 +1,77 @@
 ---
 paths:
-  - "src/ui/**"
+  - "Assets/GamePlay/**/Views/**"
 ---
 
-# UI Code Rules
+# UI Code Rules (抖音虚拟世界)
 
-- UI must NEVER own or directly modify game state — display only, use commands/events to request changes
-- All UI text must go through the localization system — no hardcoded user-facing strings
-- Support both keyboard/mouse AND gamepad input for all interactive elements
-- All animations must be skippable and respect user motion/accessibility preferences
-- UI sounds trigger through the audio event system, not directly
-- UI must never block the game thread
-- Scalable text and colorblind modes are mandatory, not optional
-- Test all screens at minimum and maximum supported resolutions
+View 层规范，适配移动端触控操作。
+
+## 核心原则
+
+- View 层**只负责显示**，**禁止**直接修改 Model 数据
+- 所有用户交互通过 System 层处理
+- View 通过事件监听 Model 变化更新显示
+
+## 移动端适配
+
+- 支持**触控操作**：点击、滑动、长按、拖拽
+- 按钮点击需有视觉/音效反馈
+- 适配竖屏和横屏布局
+- 避免遮挡小火人主要活动区域
+
+## 本地化
+
+- UI 文案通过本地化系统，禁止硬编码
+- 使用占位符支持变量替换
+
+## 示例
+
+```lua
+-- ✅ 正确：View 通过 System 修改数据
+function CoinView:Start()
+    self._listeners = {}
+    table.insert(self._listeners, EvtMsgSystem:On("OnCoinChanged", function(data)
+        self:UpdateDisplay(data)
+    end))
+end
+
+function CoinView:OnButtonClicked()
+    local system = GetSys("CoinSystem")
+    if system then
+        system:AddCoin(10)
+    end
+end
+
+-- ❌ 错误：View 直接修改 Model
+function CoinView:OnButtonClicked()
+    local model = GetMod("CoinModel")
+    model:SetCoin(100)  -- 违反 MVC 规范
+end
+```
+
+## 错误处理
+
+```lua
+-- ✅ 正确：获取 System 时检查 nil
+function MyView:OnButtonClicked()
+    local system = GetSys("CoinSystem")
+    if not system then
+        print("[ERROR] CoinSystem not found")
+        return
+    end
+    system:AddCoin(10)
+end
+```
+
+## 事件清理
+
+```lua
+function MyView:OnDestroy()
+    if self._listeners then
+        for _, listener in ipairs(self._listeners) do
+            EvtMsgSystem:Off(listener)
+        end
+    end
+end
+```

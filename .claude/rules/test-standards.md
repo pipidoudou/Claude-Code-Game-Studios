@@ -5,38 +5,46 @@ paths:
 
 # Test Standards
 
-- Test naming: `test_[system]_[scenario]_[expected_result]` pattern
-- Every test must have a clear arrange/act/assert structure
-- Unit tests must not depend on external state (filesystem, network, database)
-- Integration tests must clean up after themselves
-- Performance tests must specify acceptable thresholds and fail if exceeded
-- Test data must be defined in the test or in dedicated fixtures, never shared mutable state
-- Mock external dependencies — tests should be fast and deterministic
-- Every bug fix must have a regression test that would have caught the original bug
+测试规范。
 
-## Examples
+## 核心原则
 
-**Correct** (proper naming + Arrange/Act/Assert):
+- 测试命名：`test_[系统]_[场景]_[预期结果]`
+- 每个测试包含 Arrange/Act/Assert 结构
+- Bug 修复必须附带回归测试
 
-```gdscript
-func test_health_system_take_damage_reduces_health() -> void:
-    # Arrange
-    var health := HealthComponent.new()
-    health.max_health = 100
-    health.current_health = 100
+## 测试命名
 
-    # Act
-    health.take_damage(25)
+```lua
+-- ✅ 正确
+function test_coin_system_add_coin_increases_balance()
+    -- ...
+end
 
-    # Assert
-    assert_eq(health.current_health, 75)
+-- ❌ 错误
+function test1()
+    -- ...
+end
 ```
 
-**Incorrect**:
+## 结构
 
-```gdscript
-func test1() -> void:  # VIOLATION: no descriptive name
-    var h := HealthComponent.new()
-    h.take_damage(25)  # VIOLATION: no arrange step, no clear assert
-    assert_true(h.current_health < 100)  # VIOLATION: imprecise assertion
+```lua
+function test_coin_system_add_coin_increases_balance()
+    -- Arrange (准备)
+    local coinSystem = CoinSystem.New()
+    coinSystem:SetBalance(0)
+
+    -- Act (执行)
+    coinSystem:AddCoin(10)
+
+    -- Assert (断言)
+    assert(coinSystem:GetBalance() == 10, "Balance should be 10")
+end
 ```
+
+## 回归测试
+
+每个 Bug 修复必须附带一个测试，该测试：
+1. 重现原始 Bug
+2. 验证修复后通过

@@ -1,9 +1,36 @@
 ---
 name: prototype
-description: "Rapid prototyping workflow. Skips normal standards to quickly validate a game concept or mechanic. Produces throwaway code and a structured prototype report."
+description: "Rapid prototyping workflow. Skips normal standards to quickly validate a game concept or mechanic. Produces throwaway code and a structured prototype report. Optimized for Douyin Virtual World (Lua)."
 argument-hint: "[concept-description]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash
+---
+
+## Platform Context (Douyin Virtual World)
+
+**原型开发针对抖音虚拟世界平台：**
+
+- **语言**: Lua 5.3
+- **目录**: `Assets/GamePlay/Prototypes/[concept-name]/`
+- **框架**: 使用 `DouyinGameplayLuaFramework`
+
+### 原型 Lua 文件头
+
+```lua
+-- PROTOTYPE - NOT FOR PRODUCTION
+-- Question: [Core question being tested]
+-- Date: [Current date]
+```
+
+### 原型目录结构
+
+```
+Assets/GamePlay/Prototypes/
+└── [concept-name]/
+    ├── README.md       -- Prototype report
+    └── *.lua           -- Prototype scripts
+```
+
 ---
 
 When this skill is invoked:
@@ -12,23 +39,21 @@ When this skill is invoked:
    question this prototype must answer. If the concept is vague, state the
    question explicitly before proceeding.
 
-2. **Read CLAUDE.md** for project context and the current tech stack. Understand
-   what engine, language, and frameworks are in use so the prototype is built
-   with compatible tooling.
+2. **Read CLAUDE.md** for project context. Understand that this is a
+   Douyin Virtual World project using Lua 5.3 and the DouyinGameplayLuaFramework.
 
 3. **Create a prototype plan**: Define in 3-5 bullet points what the minimum
    viable prototype looks like. What is the core question? What is the absolute
    minimum code needed to answer it? What can be skipped?
 
-4. **Create the prototype directory**: `prototypes/[concept-name]/` where
-   `[concept-name]` is a short, kebab-case identifier derived from the concept.
+4. **Create the prototype directory**: `Assets/GamePlay/Prototypes/[concept-name]/`
+   where `[concept-name]` is a short, kebab-case identifier derived from the concept.
 
-5. **Implement the prototype** in the isolated directory. Every file must begin
-   with:
-   ```
-   // PROTOTYPE - NOT FOR PRODUCTION
-   // Question: [Core question being tested]
-   // Date: [Current date]
+5. **Implement the prototype** in Lua. Every file must begin with:
+   ```lua
+   -- PROTOTYPE - NOT FOR PRODUCTION
+   -- Question: [Core question being tested]
+   -- Date: [Current date]
    ```
    Standards are intentionally relaxed:
    - Hardcode values freely
@@ -37,11 +62,12 @@ When this skill is invoked:
    - Use the simplest approach that works
    - Copy code rather than importing from production
 
-6. **Test the concept**: Run the prototype. Observe behavior. Collect any
-   measurable data (frame times, interaction counts, feel assessments).
+6. **Test the concept**: Run the prototype in the Douyin Virtual World client.
+   Observe behavior. Collect any measurable data (frame times, interaction counts,
+   feel assessments).
 
 7. **Generate the Prototype Report** and save it to
-   `prototypes/[concept-name]/REPORT.md`:
+   `Assets/GamePlay/Prototypes/[concept-name]/README.md`:
 
 ```markdown
 ## Prototype Report: [Concept Name]
@@ -62,6 +88,12 @@ When this skill is invoked:
   200ms delay" not "felt bad"]
 - Player action counts: [if relevant]
 - Iteration count: [how many attempts to get it working]
+
+### Platform Notes
+[Any Douyin Virtual World specific observations]
+- Network sync behavior
+- Performance on mobile
+- "小火人" interaction feel
 
 ### Recommendation: [PROCEED / PIVOT / KILL]
 
@@ -86,7 +118,7 @@ When this skill is invoked:
 
 8. **Output a summary** to the user with: the core question, the result, and
    the recommendation. Link to the full report at
-   `prototypes/[concept-name]/REPORT.md`.
+   `Assets/GamePlay/Prototypes/[concept-name]/README.md`.
 
 ### Important Constraints
 
@@ -97,3 +129,4 @@ When this skill is invoked:
 - Total prototype effort should be timeboxed to 1-3 days equivalent of work
 - If the prototype scope starts growing, stop and reassess whether the
   question can be simplified
+- Reference the global skill `/douyin-vworld-dev` for SDK/API details

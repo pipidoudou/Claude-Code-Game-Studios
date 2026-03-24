@@ -1,41 +1,73 @@
 # Available Skills (Slash Commands)
 
+## Douyin Virtual World 开发
+
 | Command | Purpose |
 |---------|---------|
-| `/start` | First-time onboarding — asks where you are, then guides you to the right workflow |
-| `/design-review` | Review a game design document for completeness and consistency |
-| `/code-review` | Architectural code review for a file or changeset |
-| `/playtest-report` | Generate a structured playtest report template |
-| `/balance-check` | Analyze game balance data and flag outliers |
-| `/sprint-plan` | Generate or update a sprint plan |
-| `/bug-report` | Create a structured bug report |
-| `/architecture-decision` | Create an Architecture Decision Record (ADR) |
-| `/asset-audit` | Audit assets for naming, sizing, and pipeline compliance |
-| `/milestone-review` | Review milestone progress and generate status report |
-| `/onboard` | Generate onboarding context for a new contributor or agent |
-| `/prototype` | Scaffold a throwaway prototype to test a mechanic or technical approach |
-| `/release-checklist` | Generate and validate a pre-release checklist for the current build |
-| `/changelog` | Auto-generate changelog from git commits and sprint data |
-| `/retrospective` | Run a structured sprint or milestone retrospective |
-| `/estimate` | Produce a structured effort estimate with complexity and risk breakdown |
-| `/hotfix` | Emergency fix workflow with audit trail, bypassing normal sprint process |
-| `/tech-debt` | Scan, track, prioritize, and report on technical debt across the codebase |
-| `/scope-check` | Analyze feature or sprint scope against original plan, flag scope creep |
-| `/localize` | Localization workflow: scan for hardcoded strings, extract, validate translations |
-| `/perf-profile` | Structured performance profiling with bottleneck identification and recommendations |
-| `/project-stage-detect` | Automatically analyze project state, detect stage, identify gaps, and recommend next steps |
-| `/reverse-document` | Generate design or architecture documents from existing implementation (works backwards from code) |
-| `/team-combat` | Orchestrate combat team: game-designer + gameplay-programmer + ai-programmer + technical-artist + sound-designer + qa-tester |
-| `/team-narrative` | Orchestrate narrative team: narrative-director + writer + world-builder + level-designer |
-| `/team-ui` | Orchestrate UI team: ux-designer + ui-programmer + art-director |
-| `/team-release` | Orchestrate release team: release-manager + qa-lead + devops-engineer + producer |
-| `/team-polish` | Orchestrate polish team: performance-analyst + technical-artist + sound-designer + qa-tester |
-| `/team-audio` | Orchestrate audio team: audio-director + sound-designer + technical-artist + gameplay-programmer |
-| `/team-level` | Orchestrate level team: level-designer + narrative-director + world-builder + art-director + systems-designer + qa-tester |
-| `/launch-checklist` | Complete launch readiness validation across all departments |
-| `/patch-notes` | Generate player-facing patch notes from git history and internal data |
-| `/brainstorm` | Guided ideation using professional studio methods (MDA, SDT, Bartle, verb-first) |
-| `/gate-check` | Validate readiness to advance between development phases (PASS/CONCERNS/FAIL) |
-| `/map-systems` | Decompose game concept into systems, map dependencies, prioritize design order, guide per-system GDDs |
-| `/design-system` | Guided, section-by-section GDD authoring for a single game system with cross-referencing and incremental writing |
-| `/setup-engine` | Configure engine + version, detect knowledge gaps, populate version-aware reference docs |
+| `/douyin-vworld-dev` | 抖音虚拟世界开发（全局技能）— Lua 脚本、Unity 配置、SDK/API |
+
+## 设计与规划
+
+| Command | Purpose |
+|---------|---------|
+| `/start` | 首次上手 — 询问你的状态，引导到正确的工作流 |
+| `/brainstorm` | 游戏创意头脑风暴（使用 MDA、SDT、Bartle 等专业方法）|
+| `/map-systems` | 将游戏概念分解为系统，映射依赖关系，优先设计顺序 |
+| `/design-system` | 逐章节 GDD 编写，支持交叉引用和增量写作 |
+| `/design-review` | 审查游戏设计文档的完整性和一致性 |
+| `/code-review` | 文件或变更集的架构代码审查 |
+| `/architecture-decision` | 创建架构决策记录 (ADR) |
+
+## 制作管理
+
+| Command | Purpose |
+|---------|---------|
+| `/sprint-plan` | 生成或更新冲刺计划 |
+| `/milestone-review` | 审查里程碑进度并生成状态报告 |
+| `/estimate` | 生成结构化工作量估算，包含复杂度和风险分析 |
+| `/retrospective` | 运行结构化冲刺或里程碑回顾 |
+| `/scope-check` | 分析功能或冲刺范围与原计划的差异，标记范围蔓延 |
+| `/gate-check` | 验证开发阶段之间的推进就绪状态 (PASS/CONCERNS/FAIL) |
+| `/project-stage-detect` | 自动分析项目状态，检测阶段，识别差距，推荐下一步 |
+
+## 质量保证
+
+| Command | Purpose |
+|---------|---------|
+| `/bug-report` | 创建结构化缺陷报告 |
+| `/playtest-report` | 生成结构化试玩报告模板 |
+| `/balance-check` | 分析游戏平衡数据并标记异常值 |
+| `/tech-debt` | 扫描、跟踪、优先级排序和报告技术债务 |
+| `/perf-profile` | 结构化性能分析，识别瓶颈并提供优化建议 |
+| `/localize` | 本地化工作流：扫描硬编码字符串、提取、验证翻译 |
+
+## 发布管理
+
+| Command | Purpose |
+|---------|---------|
+| `/release-checklist` | 生成并验证当前构建的发布前检查清单 |
+| `/launch-checklist` | 跨部门完整发布就绪验证 |
+| `/changelog` | 从 git 提交和冲刺数据自动生成更新日志 |
+| `/patch-notes` | 从 git 历史和内部数据生成面向玩家的更新说明 |
+| `/hotfix` | 紧急修复工作流，带审计跟踪，绕过正常冲刺流程 |
+
+## 团队协调
+
+| Command | Purpose |
+|---------|---------|
+| `/team-combat` | 协调战斗团队：game-designer + gameplay-programmer + ai-programmer + sound-designer + qa-tester |
+| `/team-narrative` | 协调叙事团队：narrative-director + writer + world-builder + level-designer |
+| `/team-ui` | 协调 UI 团队：ux-designer + ui-programmer + art-director |
+| `/team-release` | 协调发布团队：release-manager + qa-lead + devops-engineer + producer |
+| `/team-polish` | 协调打磨团队：performance-analyst + sound-designer + qa-tester |
+| `/team-audio` | 协调音频团队：audio-director + sound-designer + gameplay-programmer |
+| `/team-level` | 协调关卡团队：level-designer + narrative-director + world-builder + art-director + systems-designer + qa-tester |
+
+## 其他
+
+| Command | Purpose |
+|---------|---------|
+| `/onboard` | 为新贡献者或 agent 生成上下文引导 |
+| `/prototype` | 搭建一次性原型以测试机制或技术方案 |
+| `/asset-audit` | 审计资产命名、大小和流水线合规性 |
+| `/reverse-document` | 从现有实现生成设计或架构文档（从代码逆向）|

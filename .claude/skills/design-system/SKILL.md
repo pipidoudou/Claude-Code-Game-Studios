@@ -1,9 +1,29 @@
 ---
 name: design-system
-description: "Guided, section-by-section GDD authoring for a single game system. Gathers context from existing docs, walks through each required section collaboratively, cross-references dependencies, and writes incrementally to file."
+description: "Guided, section-by-section GDD authoring for a single game system. Gathers context from existing docs, walks through each required section collaboratively, cross-references dependencies, and writes incrementally to file. Optimized for Douyin Virtual World platform."
 argument-hint: "<system-name> (e.g., 'combat-system', 'inventory', 'dialogue')"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion, TodoWrite
+---
+
+## Platform Constraints (Douyin Virtual World)
+
+**设计系统时需考虑抖音虚拟世界平台约束：**
+
+### 玩家形象
+- 所有玩家以"小火人"形象活动
+- 设计交互时考虑小火人的可爱、社交属性
+
+### 技术约束
+- 实现使用 Lua 5.3 脚本
+- 网络同步使用平台 SDK
+- 参考全局技能 `/douyin-vworld-dev` 获取 SDK/API 细节
+
+### 设计约束
+- 多人在线互动为核心
+- 支持长时间沉浸体验、UGC玩法、自由探索
+- 移动端触控操作
+
 ---
 
 When this skill is invoked:
