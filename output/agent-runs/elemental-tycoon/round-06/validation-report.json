@@ -1,0 +1,156 @@
+{
+  "report_id": "elemental-tycoon.round-06.validation",
+  "feature": "Elemental Tycoon",
+  "phase": "round-06",
+  "round": "round-06",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-06/task-pack.json",
+  "summary": {
+    "status": "pass",
+    "blocking_count": 0,
+    "non_blocking_count": 1,
+    "passed_count": 5,
+    "notes": [
+      "round-06 已把 ET_RefineryPad_A 接成第二经营节点。",
+      "最终 live playtest 已确认精炼台可正常触发激活。"
+    ]
+  },
+  "root_cause": {
+    "level": "unity_config",
+    "judgement": "round-06 的主要真实阻断落在 ET_RefineryPad_A 的 prefab 交互壳，而不是 Lua 业务逻辑。",
+    "preconditions_checked": [
+      "ET_RefineryPad_A 已进入运行态并能输出 RefineryPadView 日志",
+      "BuildPadSystem 已能发出 state=available",
+      "稳定版已验证精炼台可正常触发激活"
+    ],
+    "why_not_lower_level": [
+      "本轮没有完成单变量回退实验，无法把根因收敛到唯一单字段。",
+      "当前最稳结论是 prefab 壳组态被修正后，触发链恢复。"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "elemental-tycoon.round-06.scope-frame",
+      "kind": "manual",
+      "target": "producer scope frame",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "round-06 scope frame 已明确本轮只接第二经营节点 ET_RefineryPad_A。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r6.scope-decision"
+      ],
+      "related_contract_sections": [
+        "Scene Contract",
+        "First-Round Gameplay Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.round-06.refinery-wiring",
+      "kind": "mcp_readback",
+      "target": "ET_RefineryPad_A runtime wiring",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "精炼台最终稳定版已具备 DouyinScript、DouyinNetworkGuid、Rigidbody、root trigger 和 child SolidCollider。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r6.refinery-wiring"
+      ],
+      "related_contract_sections": [
+        "Interactive Prefab Shell Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.round-06.refinery-unlock",
+      "kind": "manual",
+      "target": "refinery unlock state",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "主采集器升到 Lv2 后，精炼台能够进入待激活状态。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r6.second-node-loop",
+        "et.r6.refinery-wiring"
+      ],
+      "related_contract_sections": [
+        "First-Round Gameplay Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.round-06.refinery-activation",
+      "kind": "manual",
+      "target": "refinery activation trigger",
+      "status": "pass",
+      "blocking": true,
+      "evidence": [
+        "最终 live playtest 结论为“这次一切正常，精炼台正常触发激活”。",
+        "稳定日志文件：/Users/tiger/Downloads/ProximaLog_2026-04-03_03-46-30.log"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r6.second-node-loop",
+        "et.r6.refinery-wiring"
+      ],
+      "related_contract_sections": [
+        "Interactive Prefab Shell Contract",
+        "First-Round Gameplay Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.round-06.shell-debug-knowledge",
+      "kind": "manual",
+      "target": "interaction shell root cause capture",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "本轮问题已沉淀为 prefab 交互壳知识和规则，而不是留在对话中。",
+        "已新增 interaction shell / debug versioning / runtime rule 文档。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r6.refinery-wiring"
+      ],
+      "related_contract_sections": [
+        "Interactive Prefab Shell Contract"
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "elemental-tycoon.round-06.root-cause-not-single-field",
+      "severity": "low",
+      "kind": "validation_gap",
+      "description": "本轮已恢复第二经营节点，但仍未通过单变量回退实验把 prefab 壳问题压缩到唯一字段。",
+      "source": "manual",
+      "root_cause_level": "validation_gap",
+      "violated_rules": [
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "related_task_ids": [
+        "et.r6.refinery-wiring"
+      ],
+      "related_targets": [
+        "ET_RefineryPad_A"
+      ],
+      "blocking": false
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "elemental-tycoon.round-07.scope-decision",
+      "owner_role": "producer",
+      "goal": "决定双节点经营基线之后的下一个最小切片，优先在新成长选择与新挑战反馈之间二选一。",
+      "source_root_cause_level": "validation_gap",
+      "source_rules": [
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "root_cause_applied": true
+    }
+  ]
+}

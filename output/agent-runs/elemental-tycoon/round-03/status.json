@@ -1,0 +1,28 @@
+{
+  "feature": "elemental-tycoon",
+  "round": "round-03",
+  "status": "in_progress",
+  "pre_execution_gate": "passed",
+  "pre_reconciliation_gate": "passed",
+  "dispatch": {
+    "ui-art": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "qa-tester": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "review-checker": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "orchestrator": {
+      "delivery_status": "in_progress",
+      "capability_status": "verified"
+    }
+  },
+  "next_action": "No ready tasks found; inspect runtime state for blockers",
+  "artifact_health_gate": "passed",
+  "project_rule_gate": "passed"
+}
