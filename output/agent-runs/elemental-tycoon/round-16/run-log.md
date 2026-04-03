@@ -40,16 +40,23 @@
 - first-pass rule result: `partial`
 - blocker count: `0`
 
-## Pending QA
+## Runtime Fix & QA Update 2026-04-04
 
-- waiting for user runtime validation:
-  - probe text visibility
-  - `N` / `T` key behavior
-  - no main-path regression
+- runtime issue observed: `Owner:true` but `T` showed `syncTick missing`
+- root cause: `ET_NetSyncProbe` had `DouyinScript.IsNetworked=false` in runtime state
+- fix applied: set `IsNetworked=true`, saved scene, refreshed assets
+- probe script enhanced:
+  - `T` failure reason split (`no ownership` / `syncTick missing` / `sync api unavailable`)
+  - ownership debug controls added:
+    - `1` force owner true (debug override)
+    - `2` force owner false (debug override)
+    - `0` owner auto(real)
+    - `O` request ownership
+- user runtime validation result: `正常了，符合预期`
 
 ## Reconciliation Snapshot
 
-- decision: `await_runtime_validation`
-- pattern_promoted: `false`
-- next_module_dispatch_ready: `false`
-- next_action: `User runtime validation for round-16 netspawn sync probe`
+- decision: `advance_module`
+- pattern_promoted: `true`
+- next_module_dispatch_ready: `true`
+- next_action: `Ready for next module dispatch (et.r17)`

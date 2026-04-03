@@ -22,29 +22,30 @@
     "status": "partial",
     "notes": [
       "首次生成已前置 settled/ownership guard 并落地 net probe 脚本。",
-      "运行态按键行为与文本状态仍待用户 playtest 确认。"
+      "运行态发现 IsNetworked=false 导致 syncTick missing，已在同轮修复并复测通过。"
     ]
   },
   "repeat_violation_from_previous_modules": [],
   "summary": {
-    "status": "concerns",
+    "status": "pass",
     "blocking_count": 0,
-    "non_blocking_count": 1,
-    "passed_count": 4,
+    "non_blocking_count": 0,
+    "passed_count": 5,
     "notes": [
-      "工程侧 net probe 已接入，当前等待运行态确认收口。"
+      "NetSyncProbe 运行态验证通过，N/T/O/1/2/0 调试路径符合预期。"
     ]
   },
   "root_cause": {
-    "level": "validation_gap",
-    "judgement": "当前缺口来自运行态验证未回写，不是规则命中缺失。",
+    "level": "integration_mismatch",
+    "judgement": "运行态问题来自对象网络化属性与脚本预期不一致，修复后规则命中通过。",
     "preconditions_checked": [
       "ET_NetSyncProbe 已存在并挂载 DouyinScript",
       "ScriptAsset 已指向 NetSyncProbeView.lua",
-      "IsNetworked=true 且脚本含 settled/ownership guard"
+      "IsNetworked=true 且脚本含 settled/ownership guard",
+      "T 键失败原因已细化（ownership / syncTick / sync api）"
     ],
     "why_not_lower_level": [
-      "MCP 回读已确认关键配置在场"
+      "问题不在官方规则映射缺失，而是运行集成状态漂移"
     ]
   },
   "checks": [
@@ -108,15 +109,14 @@
       "check_id": "et.r16.net.runtime-probe-playtest",
       "kind": "manual",
       "target": "runtime probe text and key interaction",
-      "status": "warn",
+      "status": "pass",
       "blocking": false,
       "evidence": [
-        "尚未收到用户运行态回写",
-        "需确认 N/T 按键路径在运行时表现符合预期"
+        "用户回写：运行结果符合预期",
+        "已验证 Owner:true/false 手动切换与 T 写入分支",
+        "修复 IsNetworked=false 后 syncTick 可正常写入"
       ],
-      "violated_rules": [
-        "DVR-RULE-NET-001"
-      ],
+      "violated_rules": [],
       "related_task_ids": [
         "et.r16.netspawn-sync.qa-runtime"
       ],
@@ -125,36 +125,6 @@
       ]
     }
   ],
-  "deviations": [
-    {
-      "deviation_id": "et.r16.dev.runtime-validation-pending",
-      "severity": "medium",
-      "kind": "validation_gap",
-      "description": "NetSyncProbe 运行态表现尚未由用户验证回写。",
-      "source": "manual",
-      "root_cause_level": "validation_gap",
-      "violated_rules": [
-        "DVR-RULE-NET-001"
-      ],
-      "related_task_ids": [
-        "et.r16.netspawn-sync.qa-runtime"
-      ],
-      "related_targets": [
-        "ET_NetSyncProbe"
-      ],
-      "blocking": false
-    }
-  ],
-  "recommended_actions": [
-    {
-      "action_id": "et.r16.runtime-user-playtest-confirm",
-      "owner_role": "qa-tester",
-      "goal": "由用户运行态确认 NetSyncProbe 文本与按键行为。",
-      "addresses": [
-        "et.r16.dev.runtime-validation-pending"
-      ],
-      "priority": "p0",
-      "blocking": true
-    }
-  ]
+  "deviations": [],
+  "recommended_actions": []
 }

@@ -1,7 +1,7 @@
 {
   "reconciliation_id": "elemental-tycoon.round-16.reconcile",
   "source_report": "output/agent-runs/elemental-tycoon/round-16/validation-report.json",
-  "source_root_cause_level": "validation_gap",
+  "source_root_cause_level": "integration_mismatch",
   "source_rules": [
     "DVR-RULE-SPAWN-001",
     "DVR-RULE-NET-001",
@@ -10,66 +10,17 @@
     "DVR-RULE-SYNC-002"
   ],
   "root_cause_applied": true,
-  "decision": "await_runtime_validation",
+  "decision": "advance_module",
   "blocking_deviations": [],
-  "pattern_promoted": false,
+  "pattern_promoted": true,
   "pattern_scope": [
     "role:lua-programmer",
     "role:unity-configurer",
     "module_type:unity_network",
     "rule_cluster:netspawn_sync"
   ],
-  "next_module_dispatch_ready": false,
-  "followup_tasks": [
-    {
-      "task_id": "et.r16.runtime-user-playtest-confirm",
-      "role": "qa-tester",
-      "goal": "完成 NetSyncProbe 运行态确认并回写 QA 结果",
-      "must_follow_rules": [
-        "DVR-RULE-SPAWN-001",
-        "DVR-RULE-NET-001",
-        "DVR-RULE-SYNC-002"
-      ],
-      "validation": [
-        {
-          "kind": "manual",
-          "rule": "用户确认状态文本、N/T 按键行为和主路径稳定性",
-          "source_rules": [
-            "DVR-RULE-NET-001",
-            "DVR-RULE-SYNC-002"
-          ],
-          "blocking": true
-        }
-      ],
-      "validation_source_rules": [
-        "DVR-RULE-SPAWN-001",
-        "DVR-RULE-NET-001",
-        "DVR-RULE-NET-002",
-        "DVR-RULE-SYNC-001",
-        "DVR-RULE-SYNC-002"
-      ],
-      "must_not_change": [
-        "不新增模块",
-        "不修改 SDK 与框架"
-      ],
-      "handoff_to": [
-        "orchestrator"
-      ],
-      "simulation_module_id": "module.netspawn_sync.v1",
-      "module_type": "unity_network",
-      "rule_focus": [
-        "DVR-RULE-SPAWN-001",
-        "DVR-RULE-NET-001",
-        "DVR-RULE-NET-002",
-        "DVR-RULE-SYNC-001",
-        "DVR-RULE-SYNC-002"
-      ],
-      "workflow_mode": "master_planned",
-      "reusable_pattern_output": [
-        "pattern.netspawn-sync-ownership-guard"
-      ]
-    }
-  ],
+  "next_module_dispatch_ready": true,
+  "followup_tasks": [],
   "contract_updates_needed": [],
-  "user_decision_needed": true
+  "user_decision_needed": false
 }
