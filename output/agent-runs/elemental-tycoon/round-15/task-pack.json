@@ -1,0 +1,427 @@
+{
+  "pack_id": "elemental-tycoon.round-15",
+  "feature": "elemental-tycoon",
+  "phase": "round-15",
+  "simulation_module_id": "module.art_placeholder_replacement.v1",
+  "module_type": "art_pipeline",
+  "rule_focus": [
+    "DVR-RULE-SCENE-001",
+    "DVR-RULE-MCP-REF-001",
+    "DVR-RULE-MCP-REF-002"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.art-placeholder-replacement-safety",
+    "pattern.art-slot-child-only-replacement"
+  ],
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "global_constraints": [
+    "本轮只处理 module.art_placeholder_replacement.v1",
+    "不修改 SDK 与框架源码",
+    "不改动 gameplay 主路径"
+  ],
+  "must_follow_rules": [
+    "DVR-RULE-SCENE-001",
+    "DVR-RULE-MCP-REF-001",
+    "DVR-RULE-MCP-REF-002"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r15.art-placeholder.scope-freeze",
+      "role": "producer",
+      "goal": "冻结占位替换范围与运行验证口径",
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/producer-scope-frame.md",
+          "purpose": "读取本轮范围"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/producer-scope-confirmation.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不新增玩法",
+        "不改 root 命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-placeholder-replacement-safety"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "范围仅限占位替换，不触碰 gameplay",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r15.art-placeholder.contract-delta",
+      "role": "architect",
+      "goal": "冻结占位替换边界和规则映射",
+      "depends_on": [
+        "et.r15.art-placeholder.scope-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-simulation-master-contract.md",
+          "purpose": "读取主契约"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/producer-scope-confirmation.md",
+          "purpose": "读取范围冻结结果"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/architect-contract-delta-note.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改网络与玩法契约"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-placeholder-replacement-safety"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "替换限定在 ArtPlaceholderSlot 子层",
+          "source_rules": [
+            "DVR-RULE-MCP-REF-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "technical-artist"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r15.art-placeholder.replacement-plan",
+      "role": "technical-artist",
+      "goal": "定义占位替换目标、边界与视觉意图",
+      "depends_on": [
+        "et.r15.art-placeholder.contract-delta"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/architect-contract-delta-note.md",
+          "purpose": "读取 contract delta"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/technical-artist-replacement-plan.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改 root 名称和挂点"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-slot-child-only-replacement"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "目标对象与子层替换边界定义完整",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-configurer"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r15.art-placeholder.unity-wiring",
+      "role": "unity-configurer",
+      "goal": "在目标对象下完成占位视觉替换并保留 root 边界",
+      "depends_on": [
+        "et.r15.art-placeholder.replacement-plan"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/technical-artist-replacement-plan.md",
+          "purpose": "读取替换计划"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/unity-configurer-delivery.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改 gameplay 脚本绑定",
+        "不改 root 名称"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-placeholder-replacement-safety"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "ArtPlaceholderSlot 子层替换回读通过",
+          "source_rules": [
+            "DVR-RULE-MCP-REF-001",
+            "DVR-RULE-MCP-REF-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r15.art-placeholder.validation",
+      "role": "review-checker",
+      "goal": "输出预验证报告并标记运行态待确认项",
+      "depends_on": [
+        "et.r15.art-placeholder.unity-wiring"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/task-pack.json",
+          "purpose": "读取本轮约束"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/validation-report.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接改实现"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-placeholder-replacement-safety"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "validation report 包含 first_pass_rule_result/violated_rules/root_cause_level",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "orchestrator"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r15.art-placeholder.qa-runtime",
+      "role": "qa-tester",
+      "goal": "运行态验证占位替换结果与主路径稳定性",
+      "depends_on": [
+        "et.r15.art-placeholder.validation"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/validation-report.json",
+          "purpose": "读取预验证结论"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/qa-playtest-report.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接改实现"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-placeholder-replacement-safety"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "用户运行态确认可见替换与主路径稳定",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "orchestrator"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "et.r15.art-placeholder.reconciliation",
+      "role": "orchestrator",
+      "goal": "基于运行态验证结果做收口决策",
+      "depends_on": [
+        "et.r15.art-placeholder.qa-runtime"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/validation-report.json",
+          "purpose": "读取规则命中和偏差"
+        },
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/qa-playtest-report.md",
+          "purpose": "读取运行态验证结论"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-15/reconciliation.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改写主计划"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-placeholder-replacement-safety",
+        "pattern.art-slot-child-only-replacement"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "reconciliation 包含 pattern_promoted/pattern_scope/next_module_dispatch_ready",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "producer"
+      ],
+      "status": "pending"
+    }
+  ],
+  "success_definition": [
+    "目标对象出现可见新占位造型",
+    "root 命名与挂点不破坏",
+    "用户运行态验证通过后再进入下一模块"
+  ]
+}

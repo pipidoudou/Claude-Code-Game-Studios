@@ -120,6 +120,14 @@
 | [output/agent-runs/elemental-tycoon/round-14/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/validation-report.json) | 第十四轮验证报告，状态为 concerns（无阻断） | yes |
 | [output/agent-runs/elemental-tycoon/round-14/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/qa-playtest-report.md) | 第十四轮 QA 报告，world-space 可读性基线通过 | yes |
 | [output/agent-runs/elemental-tycoon/round-14/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/reconciliation.json) | 第十四轮收敛工件，决策为 advance_module | yes |
+| [output/agent-runs/elemental-tycoon/round-15/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/producer-scope-frame.md) | 第十五轮 producer scope frame，冻结占位替换边界与运行验收口径 | yes |
+| [output/agent-runs/elemental-tycoon/round-15/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/task-pack.json) | 第十五轮任务包，聚焦美术占位替换模块 | yes |
+| [output/agent-runs/elemental-tycoon/round-15/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/status.json) | 第十五轮状态摘要，当前等待用户运行态验证 | yes |
+| [output/agent-runs/elemental-tycoon/round-15/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/run-log.md) | 第十五轮运行记录，含占位替换落地与待验证结论 | yes |
+| [output/agent-runs/elemental-tycoon/round-15/unity-configurer-delivery.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/unity-configurer-delivery.md) | 第十五轮 Unity 交付记录，包含 ArtPlaceholderSlot 回读证据 | yes |
+| [output/agent-runs/elemental-tycoon/round-15/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/validation-report.json) | 第十五轮验证报告，状态为 concerns（待运行态确认） | yes |
+| [output/agent-runs/elemental-tycoon/round-15/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/qa-playtest-report.md) | 第十五轮 QA 报告，等待用户运行态回写 | yes |
+| [output/agent-runs/elemental-tycoon/round-15/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/reconciliation.json) | 第十五轮收敛工件，决策为 await_runtime_validation | yes |
 
 ## Source-Of-Truth Policy
 
