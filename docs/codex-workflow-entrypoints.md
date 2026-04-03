@@ -129,12 +129,12 @@
 
 当任务目标是“提升后续开发速度和首次生成正确率”时，当前推荐入口顺序是：
 
-1. 先读 [docs/flagship-speedup-package.md](/Users/_work/code/Claude-Code-Game-Studios/docs/flagship-speedup-package.md)
+1. 先读 [docs/douyin-vworld-codegen-playbook.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-codegen-playbook.md)
 2. 再读 [docs/douyin-vworld-stable-pattern-templates.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-stable-pattern-templates.md)
-3. 如需继续扩旗舰样本，再回到 feature contract 和当前 round 运行工件
+3. 如需继续扩样本，再回到 feature contract、task pack 和 validation 模板
 
 默认建议：
 
 - 先模板化
 - 再扩玩法
-- 最后才进入新 round 的实现与 QA
+- 最后才进入具体实现与 QA

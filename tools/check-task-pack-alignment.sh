@@ -103,8 +103,8 @@ check_input_coverage() {
         contains_any_alias "$doc_text" "GDD" "旗舰样本" "设计 foundation" "设计" || return 1
         ok=1
         ;;
-      docs/system-development-roadmap.md)
-        contains_any_alias "$doc_text" "路线图" "当前路线图" "roadmap" || return 1
+      docs/core-system-model.md)
+        contains_any_alias "$doc_text" "系统目标" "能力边界" "core system model" "系统模型" || return 1
         ok=1
         ;;
       docs/elemental-tycoon-lua-unity-contract.md)

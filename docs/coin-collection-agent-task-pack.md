@@ -10,7 +10,7 @@
 
 - GDD: `/Users/tiger/Desktop/CoinCollection-GDD.md`
 - Contract: [docs/coin-collection-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/coin-collection-lua-unity-contract.md)
-- Sample baseline: [docs/archive/baselines/test-codex-01-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/archive/baselines/test-codex-01-lua-unity-contract.md)
+- Sample baseline: `TEST-Codex-01` 最小样本场景基线
 
 ## Global Constraints
 

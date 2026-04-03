@@ -238,10 +238,10 @@ The system can claim “game development capability” only when all of the foll
 
 ## Relationship To Other Docs
 
-- active roadmap: [system-development-roadmap.md](/Users/_work/code/Claude-Code-Game-Studios/docs/system-development-roadmap.md)
-- active phase focus: [current-phase-plan.md](/Users/_work/code/Claude-Code-Game-Studios/docs/current-phase-plan.md)
 - active rules: [douyin-vworld-knowledge-architecture.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-knowledge-architecture.md)
+- generation-time guardrails: [douyin-vworld-codegen-playbook.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-codegen-playbook.md)
 - orchestrator role: [orchestrator-role-definition.md](/Users/_work/code/Claude-Code-Game-Studios/docs/orchestrator-role-definition.md)
+- stable patterns: [douyin-vworld-stable-pattern-templates.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-stable-pattern-templates.md)
 
 ## Change Log
 

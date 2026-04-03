@@ -16,21 +16,14 @@
 │   │       ├── Config/                 # 配置层
 │   │       └── Prefabs/                # 预制体和对象脚本
 ├── ProjectSettings/                    # Unity 编辑器配置
-├── design/
-│   ├── gdd/                            # 系统设计文档
-│   ├── art/                            # 美术规格
-│   └── audio/                          # 音频规格
 ├── docs/
 │   ├── douyin-vworld-reference/        # 平台约束和版本说明
 │   ├── codex-workflow-entrypoints.md   # Codex 自然语言工作流入口
-│   └── codex-migration-plan.md         # Codex 迁移计划
+│   └── douyin-vworld-codegen-playbook.md # 生成前约束与角色 checklist
 ├── tools/                              # 脚手架、检查器、流水线工具
 ├── tests/                              # 测试与联调资产
 └── production/
-    ├── session-state/                  # 会话状态
-    ├── session-logs/                   # 会话日志
-    ├── tasks/                          # 任务拆解
-    └── sprints/                        # 冲刺计划
+    └── session-state/                  # 本地会话状态
 ```
 
 ## Notes

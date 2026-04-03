@@ -124,7 +124,7 @@ detect_mode() {
     return
   fi
 
-  if has_dir ".claude" && has_dir "docs" && has_file "docs/codex-migration-plan.md"; then
+  if has_dir ".claude" && has_dir "docs" && has_file "docs/douyin-vworld-codegen-playbook.md"; then
     MODE="system"
     return
   fi
@@ -281,7 +281,7 @@ check_system_repo_assets() {
   check_required_dir ".claude/agents" "Agent definitions"
   check_required_dir ".claude/skills" "Workflow specs"
   check_required_dir ".claude/docs" "Internal docs"
-  check_required_file "docs/codex-migration-plan.md" "Codex migration plan"
+  check_required_file "docs/douyin-vworld-codegen-playbook.md" "Douyin codegen playbook"
   check_required_file "docs/codex-workflow-entrypoints.md" "Codex workflow entrypoints"
   check_required_file "docs/douyin-vworld-project-scaffold-spec.md" "Project scaffold spec"
   check_required_file "docs/unity-configuration-standard.md" "Unity configuration standard"

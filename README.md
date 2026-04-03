@@ -13,7 +13,7 @@
   <a href=".claude/skills"><img src="https://img.shields.io/badge/workflows-reusable-green" alt="Reusable Workflows"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-8-orange" alt="8 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
-  <a href="docs/codex-migration-plan.md"><img src="https://img.shields.io/badge/runtime-Codex-f5f5f5" alt="Runtime Codex"></a>
+  <a href="docs/douyin-vworld-codegen-playbook.md"><img src="https://img.shields.io/badge/runtime-Codex-f5f5f5" alt="Runtime Codex"></a>
   <a href="https://ko-fi.com/donchitos"><img src="https://img.shields.io/badge/Ko--fi-Support%20this%20project-ff5e5b?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 </p>
 
@@ -27,13 +27,20 @@ This branch turns the original studio template into a **Codex-first Douyin Virtu
 
 The result: you still make every decision, but now the repository is shaped around the right platform constraints, technical boundaries, and delivery flow for Douyin Virtual World development.
 
-## Branch Focus
+## Repository Status
 
-This repository currently has a Codex working branch:
+`main` is now the testable Codex-facing system branch.
 
-- `codex-douyin-vworld-system`
+- `main`: current runnable/testable repository state for cross-project agent testing
+- `origin-game-studios`: preserved snapshot of the original upstream `main`
 
-That branch is where the Codex migration and system-level improvements are happening. The existing `.claude/` assets are treated as source material: some parts are already useful as domain docs, while Claude-specific interaction patterns are being adapted into Codex-friendly workflows.
+The repository keeps the reusable system assets that agents actually need:
+
+- `.claude/agents`, `.claude/skills`, `.claude/hooks`, `.claude/rules`
+- stable Douyin Virtual World rules, playbooks, templates, and reference docs
+- generator and checker tools that can be reused in another project
+
+Development-only planning files, round logs, session handoff context, and archived process history are intentionally not kept on `main`.
 
 ---
 
@@ -43,7 +50,6 @@ That branch is where the Codex migration and system-level improvements are happe
 - [Studio Hierarchy](#studio-hierarchy)
 - [Workflow Entry Points](#workflow-entry-points)
 - [Getting Started](#getting-started)
-- [Codex Migration](#codex-migration)
 - [Upgrading](#upgrading)
 - [Project Structure](#project-structure)
 - [How It Works](#how-it-works)
@@ -135,10 +141,6 @@ All hooks fail gracefully if optional tools are missing — nothing breaks, you 
    - Ask for architecture if you already have a system concept
    - Ask for a sprint breakdown if you already have docs and want execution tasks
 
-## Codex Migration
-
-See [docs/codex-migration-plan.md](docs/codex-migration-plan.md) for the current migration strategy from the original Claude-oriented template to a Codex-first Douyin Virtual World system.
-
 ## Upgrading
 
 Already using an older version of this template? See [UPGRADING.md](UPGRADING.md)
@@ -161,14 +163,9 @@ CLAUDE.md                           # Master configuration
     agent-coordination-map.md       # Delegation and escalation paths
     setup-requirements.md           # Prerequisites and platform notes
     templates/                      # 28 document templates
-src/                                # Game source code
-assets/                             # Art, audio, VFX, shaders, data files
-design/                             # GDDs, narrative docs, level designs
 docs/                               # Technical documentation and ADRs
-tests/                              # Test suites
 tools/                              # Build and pipeline tools
-prototypes/                         # Throwaway prototypes (isolated from src/)
-production/                         # Sprint plans, milestones, release tracking
+production/                         # Minimal runtime state directory for hooks / local sessions
 ```
 
 ## How It Works

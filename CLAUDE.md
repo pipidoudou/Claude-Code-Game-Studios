@@ -20,10 +20,11 @@ This file captures repository guidance for AI-assisted development in this repos
 
 ## Current Runtime
 
-- 当前主工作分支：`codex-douyin-vworld-system`
+- 当前主工作分支：`main`
 - 当前运行时：Codex
-- `.claude/` 目录中的 agents、skills、hooks 仍然保留，作为领域知识和工作流素材继续演进
-- 带有 Claude Code / AskUserQuestion 假设的内容，需要在此分支逐步迁移
+- `.claude/` 目录中的 agents、skills、hooks、rules 是这个仓库的核心运行资产
+- 历史主分支已保留为 `origin-game-studios`
+- `main` 只保留可复用的系统资产、规范、模板、工具和稳定样例
 
 ## Project Structure
 
@@ -138,4 +139,4 @@ Agents 分为三个层级：
 
 - **全局技能**: `~/.claude/skills/douyin-vworld-dev/SKILL.md`
 - **本地文档**: `docs/douyin-vworld-reference/`
-- **迁移说明**: `docs/codex-migration-plan.md`
+- **系统入口**: `docs/README.md`

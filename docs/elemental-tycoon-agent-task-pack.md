@@ -95,7 +95,7 @@ T1 Producer Scope Frame
 | `task_id` | `et.r1.scope-frame` |
 | `role` | `producer` |
 | `goal` | 固定旗舰样本 Round 01 的阶段目标、scope 边界、风险和 handoff 顺序 |
-| `inputs` | GDD、contract、当前路线图 |
+| `inputs` | GDD、contract、系统模型 |
 | `must_produce` | 轮次目标、风险清单、handoff 节奏说明 |
 | `must_not_change` | 不改玩法规则、不改 Lua 模块命名、不改场景接线 |
 | `must_follow_rules` | `DVR-RULE-SCENE-001` |
@@ -159,7 +159,7 @@ T1 Producer Scope Frame
 | `must_produce` | 场景对象、脚本挂载、组件配置、回读结果 |
 | `must_not_change` | 不新增契约外大型系统、不篡改 Lua 模块命名 |
 | `must_follow_rules` | `DVR-RULE-LOADER-001`、`DVR-RULE-SCENE-001`、`DVR-RULE-SPAWN-001`、`DVR-RULE-MCP-REF-001`、`DVR-RULE-MCP-REF-002`、`DVR-RULE-MCP-PARAM-001`、`DVR-RULE-MCP-PARAM-002`、`DVR-RULE-MCP-MODIFY-001`、`DVR-RULE-MCP-MODIFY-002`、`DVR-RULE-RUNTIME-003`、`DVR-RULE-RUNTIME-004`、`DVR-RULE-RUNTIME-005`、`DVR-RULE-RUNTIME-006`、`DVR-RULE-RUNTIME-007`、`DVR-RULE-RUNTIME-009`、`DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
-| `validation` | MCP 回读确认场景对象、脚本、战斗入口存在；屏幕 HUD 使用 `Canvas + UGUI`、带 `Canvas Scaler`、锚点/层级符合 UI contract；交互 prefab 壳符合 contract |
+| `validation` | MCP 回读确认场景对象、脚本、战斗入口存在；屏幕 HUD 使用 Canvas + UGUI、带 Canvas Scaler、锚点与层级符合 UI contract；交互 prefab 壳符合 contract |
 | `validation_source_rules` | `DVR-RULE-LOADER-001`、`DVR-RULE-SCENE-001`、`DVR-RULE-SPAWN-001`、`DVR-RULE-RUNTIME-005`、`DVR-RULE-RUNTIME-006`、`DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
 | `handoff_to` | `review-checker`、`qa-tester` |
 
@@ -204,7 +204,7 @@ T1 Producer Scope Frame
 | `must_produce` | HUD 结构说明、世界空间 UI 方案、命名与数据映射 |
 | `must_not_change` | 不自行改经济规则、不引入重美术依赖 |
 | `must_follow_rules` | `DVR-RULE-EVENT-001`、`DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
-| `validation` | HUD 字段、建造提示、战斗提示、奖励提示都有明确来源和绑定点；屏幕 HUD 明确使用 `Canvas + UGUI`，带 `Canvas Scaler`，并声明锚点、安全区和官方 UI 避让策略 |
+| `validation` | HUD 字段、建造提示、战斗提示、奖励提示都有明确来源和绑定点；屏幕 HUD 明确使用 Canvas + UGUI，带 Canvas Scaler，并声明锚点、安全区和官方 UI 避让策略 |
 | `validation_source_rules` | `DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
 | `handoff_to` | `unity-configurer`、`technical-artist`、`review-checker` |
 
@@ -234,7 +234,7 @@ T1 Producer Scope Frame
 | `must_produce` | validation report、deviations、recommended actions、root_cause |
 | `must_not_change` | 不自行改需求、不直接修实现 |
 | `must_follow_rules` | `DVR-RULE-ENTRY-001`、`DVR-RULE-LOADER-001`、`DVR-RULE-NET-001`、`DVR-RULE-NET-002`、`DVR-RULE-SCENE-001`、`DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
-| `validation` | 输出必须包含通过项、偏差项、root_cause.level、violated_rules；若存在 HUD / 提示 / 面板类 UI，必须显式判断 `Canvas + UGUI`、适配和层级避让是否满足 |
+| `validation` | 输出必须包含通过项、偏差项、root_cause.level、violated_rules；若存在 HUD / 提示 / 面板类 UI，必须显式判断 Canvas + UGUI、适配和层级避让是否满足 |
 | `validation_source_rules` | `DVR-RULE-LOADER-001`、`DVR-RULE-NET-002`、`DVR-RULE-SCENE-001`、`DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
 | `handoff_to` | `qa-tester`、`producer`、`orchestrator` |
 

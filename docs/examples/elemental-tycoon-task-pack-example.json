@@ -53,8 +53,8 @@
         },
         {
           "kind": "doc",
-          "ref": "docs/system-development-roadmap.md",
-          "purpose": "对齐当前阶段目标"
+          "ref": "docs/core-system-model.md",
+          "purpose": "对齐系统目标和能力边界"
         }
       ],
       "must_produce": [

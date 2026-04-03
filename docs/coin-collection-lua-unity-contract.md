@@ -13,7 +13,7 @@
 ## Source
 
 - GDD: `/Users/tiger/Desktop/CoinCollection-GDD.md`
-- 基础场景样本: [docs/archive/baselines/test-codex-01-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/archive/baselines/test-codex-01-lua-unity-contract.md)
+- 基础场景样本: `TEST-Codex-01` 最小样本场景基线
 - Unity 配置标准: [docs/unity-configuration-standard.md](/Users/_work/code/Claude-Code-Game-Studios/docs/unity-configuration-standard.md)
 
 ## Gameplay Goal

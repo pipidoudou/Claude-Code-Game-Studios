@@ -103,7 +103,7 @@
   - `/Users/_work/douyin-virtual-world-docs/2-douyin-virtual-world/世界SDK/DouyinWorldRoot组件.md`
 - Repo References:
   - [docs/ai-game-developer-mcp-tool-notes.md](/Users/_work/code/Claude-Code-Game-Studios/docs/ai-game-developer-mcp-tool-notes.md)
-  - [docs/archive/baselines/test-codex-01-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/archive/baselines/test-codex-01-lua-unity-contract.md)
+  - [docs/sample-scene-douyin-init-checklist.md](/Users/_work/code/Claude-Code-Game-Studios/docs/sample-scene-douyin-init-checklist.md)
 
 ### DVR-RULE-IOC-001
 

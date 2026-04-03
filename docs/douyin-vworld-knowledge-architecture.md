@@ -56,7 +56,7 @@
 它们应主要留在 feature 契约中，例如：
 
 - [docs/coin-collection-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/coin-collection-lua-unity-contract.md)
-- [docs/archive/baselines/test-codex-01-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/archive/baselines/test-codex-01-lua-unity-contract.md)
+- `TEST-Codex-01` 的本地样本场景基线
 
 原则：
 
