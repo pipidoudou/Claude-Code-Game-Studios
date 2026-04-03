@@ -37,6 +37,7 @@
 - `Register` 生命周期形状已符合要求
 - `DouyinWorldRoot` 和 loader 已存在
 - 任务包与 contract 已对齐
+- 官方 UI 规范已接入规则目录与 task pack
 
 为什么不是更下游的 symptom：
 
@@ -123,6 +124,22 @@
 
 | Field | Value |
 |------|------|
+| `check_id` | `elemental-tycoon.ui.screen-hud-compliance` |
+| `kind` | `checker` |
+| `target` | `screen HUD / creator UI compliance` |
+| `status` | `warn` |
+| `blocking` | `false` |
+| `violated_rules` | `DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
+
+证据：
+
+- 首轮样例已定义 HUD 字段与数据映射
+- 但尚未证明屏幕 HUD 一定采用 `Canvas + UGUI`、具备 `Canvas Scaler`，并显式避让官方 UI 层级与内容区
+
+### C7
+
+| Field | Value |
+|------|------|
 | `check_id` | `elemental-tycoon.battle.reward-loop` |
 | `kind` | `manual` |
 | `target` | `battle-to-economy loop` |
@@ -134,7 +151,7 @@
 
 - 战斗奖励回流规则已定义，但首轮调试尚未证明节奏清晰
 
-### C7
+### C8
 
 | Field | Value |
 |------|------|
@@ -168,6 +185,19 @@
 
 | Field | Value |
 |------|------|
+| `deviation_id` | `elemental-tycoon.dev.screen-hud-rule-not-yet-proven` |
+| `severity` | `medium` |
+| `kind` | `validation_gap` |
+| `description` | `任务与 contract 已包含 HUD 字段，但首轮 validation 尚未证明屏幕 HUD 满足 Canvas、适配和 creator UI 避让规范。` |
+| `source` | `checker` |
+| `root_cause_level` | `ui_spec` |
+| `violated_rules` | `DVR-RULE-UI-001`、`DVR-RULE-UI-002`、`DVR-RULE-UI-003` |
+| `blocking` | `false` |
+
+### D3
+
+| Field | Value |
+|------|------|
 | `deviation_id` | `elemental-tycoon.dev.battle-reward-feedback-thin` |
 | `severity` | `medium` |
 | `kind` | `mismatch` |
@@ -177,7 +207,7 @@
 | `violated_rules` | `-` |
 | `blocking` | `false` |
 
-### D3
+### D4
 
 | Field | Value |
 |------|------|
@@ -206,13 +236,23 @@
 
 | Field | Value |
 |------|------|
+| `action_id` | `elemental-tycoon.fix.screen-hud-compliance` |
+| `owner_role` | `ui-art`、`unity-configurer` |
+| `goal` | `把 HUD 方案从“有字段”提升为“符合官方 Canvas / 适配 / creator UI 规范”的可验证交付。` |
+| `priority` | `p1` |
+| `blocking` | `false` |
+
+### A3
+
+| Field | Value |
+|------|------|
 | `action_id` | `elemental-tycoon.fix.reward-feedback` |
 | `owner_role` | `lua-programmer` |
 | `goal` | `让战斗奖励回流在 HUD / 世界空间 UI 中更易读。` |
 | `priority` | `p1` |
 | `blocking` | `false` |
 
-### A3
+### A4
 
 | Field | Value |
 |------|------|

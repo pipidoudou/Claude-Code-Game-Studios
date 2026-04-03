@@ -129,6 +129,19 @@
 - `unity-configurer`
 - 使用 MCP 生成、修改或回读场景 / prefab 的任务
 
+### F. 屏幕 UI 生成约束
+
+- `DVR-RULE-UI-001`
+- `DVR-RULE-UI-002`
+- `DVR-RULE-UI-003`
+
+适用：
+
+- 固定屏幕 HUD
+- 新手引导面板
+- 常驻信息栏
+- 任何需要横竖屏适配的自定义玩法 UI
+
 ## Generation-Time Checklists
 
 ### `lua-programmer` 生成前必须显式检查
@@ -148,6 +161,15 @@
 3. 当前新对象是否应先复用已跑通的 prefab 壳模板
 4. 本次改动是否需要 before / after snapshot
 5. 当前 MCP 参数是否符合工具真实目标类型，而不是想当然的字符串 / 裸对象
+6. 如果是屏幕 HUD，是否明确使用 `Canvas + UGUI + Canvas Scaler`，而不是 `TextMesh`
+
+### `ui-art` 生成前必须显式检查
+
+1. 当前 UI 是世界空间提示还是屏幕 HUD
+2. 如果是屏幕 HUD，是否采用 `Canvas + UGUI`
+3. 是否设置 `Canvas Scaler`，参考分辨率是否采用 `1170 x 2532`
+4. 是否避开官方主界面内容区并落在 creator UI 合法层级
+5. 是否把长文本、换行和安全边距作为首次生成约束，而不是留到调试时再修
 
 ### 审查代码时
 

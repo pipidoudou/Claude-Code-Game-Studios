@@ -85,6 +85,9 @@
 - `DVR-RULE-SAMPLE-003`
 - `DVR-RULE-SAMPLE-001`
 - `DVR-RULE-SAMPLE-002`
+- `DVR-RULE-UI-001`
+- `DVR-RULE-UI-002`
+- `DVR-RULE-UI-003`
 - `DVR-RULE-MCP-REF-002`
 - `DVR-RULE-RUNTIME-003`
 - `DVR-RULE-RUNTIME-004`
@@ -182,16 +185,23 @@
 重点关注：
 
 - 只读取和当前 feature 相关的 UI 契约
-- 不需要加载大部分平台运行时规范
-- 例如文字可读性、头顶 UI 高度、资源命名等应留在 feature contract
+- 但屏幕 HUD / 面板类 UI 必须遵循平台 UI 规范
+- 自定义屏幕 UI 应优先采用 `Canvas + UGUI`
+- 必须使用 `Canvas Scaler` 处理分辨率适配
+- 需要避开官方主界面内容区，并落在 creator UI 合法层级区间
 
 核心 rule_ids：
 
 - `DVR-RULE-SAMPLE-002`
+- `DVR-RULE-UI-001`
+- `DVR-RULE-UI-002`
+- `DVR-RULE-UI-003`
 
 建议补读：
 
 - 对应 feature contract，例如 [docs/coin-collection-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/coin-collection-lua-unity-contract.md)
+- [docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md)
+- [docs/unity-configuration-standard.md](/Users/_work/code/Claude-Code-Game-Studios/docs/unity-configuration-standard.md)
 
 ## Maintenance Rule
 
@@ -210,3 +220,4 @@
 |------|------|------|
 | `2026-04-01` | `初始化角色规则包，按角色拆分规则消费入口` | `Codex` |
 | `2026-04-02` | `把 Unity MCP P1 规则包接入所有角色默认读取路径，并补充 unity-configurer / review-checker 的 rule_ids` | `Codex` |
+| `2026-04-03` | `补充屏幕 HUD / Canvas Scaler / creator UI 层级规则到 unity-configurer 与 ui-art 入口` | `Codex` |

@@ -21,7 +21,8 @@
       "index.lua 使用框架入口",
       "Register 生命周期形状已符合要求",
       "DouyinWorldRoot 和 loader 已存在",
-      "任务包与 contract 已对齐"
+      "任务包与 contract 已对齐",
+      "官方 UI 规范已接入规则目录与 task pack"
     ],
     "why_not_lower_level": [
       "当前缺口集中在 HUD / world-space UI 未完整落地。"
@@ -122,6 +123,31 @@
       ]
     },
     {
+      "check_id": "elemental-tycoon.ui.screen-hud-compliance",
+      "kind": "checker",
+      "target": "screen HUD / creator UI compliance",
+      "status": "warn",
+      "blocking": false,
+      "evidence": [
+        "首轮样例已定义 HUD 字段与数据映射",
+        "但尚未证明屏幕 HUD 一定采用 Canvas + UGUI、具备 Canvas Scaler，并显式避让官方 UI 层级与内容区"
+      ],
+      "violated_rules": [
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "related_task_ids": [
+        "et.r1.ui-hud",
+        "et.r1.unity-scene-wiring",
+        "et.r1.validation"
+      ],
+      "related_contract_sections": [
+        "Scene Contract",
+        "First-Round Gameplay Contract"
+      ]
+    },
+    {
       "check_id": "elemental-tycoon.battle.reward-loop",
       "kind": "manual",
       "target": "battle-to-economy loop",
@@ -178,6 +204,29 @@
       "blocking": true
     },
     {
+      "deviation_id": "elemental-tycoon.dev.screen-hud-rule-not-yet-proven",
+      "severity": "medium",
+      "kind": "validation_gap",
+      "description": "任务与 contract 已包含 HUD 字段，但首轮 validation 尚未证明屏幕 HUD 满足 Canvas、适配和 creator UI 避让规范。",
+      "source": "checker",
+      "root_cause_level": "ui_spec",
+      "violated_rules": [
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "related_task_ids": [
+        "et.r1.ui-hud",
+        "et.r1.unity-scene-wiring",
+        "et.r1.validation"
+      ],
+      "related_targets": [
+        "ET_HUDRoot",
+        "screen HUD"
+      ],
+      "blocking": false
+    },
+    {
       "deviation_id": "elemental-tycoon.dev.battle-reward-feedback-thin",
       "severity": "medium",
       "kind": "mismatch",
@@ -224,6 +273,19 @@
       ],
       "priority": "p0",
       "blocking": true
+    },
+    {
+      "action_id": "elemental-tycoon.fix.screen-hud-compliance",
+      "owner_role": [
+        "ui-art",
+        "unity-configurer"
+      ],
+      "goal": "把 HUD 方案从有字段提升为符合官方 Canvas / 适配 / creator UI 规范的可验证交付。",
+      "addresses": [
+        "elemental-tycoon.dev.screen-hud-rule-not-yet-proven"
+      ],
+      "priority": "p1",
+      "blocking": false
     },
     {
       "action_id": "elemental-tycoon.fix.reward-feedback",

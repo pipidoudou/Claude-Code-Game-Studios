@@ -623,6 +623,54 @@
 - Repo References:
   - [docs/coin-collection-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/coin-collection-lua-unity-contract.md)
 
+### DVR-RULE-UI-001
+
+- Category: `ui_system`
+- Severity: `high`
+- Summary: 屏幕 HUD / 面板类 UI 必须优先使用 `Canvas + UGUI`，不要用世界 `TextMesh` 伪装屏幕 HUD
+- Applies To: `ui-art / unity-configurer / lua-programmer / review`
+- Detection:
+  - 把固定屏幕角落 HUD 直接做成世界 `TextMesh`
+  - 依赖跟随相机或挂到相机前方的 3D 文字实现屏幕信息
+- Primary Sources:
+  - `/Users/_work/douyin-virtual-world-docs/2-douyin-virtual-world/新手入门/脚本教程 - 如何自定义世界中的 UI.md`
+  - `/Users/_work/douyin-virtual-world-docs/2-douyin-virtual-world/世界SDK/35-UI 层级规范.md`
+- Repo References:
+  - [docs/unity-configuration-standard.md](/Users/_work/code/Claude-Code-Game-Studios/docs/unity-configuration-standard.md)
+  - [docs/douyin-vworld-codegen-playbook.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-codegen-playbook.md)
+
+### DVR-RULE-UI-002
+
+- Category: `ui_system`
+- Severity: `high`
+- Summary: 自定义世界 UI 必须做屏幕适配，至少包含 `Canvas Scaler`，参考分辨率采用官方建议的 `1170 x 2532`
+- Applies To: `ui-art / unity-configurer / review / checker`
+- Detection:
+  - `Canvas` 存在但没有 `Canvas Scaler`
+  - HUD / 面板在不同屏幕尺寸下发生明显裁切、越界或锚点漂移
+- Primary Sources:
+  - `/Users/_work/douyin-virtual-world-docs/2-douyin-virtual-world/世界SDK/35-UI 层级规范.md`
+  - `/Users/_work/douyin-virtual-world-docs/2-douyin-virtual-world/世界SDK/36-UI 横竖屏适配.md`
+- Repo References:
+  - [docs/unity-configuration-standard.md](/Users/_work/code/Claude-Code-Game-Studios/docs/unity-configuration-standard.md)
+  - [docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md)
+
+### DVR-RULE-UI-003
+
+- Category: `ui_system`
+- Severity: `medium`
+- Summary: 自定义玩法 UI 需放在官方允许的 creator UI 层级区间，并避开原生主界面内容区
+- Applies To: `ui-art / unity-configurer / review`
+- Detection:
+  - 自定义 HUD / 面板与官方主界面操作区重叠
+  - `Canvas.sortingOrder` 未落在官方建议的 creator UI 区间
+- Primary Sources:
+  - `/Users/_work/douyin-virtual-world-docs/2-douyin-virtual-world/世界SDK/35-UI 层级规范.md`
+  - `/Users/_work/douyin-virtual-world-docs/douyin-virtual-world-dev-guide.md`
+- Repo References:
+  - [docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md)
+  - [docs/douyin-vworld-codegen-playbook.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-codegen-playbook.md)
+
 ## Recommended Adoption
 
 建议下一步逐步接入：
@@ -637,3 +685,4 @@
 | Date | Change | By |
 |------|------|------|
 | `2026-04-01` | `初始化可枚举的 Douyin VWorld rule catalog，沉淀今天联调确认的高风险规则` | `Codex` |
+| `2026-04-03` | `新增屏幕 HUD 必须采用 Canvas/UGUI、Canvas Scaler 适配与 creator UI 层级避让规则` | `Codex` |
