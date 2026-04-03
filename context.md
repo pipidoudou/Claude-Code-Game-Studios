@@ -394,8 +394,8 @@ If the task is about smoke-test regression, read this next:
 
 If no newer session note overrides this file, resume from:
 
-- `elemental-tycoon` module-simulation master plan rollout
-- next concrete task: execute Stage A artifacts as single source of truth, then dispatch one delta module round with full execution/validation/QA/reconciliation outputs
+- `elemental-tycoon` round-13 (`module.screen_hud_compliance.v1`) dispatch
+- next concrete task: dispatch `et.r13.hud.scope-freeze` to producer, then close execution/validation/QA/reconciliation for this module round
 - keep `coin-collection` available for smoke-test and checker regression only
 
 ## Auto-Generated Runtime Snapshot

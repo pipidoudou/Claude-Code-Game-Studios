@@ -4,6 +4,12 @@
 
 这是给 `orchestrator` 和 `producer` 用的最短运行看板。
 
+当前默认执行模式：
+
+- `master_planned`（一次性上游定盘 + 单模块 round 执行）
+- 模块派发模板见 [docs/elemental-tycoon-orchestrator-module-dispatch-template.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-orchestrator-module-dispatch-template.md)
+- 模块能力地图见 [docs/elemental-tycoon-module-capability-map.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-module-capability-map.md)
+
 ## Current Pipeline Status
 
 | Item | Status | Notes |

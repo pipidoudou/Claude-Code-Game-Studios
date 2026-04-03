@@ -16,6 +16,10 @@ If you are resuming active work, read in this order:
 8. [douyin-vworld-unity-mcp-p1-rule-pack.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-unity-mcp-p1-rule-pack.md)
 9. [douyin-vworld-role-rule-packs.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-role-rule-packs.md)
 10. the active feature contract and runboard
+11. [elemental-tycoon-module-capability-map.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-module-capability-map.md)
+12. [elemental-tycoon-simulation-master-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-simulation-master-contract.md)
+13. [elemental-tycoon-producer-execution-sequence.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-producer-execution-sequence.md)
+14. [elemental-tycoon-orchestrator-module-dispatch-template.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-orchestrator-module-dispatch-template.md)
 
 ## Core Sets
 
@@ -49,6 +53,10 @@ If you are resuming active work, read in this order:
 
 ### Flagship Sample
 
+- [elemental-tycoon-module-capability-map.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-module-capability-map.md)
+- [elemental-tycoon-simulation-master-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-simulation-master-contract.md)
+- [elemental-tycoon-producer-execution-sequence.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-producer-execution-sequence.md)
+- [elemental-tycoon-orchestrator-module-dispatch-template.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-orchestrator-module-dispatch-template.md)
 - [elemental-tycoon-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-lua-unity-contract.md)
 - [elemental-tycoon-agent-task-pack.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-agent-task-pack.md)
 - [elemental-tycoon-agent-dispatch-pack.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-agent-dispatch-pack.md)

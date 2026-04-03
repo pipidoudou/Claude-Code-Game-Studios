@@ -79,9 +79,9 @@
 
 当前最直接的工作是：
 
-1. 完成主计划文档替换（已切到替代版）
-2. 完成 schema 和示例字段升级
-3. 按模块队列开启下一轮仿真，不重开主计划设计
+1. 按模块队列执行 `round-13`（`module.screen_hud_compliance.v1`）
+2. 完成首个模块轮次的 execution / validation / QA / reconciliation 四件套
+3. 基于 reconciliation 决定下一模块派发，不重开主计划设计
 
 ## Change Log
 

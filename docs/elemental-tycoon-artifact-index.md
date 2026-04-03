@@ -6,6 +6,15 @@
 
 ## Artifact Layers
 
+### 0. Master Planning Layer
+
+| File | Role | Source Of Truth |
+|------|------|------|
+| [docs/elemental-tycoon-module-capability-map.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-module-capability-map.md) | 模块能力地图（覆盖不同开发类型与规则风险） | yes |
+| [docs/elemental-tycoon-simulation-master-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-simulation-master-contract.md) | 模块化仿真统一主契约 | yes |
+| [docs/elemental-tycoon-producer-execution-sequence.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-producer-execution-sequence.md) | producer 执行序列与风险清单 | yes |
+| [docs/elemental-tycoon-orchestrator-module-dispatch-template.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-orchestrator-module-dispatch-template.md) | orchestrator 模块派发模板与 gate 模板 | yes |
+
 ### 1. Requirement Layer
 
 | File | Role | Source Of Truth |
@@ -95,20 +104,26 @@
 | [output/agent-runs/elemental-tycoon/round-12/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/qa-playtest-report.md) | 第十二轮 QA 运行验证报告，占位为待 runtime 回写状态 | yes |
 | [output/agent-runs/elemental-tycoon/round-12/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/validation-report.json) | 第十二轮验证报告，占位为待执行状态 | yes |
 | [output/agent-runs/elemental-tycoon/round-12/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/reconciliation.json) | 第十二轮收敛工件，占位为待执行状态 | yes |
+| [output/agent-runs/elemental-tycoon/round-13/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/producer-scope-frame.md) | 第十三轮 producer scope frame（模块仿真模式） | yes |
+| [output/agent-runs/elemental-tycoon/round-13/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/task-pack.json) | 第十三轮任务包，聚焦 HUD 合规模块 | yes |
+| [output/agent-runs/elemental-tycoon/round-13/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/status.json) | 第十三轮状态摘要，等待 producer 首次派发 | yes |
+| [output/agent-runs/elemental-tycoon/round-13/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/run-log.md) | 第十三轮运行记录（模块仿真首轮） | yes |
 
 ## Source-Of-Truth Policy
 
 针对 `elemental-tycoon`，当前建议遵循下面的判定顺序：
 
-1. 玩法目标有疑问：
+1. 模块范围、类型、规则覆盖有疑问：
+   先看 module capability map 和 simulation master contract
+2. 玩法目标有疑问：
    先看 GDD
-2. 命名、对象、边界有疑问：
+3. 命名、对象、边界有疑问：
    先看 contract
-3. 谁做什么、交给谁有疑问：
+4. 谁做什么、交给谁有疑问：
    先看 task pack 和 dispatch pack
-4. 主控现在该派谁有疑问：
+5. 主控现在该派谁有疑问：
    先看 runboard 和 runtime `status.json`
-5. 结构字段怎么表示有疑问：
+6. 结构字段怎么表示有疑问：
    看 schema
 
 ## Relationship To Coin Collection

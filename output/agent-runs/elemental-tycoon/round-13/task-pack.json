@@ -1,0 +1,210 @@
+{
+  "pack_id": "elemental-tycoon.round-13",
+  "feature": "elemental-tycoon",
+  "phase": "round-13",
+  "simulation_module_id": "module.screen_hud_compliance.v1",
+  "module_type": "ui",
+  "rule_focus": [
+    "DVR-RULE-UI-001",
+    "DVR-RULE-UI-002",
+    "DVR-RULE-UI-003",
+    "DVR-RULE-SCENE-001"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.canvas-hud-compliance",
+    "pattern.creator-ui-safe-zone-layout"
+  ],
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "global_constraints": [
+    "本轮只处理 module.screen_hud_compliance.v1",
+    "不修改 SDK 与框架源码",
+    "不扩展非 UI 模块玩法范围"
+  ],
+  "must_follow_rules": [
+    "DVR-RULE-UI-001",
+    "DVR-RULE-UI-002",
+    "DVR-RULE-UI-003",
+    "DVR-RULE-SCENE-001"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r13.hud.scope-freeze",
+      "role": "producer",
+      "goal": "冻结本轮 HUD 合规范围、风险与 handoff 节奏",
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-13/producer-scope-frame.md",
+          "purpose": "读取本轮范围与边界"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "round-13 scope confirmation",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不新增 gameplay 模块目标",
+        "不改动非 HUD 运行链路"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-UI-001"
+      ],
+      "simulation_module_id": "module.screen_hud_compliance.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.canvas-hud-compliance"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "范围仅限 HUD 合规与信息可读性",
+          "source_rules": [
+            "DVR-RULE-UI-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect",
+        "ui-art"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "et.r13.hud.implementation",
+      "role": "ui-art",
+      "goal": "定义并交付 Canvas HUD 结构、锚点、安全区和文案层级",
+      "depends_on": [
+        "et.r13.hud.scope-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-simulation-master-contract.md",
+          "purpose": "读取模块化主契约"
+        },
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-module-capability-map.md",
+          "purpose": "确认模块目标与规则关注"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "round-13 hud layout note",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改战斗与经济逻辑"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "simulation_module_id": "module.screen_hud_compliance.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.canvas-hud-compliance",
+        "pattern.creator-ui-safe-zone-layout"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "HUD 结构符合 Canvas + UGUI + Canvas Scaler 约束",
+          "source_rules": [
+            "DVR-RULE-UI-001",
+            "DVR-RULE-UI-002",
+            "DVR-RULE-UI-003"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-configurer",
+        "review-checker"
+      ],
+      "status": "pending"
+    },
+    {
+      "task_id": "et.r13.hud.validation",
+      "role": "review-checker",
+      "goal": "输出 HUD 合规验证报告并判断首次规则命中情况",
+      "depends_on": [
+        "et.r13.hud.implementation"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-13/task-pack.json",
+          "purpose": "读取本轮任务约束"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-13/validation-report.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接修改实现"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "simulation_module_id": "module.screen_hud_compliance.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.canvas-hud-compliance"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "validation report 包含 violated_rules/root_cause_level/first_pass_rule_result",
+          "source_rules": [
+            "DVR-RULE-UI-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "orchestrator"
+      ],
+      "status": "pending"
+    }
+  ],
+  "success_definition": [
+    "本轮四件套齐全",
+    "HUD 合规规则命中可追溯",
+    "reconciliation 能判断 next_module_dispatch_ready"
+  ]
+}

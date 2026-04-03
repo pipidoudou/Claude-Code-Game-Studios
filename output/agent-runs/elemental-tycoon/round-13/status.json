@@ -1,0 +1,47 @@
+{
+  "feature": "elemental-tycoon",
+  "round": "round-13",
+  "status": "in_progress",
+  "simulation_module_id": "module.screen_hud_compliance.v1",
+  "module_type": "ui",
+  "workflow_mode": "master_planned",
+  "rule_focus": [
+    "DVR-RULE-UI-001",
+    "DVR-RULE-UI-002",
+    "DVR-RULE-UI-003",
+    "DVR-RULE-SCENE-001"
+  ],
+  "dispatch": {
+    "producer": {
+      "delivery_status": "pending",
+      "capability_status": "pending"
+    },
+    "architect": {
+      "delivery_status": "pending",
+      "capability_status": "pending"
+    },
+    "ui-art": {
+      "delivery_status": "pending",
+      "capability_status": "pending"
+    },
+    "unity-configurer": {
+      "delivery_status": "pending",
+      "capability_status": "pending"
+    },
+    "review-checker": {
+      "delivery_status": "pending",
+      "capability_status": "pending"
+    },
+    "qa-tester": {
+      "delivery_status": "pending",
+      "capability_status": "pending"
+    },
+    "orchestrator": {
+      "delivery_status": "in_progress",
+      "capability_status": "pending"
+    }
+  },
+  "next_action": "Dispatch et.r13.hud.scope-freeze to producer",
+  "project_rule_gate": "pending",
+  "artifact_health_gate": "pending"
+}
