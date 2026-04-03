@@ -1,0 +1,370 @@
+{
+  "pack_id": "elemental-tycoon.round-17",
+  "feature": "elemental-tycoon",
+  "phase": "round-17",
+  "simulation_module_id": "module.resource_collection.v1",
+  "module_type": "gameplay",
+  "rule_focus": [
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-EVENT-002",
+    "DVR-RULE-RUNTIME-008",
+    "DVR-RULE-SCENE-001"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.resource-collect-event-bridge",
+    "pattern.listener-lifecycle-explicit-off"
+  ],
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "global_constraints": [
+    "本轮只处理 module.resource_collection.v1",
+    "不修改 SDK 与框架源码",
+    "不扩展主玩法链"
+  ],
+  "must_follow_rules": [
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-EVENT-002",
+    "DVR-RULE-RUNTIME-008",
+    "DVR-RULE-SCENE-001"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r17.resource.scope-freeze",
+      "role": "producer",
+      "goal": "冻结资源采集探针范围与运行验收口径",
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/producer-scope-frame.md",
+          "purpose": "读取本轮范围"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/producer-scope-confirmation.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不新增其他模块",
+        "不改 SDK/框架"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "simulation_module_id": "module.resource_collection.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.resource-collect-event-bridge"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "范围仅限资源采集探针，不改主链",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r17.resource.contract-delta",
+      "role": "architect",
+      "goal": "冻结资源采集探针的事件与生命周期边界",
+      "depends_on": [
+        "et.r17.resource.scope-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-simulation-master-contract.md",
+          "purpose": "读取主契约"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/producer-scope-confirmation.md",
+          "purpose": "读取范围冻结"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/architect-contract-delta-note.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改现有系统注册链"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002"
+      ],
+      "simulation_module_id": "module.resource_collection.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.listener-lifecycle-explicit-off"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "事件监听签名和销毁清理必须显式可见",
+          "source_rules": [
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-EVENT-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "lua-programmer"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r17.resource.lua-implementation",
+      "role": "lua-programmer",
+      "goal": "交付 ResourceCollectionProbeView，形成交互到资源变更闭环",
+      "depends_on": [
+        "et.r17.resource.contract-delta"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/architect-contract-delta-note.md",
+          "purpose": "读取契约边界"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/lua-programmer-delivery.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改框架核心脚本"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "simulation_module_id": "module.resource_collection.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.resource-collect-event-bridge",
+        "pattern.listener-lifecycle-explicit-off"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "listener 参数和 Off 清理路径完整",
+          "source_rules": [
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-EVENT-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-configurer"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r17.resource.unity-wiring",
+      "role": "unity-configurer",
+      "goal": "接入 ET_ResourceProbe 场景对象并绑定脚本",
+      "depends_on": [
+        "et.r17.resource.lua-implementation"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/lua-programmer-delivery.md",
+          "purpose": "读取 Lua 交付"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/unity-configurer-delivery.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改 DouyinWorldRoot",
+        "不改现有玩法对象脚本绑定"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "simulation_module_id": "module.resource_collection.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.resource-collect-event-bridge"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "ET_ResourceProbe 脚本和触发器回读通过",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r17.resource.validation",
+      "role": "review-checker",
+      "goal": "输出预验证报告并标记运行态待确认项",
+      "depends_on": [
+        "et.r17.resource.unity-wiring"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/task-pack.json",
+          "purpose": "读取 rule focus"
+        },
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/unity-configurer-delivery.md",
+          "purpose": "读取回读证据"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "json",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/validation-report.json",
+          "required": true
+        }
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "simulation_module_id": "module.resource_collection.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.listener-lifecycle-explicit-off"
+      ],
+      "validation": [
+        {
+          "kind": "schema",
+          "rule": "validation 输出字段完整",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-008"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r17.resource.qa-runtime",
+      "role": "qa-tester",
+      "goal": "运行态验证资源采集闭环并回写",
+      "depends_on": [
+        "et.r17.resource.validation"
+      ],
+      "inputs": [
+        {
+          "kind": "json",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/validation-report.json",
+          "purpose": "读取待验证项"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-17/qa-playtest-report.md",
+          "required": true
+        }
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "simulation_module_id": "module.resource_collection.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.resource-collect-event-bridge"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "E 键采集后资源与文本回写一致",
+          "source_rules": [
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-RUNTIME-008"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "orchestrator"
+      ],
+      "status": "pending"
+    }
+  ]
+}

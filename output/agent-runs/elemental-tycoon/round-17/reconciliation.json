@@ -1,0 +1,71 @@
+{
+  "reconciliation_id": "elemental-tycoon.round-17.reconcile",
+  "source_report": "output/agent-runs/elemental-tycoon/round-17/validation-report.json",
+  "source_root_cause_level": "validation_gap",
+  "source_rules": [
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-EVENT-002",
+    "DVR-RULE-RUNTIME-008",
+    "DVR-RULE-SCENE-001"
+  ],
+  "root_cause_applied": true,
+  "decision": "await_runtime_validation",
+  "blocking_deviations": [],
+  "pattern_promoted": false,
+  "pattern_scope": [
+    "role:lua-programmer",
+    "role:review-checker",
+    "module_type:gameplay",
+    "rule_cluster:event_runtime_diagnostic"
+  ],
+  "next_module_dispatch_ready": false,
+  "followup_tasks": [
+    {
+      "task_id": "et.r17.runtime-user-playtest-confirm",
+      "role": "qa-tester",
+      "goal": "完成 ET_ResourceProbe 运行态确认并回写 QA 结果",
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "用户确认 E 键采集后文本与资源快照一致",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-008"
+          ],
+          "blocking": true
+        }
+      ],
+      "validation_source_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "must_not_change": [
+        "不新增模块",
+        "不修改 SDK 与框架"
+      ],
+      "handoff_to": [
+        "orchestrator"
+      ],
+      "simulation_module_id": "module.resource_collection.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.resource-collect-event-bridge"
+      ]
+    }
+  ],
+  "contract_updates_needed": [],
+  "user_decision_needed": true
+}

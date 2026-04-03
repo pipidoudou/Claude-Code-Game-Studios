@@ -130,12 +130,20 @@
 | [output/agent-runs/elemental-tycoon/round-15/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-15/reconciliation.json) | 第十五轮收敛工件，决策为 advance_module | yes |
 | [output/agent-runs/elemental-tycoon/round-16/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/producer-scope-frame.md) | 第十六轮 producer scope frame，冻结 netspawn/sync 模块范围 | yes |
 | [output/agent-runs/elemental-tycoon/round-16/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/task-pack.json) | 第十六轮任务包，聚焦动态对象与网络同步模块 | yes |
-| [output/agent-runs/elemental-tycoon/round-16/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/status.json) | 第十六轮状态摘要，当前等待 runtime 验证回写 | yes |
+| [output/agent-runs/elemental-tycoon/round-16/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/status.json) | 第十六轮状态摘要，运行态已通过并完成收口 | yes |
 | [output/agent-runs/elemental-tycoon/round-16/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/run-log.md) | 第十六轮运行记录，含 NetSyncProbe 场景接线与规则命中结果 | yes |
 | [output/agent-runs/elemental-tycoon/round-16/unity-configurer-delivery.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/unity-configurer-delivery.md) | 第十六轮 Unity 交付记录，包含 ET_NetSyncProbe 与脚本绑定回读 | yes |
-| [output/agent-runs/elemental-tycoon/round-16/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/validation-report.json) | 第十六轮验证报告，状态为 in_progress（待 runtime） | yes |
+| [output/agent-runs/elemental-tycoon/round-16/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/validation-report.json) | 第十六轮验证报告，状态为 pass | yes |
 | [output/agent-runs/elemental-tycoon/round-16/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/qa-playtest-report.md) | 第十六轮 QA 报告，等待运行态回写 | yes |
-| [output/agent-runs/elemental-tycoon/round-16/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/reconciliation.json) | 第十六轮收敛工件，决策为 await_runtime_validation | yes |
+| [output/agent-runs/elemental-tycoon/round-16/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-16/reconciliation.json) | 第十六轮收敛工件，决策为 advance_module | yes |
+| [output/agent-runs/elemental-tycoon/round-17/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/producer-scope-frame.md) | 第十七轮 producer scope frame，冻结资源采集探针范围 | yes |
+| [output/agent-runs/elemental-tycoon/round-17/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/task-pack.json) | 第十七轮任务包，聚焦资源采集闭环模块 | yes |
+| [output/agent-runs/elemental-tycoon/round-17/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/status.json) | 第十七轮状态摘要，当前等待 runtime 验证回写 | yes |
+| [output/agent-runs/elemental-tycoon/round-17/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/run-log.md) | 第十七轮运行记录，含 ET_ResourceProbe 接线与规则命中结果 | yes |
+| [output/agent-runs/elemental-tycoon/round-17/unity-configurer-delivery.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/unity-configurer-delivery.md) | 第十七轮 Unity 交付记录，包含触发器与脚本绑定回读 | yes |
+| [output/agent-runs/elemental-tycoon/round-17/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/validation-report.json) | 第十七轮验证报告，状态为 concerns（待 runtime） | yes |
+| [output/agent-runs/elemental-tycoon/round-17/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/qa-playtest-report.md) | 第十七轮 QA 报告，等待运行态回写 | yes |
+| [output/agent-runs/elemental-tycoon/round-17/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-17/reconciliation.json) | 第十七轮收敛工件，决策为 await_runtime_validation | yes |
 
 ## Source-Of-Truth Policy
 
