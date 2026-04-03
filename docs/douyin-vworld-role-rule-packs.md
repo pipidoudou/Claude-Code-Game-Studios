@@ -44,6 +44,8 @@
 - `DVR-RULE-NET-002`
 - `DVR-RULE-SYNC-001`
 - `DVR-RULE-SYNC-002`
+- `DVR-RULE-SYNC-003`
+- `DVR-RULE-SYNC-004`
 - `DVR-RULE-REGISTER-001`
 - `DVR-RULE-RUNTIME-001`
 - `DVR-RULE-RUNTIME-002`
@@ -81,6 +83,7 @@
 - `DVR-RULE-MCP-DIAG-002`
 - `DVR-RULE-SPAWN-001`
 - `DVR-RULE-SCENE-001`
+- `DVR-RULE-SYNC-003`
 - `DVR-RULE-RUNTIME-001`
 - `DVR-RULE-SAMPLE-003`
 - `DVR-RULE-SAMPLE-001`
@@ -132,6 +135,8 @@
 - `DVR-RULE-NET-002`
 - `DVR-RULE-SYNC-001`
 - `DVR-RULE-SYNC-002`
+- `DVR-RULE-SYNC-003`
+- `DVR-RULE-SYNC-004`
 - `DVR-RULE-SPAWN-001`
 - `DVR-RULE-SCENE-001`
 - `DVR-RULE-RUNTIME-001`
@@ -221,3 +226,4 @@
 | `2026-04-01` | `初始化角色规则包，按角色拆分规则消费入口` | `Codex` |
 | `2026-04-02` | `把 Unity MCP P1 规则包接入所有角色默认读取路径，并补充 unity-configurer / review-checker 的 rule_ids` | `Codex` |
 | `2026-04-03` | `补充屏幕 HUD / Canvas Scaler / creator UI 层级规则到 unity-configurer 与 ui-art 入口` | `Codex` |
+| `2026-04-04` | `新增 DVR-RULE-SYNC-003/004 到 lua-programmer、unity-configurer、review-checker 的核心 rule_ids` | `Codex` |

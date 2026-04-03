@@ -274,6 +274,44 @@
   - [docs/douyin-vworld-codegen-playbook.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-codegen-playbook.md)
   - [docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-reference/PLATFORM-CONSTRAINTS.md)
 
+### DVR-RULE-SYNC-003
+
+- Category: `network_sync`
+- Severity: `blocker`
+- Summary: 任何声明 `@varSync` 的脚本实例，必须满足“网络脚本启用 + 同步变量绑定存在”
+- Applies To: `unity-configurer / lua-programmer / review / checker / debug`
+- Detection:
+  - 脚本含 `@varSync` 声明，但对象侧 `DouyinScript.IsNetworked=false`
+  - 或对象侧缺少对应同步变量绑定（例如 `ParaLuaBindingData` 未包含目标变量）
+  - 或运行态出现“主权为真但同步变量对象缺失”的配置漂移现象
+- Primary Sources:
+  - `/Users/_work/douyin-virtual-world-docs/douyin-virtual-world-dev-guide.md`
+  - `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinScript/00_DouyinScript_Overview.md`
+  - `/Users/_work/douyin-virtual-world-docs/5-agent-knowledge-base/02-Network-Sync_多人联网与同步/多人联网概述.md`
+- Repo References:
+  - [docs/douyin-vworld-codegen-playbook.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-codegen-playbook.md)
+  - [docs/unity-scene-config-checklist.md](/Users/_work/code/Claude-Code-Game-Studios/docs/unity-scene-config-checklist.md)
+  - [docs/ai-game-developer-mcp-tool-notes.md](/Users/_work/code/Claude-Code-Game-Studios/docs/ai-game-developer-mcp-tool-notes.md)
+
+### DVR-RULE-SYNC-004
+
+- Category: `network_sync`
+- Severity: `high`
+- Summary: 同步变量写入失败必须产出可分类的失败原因，并可在 validation/reconciliation 中追溯
+- Applies To: `lua-programmer / review / checker / qa / orchestrator`
+- Detection:
+  - 同步写入失败只给出笼统失败结果，无法区分前置条件不满足类型
+  - 运行日志/提示/验证工件无法映射到明确 `root_cause` 与 `violated_rules`
+  - follow-up 任务无法基于失败类别做稳定派发
+- Primary Sources:
+  - `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinNetService/01_DouyinNetService.isNetworkSettled.md`
+  - `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinScript/05_DouyinScript.HasOwnership.md`
+  - `/Users/_work/douyin-virtual-world-docs/douyin-virtual-world-dev-guide.md`
+- Repo References:
+  - [docs/validation-report-schema.md](/Users/_work/code/Claude-Code-Game-Studios/docs/validation-report-schema.md)
+  - [docs/review-checker-output-template.md](/Users/_work/code/Claude-Code-Game-Studios/docs/review-checker-output-template.md)
+  - [docs/douyin-vworld-codegen-playbook.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-codegen-playbook.md)
+
 ### DVR-RULE-SPAWN-001
 
 - Category: `network_spawn`
@@ -686,3 +724,4 @@
 |------|------|------|
 | `2026-04-01` | `初始化可枚举的 Douyin VWorld rule catalog，沉淀今天联调确认的高风险规则` | `Codex` |
 | `2026-04-03` | `新增屏幕 HUD 必须采用 Canvas/UGUI、Canvas Scaler 适配与 creator UI 层级避让规则` | `Codex` |
+| `2026-04-04` | `新增同步变量前置配置一致性与同步写失败原因可追溯规则（DVR-RULE-SYNC-003/004）` | `Codex` |

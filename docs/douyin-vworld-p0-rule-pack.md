@@ -89,9 +89,13 @@
 
 - `@varSync` 变量在 `OnNetSpawned()` 后再安全使用
 - `SetValue()` 只能由主权方调用
+- 声明 `@varSync` 的脚本实例必须启用网络脚本并可回读到对应同步变量绑定
+- 同步写入失败必须提供可分类原因，避免只输出笼统失败结果
 - Rule IDs:
   - `DVR-RULE-SYNC-001`
   - `DVR-RULE-SYNC-002`
+  - `DVR-RULE-SYNC-003`
+  - `DVR-RULE-SYNC-004`
 
 ### P0-11 场景基础对象
 
@@ -124,3 +128,4 @@
 | Date | Change | By |
 |------|------|------|
 | `2026-04-01` | `初始化 P0 blocker rule pack，把高频阻断规则从全量手册中收出来` | `Codex` |
+| `2026-04-04` | `补充同步变量前置配置一致性与失败原因可追溯要求（DVR-RULE-SYNC-003/004）` | `Codex` |

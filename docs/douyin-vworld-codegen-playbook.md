@@ -90,6 +90,8 @@
 - `DVR-RULE-NET-002`
 - `DVR-RULE-SYNC-001`
 - `DVR-RULE-SYNC-002`
+- `DVR-RULE-SYNC-003`
+- `DVR-RULE-SYNC-004`
 
 适用：
 
@@ -314,6 +316,27 @@ end
   - L1 `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinScript/30-DouyinScript.HasOwnership.md`
   - L1 `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinScript/05_DouyinScript.HasOwnership.md`
   - L1 `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinScript/00_DouyinScript_Overview.md`
+
+### 11.1 声明了 `@varSync` 的脚本，必须同时满足“网络脚本启用 + 变量绑定可回读”
+
+- 只在 Lua 文件里声明 `@varSync` 不代表运行态一定可用
+- 需要在对象侧确认 `DouyinScript.IsNetworked=true`
+- 需要确认对象侧能回读到对应同步变量绑定（例如 `ParaLuaBindingData` 中存在目标变量）
+- 若运行态出现“主权为真但同步变量对象缺失”，优先判定为同步配置不一致，而不是业务逻辑错误
+- Source:
+  - L1 `/Users/_work/douyin-virtual-world-docs/douyin-virtual-world-dev-guide.md`
+  - L1 `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinScript/00_DouyinScript_Overview.md`
+  - L1 `/Users/_work/douyin-virtual-world-docs/5-agent-knowledge-base/02-Network-Sync_多人联网与同步/多人联网概述.md`
+
+### 11.2 同步写入失败必须输出“可分类原因”，禁止只给笼统失败
+
+- 对同步变量写入路径，至少要能区分前置条件失败类别（例如网络未稳定、无主权、同步变量未绑定、写接口不可用）
+- 失败原因分类是通用机制，不要求固定文案；文案可项目自定义
+- validation/reconciliation 必须能追溯到失败类别，不应只保留“写入失败”这类不可行动结论
+- Source:
+  - L1 `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinNetService/01_DouyinNetService.isNetworkSettled.md`
+  - L1 `/Users/_work/douyin-virtual-world-docs/3-douyin-virtual-world-api/DouyinScript/05_DouyinScript.HasOwnership.md`
+  - L1 `/Users/_work/douyin-virtual-world-docs/douyin-virtual-world-dev-guide.md`
 
 ### 12. `OnNetSpawned()` 不等于“网络环境已完全就绪”
 
