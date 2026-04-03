@@ -1,12 +1,13 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file captures repository guidance for AI-assisted development in this repository.
 
 ---
 
-# Claude Code Game Studios — Douyin Virtual World Edition
+# Codex Douyin VWorld Dev System
 
-抖音虚拟世界开发框架，基于 33 个专业化 agents 协作。
+这是一个面向抖音虚拟世界的 AI 开发系统仓库，不是某个具体游戏项目。
+目标是沉淀一套可复用的开发方法、工作流、角色分工、模板和代码规范。
 
 ## Technology Stack
 
@@ -17,12 +18,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Framework**: DouyinGameplayLuaFramework
 - **Version Control**: Git with trunk-based development
 
-## Quick Start
+## Current Runtime
 
-- **开发抖音虚拟世界游戏**: 使用全局技能 `/douyin-vworld-dev`
-- **头脑风暴游戏创意**: 运行 `/brainstorm`
-- **设计游戏系统**: 运行 `/design-system [system-name]`
-- **管理开发冲刺**: 运行 `/sprint-plan`
+- 当前主工作分支：`codex-douyin-vworld-system`
+- 当前运行时：Codex
+- `.claude/` 目录中的 agents、skills、hooks 仍然保留，作为领域知识和工作流素材继续演进
+- 带有 Claude Code / AskUserQuestion 假设的内容，需要在此分支逐步迁移
 
 ## Project Structure
 
@@ -42,28 +43,23 @@ Assets/GamePlay/
 Agents 分为三个层级：
 
 - **Tier 1 (Directors)**: `creative-director`, `technical-director`, `producer`
-- **Tier 2 (Leads)**: `game-designer`, `lead-programmer`, `art-director`, `audio-director`, `narrative-director`, `qa-lead`, `release-manager`, `localization-lead`
+- **Tier 2 (Leads)**: `game-designer`, `douyin-vworld-architect`, `art-director`, `audio-director`, `narrative-director`, `qa-lead`, `release-manager`, `localization-lead`
 - **Tier 3 (Specialists)**: 程序员、设计师、艺术家、测试人员等
 
 **Platform Specialists**:
-- `unity-specialist` — Unity 编辑器配置
-- `douyin-vworld-specialist` — Lua/SDK/框架专家
+- `unity-configurer` — Unity 编辑器配置、场景和预制体接线
+- `douyin-vworld-programmer` — Lua/SDK/框架实现专家
 
 详细列表见 `.claude/docs/agent-roster.md`。
 
-## Common Skills
+## Recommended Work Modes
 
-| Command | Purpose |
-|---------|---------|
-| `/douyin-vworld-dev` | 抖音虚拟世界开发（全局技能） |
-| `/brainstorm` | 游戏创意头脑风暴 |
-| `/design-system` | 系统设计文档编写 |
-| `/design-review` | 设计文档审查 |
-| `/code-review` | 代码质量审查 |
-| `/sprint-plan` | 冲刺计划 |
-| `/team-*` | 多 agent 协作工作流 |
+- 让 AI 帮你输出一个系统设计草案
+- 让 AI 把系统拆成 Lua 实现任务和 Unity 配置任务
+- 让 AI 审查目录结构、规则、模板或技能定义
+- 让 AI 直接修改这套开发系统本身
 
-所有 37 个技能见 `.claude/docs/skills-reference.md`。
+历史技能清单见 `.claude/docs/skills-reference.md`，但在 Codex 中应把它们理解为“可复用工作流说明”，而不是必须依赖 `/命令` 入口。
 
 ## Path-Scoped Rules
 
@@ -118,7 +114,7 @@ Agents 分为三个层级：
 - 写入文件前获取明确批准："我可以写入 [path] 吗？"
 - 未经用户指示不得提交
 
-详细协议见 `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md`。
+在 Codex 中，交互协议仍然保持相同原则，但决策捕获优先使用普通对话和明确选项，而不是依赖 `AskUserQuestion`。
 
 ## Coding Standards
 
@@ -142,3 +138,4 @@ Agents 分为三个层级：
 
 - **全局技能**: `~/.claude/skills/douyin-vworld-dev/SKILL.md`
 - **本地文档**: `docs/douyin-vworld-reference/`
+- **迁移说明**: `docs/codex-migration-plan.md`

@@ -31,7 +31,7 @@ View 层规范，适配移动端触控操作。
 -- ✅ 正确：View 通过 System 修改数据
 function CoinView:Start()
     self._listeners = {}
-    table.insert(self._listeners, EvtMsgSystem:On("OnCoinChanged", function(data)
+    table.insert(self._listeners, EvtMsgSystem:On("OnCoinChanged", function(eventName, data)
         self:UpdateDisplay(data)
     end))
 end
@@ -70,8 +70,12 @@ end
 function MyView:OnDestroy()
     if self._listeners then
         for _, listener in ipairs(self._listeners) do
-            EvtMsgSystem:Off(listener)
+            EvtMsgSystem:Off("OnCoinChanged", listener)
         end
     end
 end
 ```
+
+- View 依赖本地 `Player / Actor` 时，不要默认 `Start()` 就能拿到有效对象
+- 需要结合 `OnPlayerJoined()`、`OnActorSpawned()` 或其他生命周期回调判空处理
+- 如果运行时出现多个脚本上下文，只有拿到有效 `self.gameObject` / 关键组件的实例才应注册监听

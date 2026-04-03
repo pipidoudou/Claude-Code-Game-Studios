@@ -3,8 +3,19 @@ name: map-systems
 description: "Decompose a game concept into individual systems, map dependencies, prioritize design order, and create the systems index."
 argument-hint: "[optional: 'next' to pick highest-priority undesigned system, or a system name to hand off to /design-system]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, TodoWrite
+allowed-tools: Read, Glob, Grep, Write, Edit, TodoWrite
 ---
+
+## Codex Compatibility
+
+当前分支中，这个文件应作为 Codex 的“系统拆解与依赖映射工作流规范”使用。
+不要依赖 `AskUserQuestion`，改为通过普通对话展示系统列表、依赖和优先级，然后让用户直接反馈。
+
+推荐的 Codex 入口语句：
+
+- “把这个抖音虚拟世界概念拆成系统，并排设计顺序”
+- “基于现有概念文档生成或更新 systems index”
+- “从 systems index 里挑下一个最该设计的系统”
 
 When this skill is invoked:
 
@@ -37,7 +48,7 @@ for systems decomposition.
 
 **If the systems index already exists:**
 - Read it and present current status to the user
-- Use `AskUserQuestion` to ask:
+- Use normal conversation text to ask:
   "The systems index already exists with [N] systems ([M] designed, [K] not started).
   What would you like to do?"
   - Options: "Update the index with new systems", "Design the next undesigned system",

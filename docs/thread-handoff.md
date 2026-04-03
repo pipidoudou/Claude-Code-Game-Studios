@@ -94,6 +94,11 @@ Every new thread should read these inputs in this order:
 5. active round `run-log.md`
 6. the most recent validation or QA artifact for the same feature
 
+If the task is a flagship-speed or template task, also read:
+
+- `docs/flagship-speedup-package.md`
+- `docs/douyin-vworld-stable-pattern-templates.md`
+
 If the task is Unity-facing, also read:
 
 - `docs/douyin-vworld-unity-mcp-p1-rule-pack.md`
@@ -109,21 +114,27 @@ If the task is review-facing, also read:
 As of `2026-04-03`:
 
 - flagship feature: `elemental-tycoon`
-- latest completed runtime round: `round-06`
-- next round to open: `round-07`
+- latest completed runtime round: `round-08`
+- next round to open: `round-09`
 - stable baseline:
   - extractor activation
   - battle reward loop
   - extractor upgrade
   - passive economy
   - second node `ET_RefineryPad_A` unlock + activation
+  - expansion unlock `ET_ExpansionZone_A`
+  - post-expansion challenge `ET_BattleGate_Beta`
+
+- current workflow rule:
+  - do not default to single-object micro-slice rounds
+  - open the next round as a `playable stage pack` unless the task is a blocker fix or a single-variable experiment
 
 Use these runtime artifacts first:
 
-- [output/agent-runs/elemental-tycoon/round-06/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/status.json)
-- [output/agent-runs/elemental-tycoon/round-06/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/run-log.md)
-- [output/agent-runs/elemental-tycoon/round-06/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/validation-report.json)
-- [output/agent-runs/elemental-tycoon/round-06/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/reconciliation.json)
+- [output/agent-runs/elemental-tycoon/round-08/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/status.json)
+- [output/agent-runs/elemental-tycoon/round-08/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/run-log.md)
+- [output/agent-runs/elemental-tycoon/round-08/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/validation-report.json)
+- [output/agent-runs/elemental-tycoon/round-08/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/reconciliation.json)
 
 If the thread touches interactive prefab behavior, also read:
 
@@ -131,6 +142,7 @@ If the thread touches interactive prefab behavior, also read:
 - [docs/unity-debug-versioning-protocol.md](/Users/_work/code/Claude-Code-Game-Studios/docs/unity-debug-versioning-protocol.md)
 - [output/agent-runs/elemental-tycoon/round-06/snapshots/et.r06.refinery-shell-compare.01-before.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/snapshots/et.r06.refinery-shell-compare.01-before.md)
 - [output/agent-runs/elemental-tycoon/round-06/snapshots/et.r06.refinery-shell-compare.01-after.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/snapshots/et.r06.refinery-shell-compare.01-after.md)
+- [docs/douyin-vworld-stable-pattern-templates.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-stable-pattern-templates.md)
 
 ## Required Handoff Payload
 

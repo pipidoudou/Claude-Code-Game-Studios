@@ -1,0 +1,33 @@
+{
+  "reconciliation_id": "coin-collection.phase1.round-01.reconcile",
+  "source_report": "output/agent-runs/coin-collection/round-01/validation-report.json",
+  "source_root_cause_level": "unity_config",
+  "source_rules": [
+    "DVR-RULE-SAMPLE-002"
+  ],
+  "root_cause_applied": true,
+  "decision": "fix_then_repeat",
+  "blocking_deviations": [],
+  "followup_tasks": [
+    {
+      "task_id": "coin.r2.unity-billboard-placeholder",
+      "role": "unity-configurer",
+      "goal": "为玩家补最小 CoinBillboard 头顶 UI 占位对象",
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "CoinBillboard 存在、绑定 CoinBillboardView、包含可见文本占位",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ]
+    }
+  ],
+  "contract_updates_needed": [],
+  "user_decision_needed": false
+}

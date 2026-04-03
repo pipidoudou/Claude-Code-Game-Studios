@@ -1,0 +1,51 @@
+{
+  "feature": "elemental-tycoon",
+  "round": "round-02",
+  "status": "completed",
+  "pre_execution_gate": "passed",
+  "pre_reconciliation_gate": "passed",
+  "dispatch": {
+    "producer": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "game-designer": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "architect": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "lua-programmer": {
+      "delivery_status": "completed",
+      "capability_status": "partially_verified"
+    },
+    "unity-configurer": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "ui-art": {
+      "delivery_status": "completed",
+      "capability_status": "partially_verified"
+    },
+    "technical-artist": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "review-checker": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "qa-tester": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "orchestrator": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    }
+  },
+  "next_action": "Open round-03 from stronger feedback presentation and fuller economy-to-battle path playtest",
+  "artifact_health_gate": "passed"
+}

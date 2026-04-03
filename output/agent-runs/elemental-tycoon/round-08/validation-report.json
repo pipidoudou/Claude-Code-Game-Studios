@@ -1,0 +1,83 @@
+{
+  "report_id": "elemental-tycoon.round-08.validation",
+  "feature": "Elemental Tycoon",
+  "phase": "round-08",
+  "round": "round-08",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-08/task-pack.json",
+  "summary": {
+    "status": "pass",
+    "blocking_count": 0,
+    "non_blocking_count": 0,
+    "passed_count": 4,
+    "notes": [
+      "round-08 post-expansion challenge path passed after objective refresh and world-text rendering fixes."
+    ]
+  },
+  "root_cause": {
+    "level": "logic_and_presentation",
+    "judgement": "one runtime objective overwrite and one world-text rendering issue were fixed before final QA pass",
+    "preconditions_checked": [
+      "expansion unlock path",
+      "post-expansion challenge gate trigger",
+      "reward grant and objective progression",
+      "expansion world-text presentation"
+    ],
+    "why_not_lower_level": [
+      "the initial failure was not caused by contract mismatch or missing scene object; it came from runtime event orchestration and prompt transform handling",
+      "after the fixes, the same content slice passed end-to-end without requiring scope or contract changes"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "et.r8.runtime.01",
+      "name": "Post-expansion challenge gate can be entered after expansion unlock",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "evidence": [
+        "qa confirmed ET_BattleGate_Beta triggered successfully after ET_ExpansionZone_A unlock"
+      ]
+    },
+    {
+      "check_id": "et.r8.runtime.02",
+      "name": "Objective remains on post-expansion-complete state after reward grant",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002"
+      ],
+      "evidence": [
+        "qa confirmed HUD objective no longer reverted to 前往扩张区挑战入口 after challenge completion"
+      ]
+    },
+    {
+      "check_id": "et.r8.runtime.03",
+      "name": "Expansion world prompt text renders upright after fix",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "evidence": [
+        "qa confirmed ET_ExpansionZone_A and ET_BattleGate_Beta prompt text now renders upright"
+      ]
+    },
+    {
+      "check_id": "et.r8.runtime.04",
+      "name": "Round-08 stayed within scope",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "evidence": [
+        "fixes were limited to objective refresh logic and prompt transform handling; no scope expansion was introduced"
+      ]
+    }
+  ],
+  "deviations": [],
+  "recommended_actions": [
+    "advance to round-09 scope decision from the stable round-08 post-expansion challenge baseline"
+  ]
+}

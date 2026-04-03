@@ -1,0 +1,169 @@
+{
+  "reconciliation_id": "coin-collection.phase1.reconcile-01",
+  "source_report": "docs/examples/coin-collection-validation-report-example.json",
+  "source_root_cause_level": "unity_config",
+  "source_rules": [
+    "DVR-RULE-SAMPLE-001",
+    "DVR-RULE-SAMPLE-002"
+  ],
+  "root_cause_applied": true,
+  "decision": "fix_then_repeat",
+  "blocking_deviations": [],
+  "notes": [
+    "source_report.root_cause.level = unity_config，因此本轮 follow-up 仍优先派给 unity-configurer / ui-art，而不是 lua-programmer。"
+  ],
+  "followup_tasks": [
+    {
+      "task_id": "coin.fix.scene-manager-object",
+      "role": "unity-configurer",
+      "goal": "在 SampleScene 中创建 CoinCollectionManagers 并按契约挂载脚本",
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "读取对象命名和脚本挂载要求"
+        },
+        {
+          "kind": "report",
+          "ref": "docs/examples/coin-collection-validation-report-example.json",
+          "purpose": "读取对应偏差"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "CoinCollectionManagers",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改契约外命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-001"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "CoinCollectionManagers 已存在且脚本挂载正确",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-inspector",
+        "review-checker"
+      ],
+      "status": "pending",
+      "notes": [
+        "由 coin.dev.missing-manager-object 生成"
+      ]
+    },
+    {
+      "task_id": "coin.fix.scene-coin-object",
+      "role": "unity-configurer",
+      "goal": "在 SampleScene 中创建 Coin_001 并配置 Trigger Collider 与 DouyinScript",
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "读取对象命名和组件要求"
+        },
+        {
+          "kind": "report",
+          "ref": "docs/examples/coin-collection-validation-report-example.json",
+          "purpose": "读取对应偏差"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "Coin_001",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改契约外命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-001"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "Coin_001 已存在且 Collider 为 Trigger，脚本挂载正确",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-inspector",
+        "review-checker"
+      ],
+      "status": "pending",
+      "notes": [
+        "由 coin.dev.missing-coin-object 生成"
+      ]
+    },
+    {
+      "task_id": "coin.fix.ui-placeholder-plan",
+      "role": "ui-art",
+      "goal": "补一份 CoinBillboard 最小占位方案并回写契约",
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "读取 UI 契约"
+        },
+        {
+          "kind": "report",
+          "ref": "docs/examples/coin-collection-validation-report-example.json",
+          "purpose": "读取 UI 验证缺口"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "CoinBillboard placeholder plan",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不擅自更改事件命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "契约已补齐 UI 占位方案",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": false
+        }
+      ],
+      "handoff_to": [
+        "architect",
+        "lua-programmer",
+        "unity-configurer"
+      ],
+      "status": "pending",
+      "notes": [
+        "由 coin.dev.ui-placeholder-gap 生成"
+      ]
+    }
+  ],
+  "contract_updates_needed": [
+    "如 UI 占位命名与当前契约不同，先更新契约再推进实现"
+  ],
+  "user_decision_needed": false
+}

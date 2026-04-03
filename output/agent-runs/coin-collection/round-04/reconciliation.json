@@ -1,0 +1,39 @@
+{
+  "reconciliation_id": "coin-collection.phase1.round-04.reconcile",
+  "source_report": "output/agent-runs/coin-collection/round-04/validation-report.json",
+  "source_root_cause_level": "unknown",
+  "source_rules": [],
+  "root_cause_applied": false,
+  "decision": "advance",
+  "blocking_deviations": [],
+  "followup_tasks": [
+    {
+      "task_id": "coin.r5.sdk-runtime-validation",
+      "role": "review-checker",
+      "goal": "在 SDK 调试器中验证 Actor 驱动的金币收集循环",
+      "must_follow_rules": [
+        "DVR-RULE-RUNTIME-001",
+        "DVR-RULE-RUNTIME-002",
+        "DVR-RULE-LIFECYCLE-002",
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "按运行时 Player/Actor 语义验证金币触发、UI 刷新和 Billboard 跟随",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-001",
+            "DVR-RULE-RUNTIME-002",
+            "DVR-RULE-LIFECYCLE-002",
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-EVENT-002"
+          ],
+          "blocking": true
+        }
+      ]
+    }
+  ],
+  "contract_updates_needed": [],
+  "user_decision_needed": false
+}

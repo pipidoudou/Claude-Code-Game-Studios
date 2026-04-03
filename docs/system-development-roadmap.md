@@ -212,21 +212,23 @@
 截至 `2026-04-03`，当前实际状态是：
 
 - `coin-collection` 已稳定退到 smoke test
-- `elemental-tycoon` 已完成 `round-01` 到 `round-06`
+- `elemental-tycoon` 已完成 `round-01` 到 `round-08`
 - 当前可验证的旗舰样本基线已包含：
   - extractor activation
   - first battle reward loop
   - extractor Lv2 upgrade
   - passive economy ticks
   - second economy node `ET_RefineryPad_A`
+  - first expansion-zone unlock `ET_ExpansionZone_A`
+  - post-expansion challenge entry `ET_BattleGate_Beta`
 - 近期最重要的方法论升级不是新增玩法，而是：
   - 把 prefab interaction shell、最小调试日志、Unity 调试版本记录、project rule gate 前移到生成与 gate 阶段
 
 因此当前更合理的近程焦点是：
 
-1. 用稳定的 `round-06` 版本作为新的 baseline
-2. 从 `round-07` 开始继续扩旗舰样本
-3. 继续压低“首次生成就违反规范”的概率
+1. 用稳定的 `round-08` 版本作为新的 baseline
+2. 先安装提速改造包，再继续扩旗舰样本
+3. 把后续 round 粒度升级为 playable stage packs
 
 当前不建议把主要精力转向：
 
@@ -247,6 +249,7 @@
 - 旗舰样本
 - 精简核心组工作室主验证对象
 - 设计、实现、验证、QA、reconciliation 的真实闭环对象
+- 稳定模式模板的提炼来源
 
 ## Decision Rule
 

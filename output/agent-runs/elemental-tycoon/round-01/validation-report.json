@@ -1,0 +1,249 @@
+{
+  "report_id": "elemental-tycoon.round-01.validation",
+  "feature": "Elemental Tycoon",
+  "phase": "round-01",
+  "round": "round-01",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-01/task-pack.json",
+  "summary": {
+    "status": "concerns",
+    "blocking_count": 1,
+    "non_blocking_count": 2,
+    "passed_count": 6,
+    "notes": [
+      "旗舰样本主路径和工件链已就位，可开始真实 round。",
+      "当前示例性阻断仍集中在 HUD 接线层。"
+    ]
+  },
+  "root_cause": {
+    "level": "unity_config",
+    "judgement": "当前首个阻断主要落在场景与 UI 接线层，而不是平台入口或 Lua 架构层。",
+    "preconditions_checked": [
+      "index.lua 使用框架入口",
+      "Register 生命周期形状已符合要求",
+      "DouyinWorldRoot 和 loader 已存在",
+      "任务包与 contract 已对齐"
+    ],
+    "why_not_lower_level": [
+      "当前缺口集中在 HUD / world-space UI 未完整落地。"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "elemental-tycoon.task-pack.structure",
+      "kind": "checker",
+      "target": "task-pack-alignment",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "task pack 文档与 JSON 样例结构一致"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.scope-frame",
+        "et.r1.contract-freeze"
+      ],
+      "related_contract_sections": [
+        "Global Rule Pack"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.contract.coverage",
+      "kind": "contract_diff",
+      "target": "docs/elemental-tycoon-lua-unity-contract.md",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "Scene、Lua、UI、Battle、Validation 五块内容都已存在"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.contract-freeze"
+      ],
+      "related_contract_sections": [
+        "Scene Contract",
+        "Lua Module Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.loader.scene-root",
+      "kind": "mcp_readback",
+      "target": "DouyinWorldRoot / loader baseline",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "DouyinWorldRoot",
+        "CustomScriptsPath",
+        "NetSpawnObjectAsset"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.unity-scene-wiring"
+      ],
+      "related_contract_sections": [
+        "Scene Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.lua.register-shape",
+      "kind": "checker",
+      "target": "Register lifecycle",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "Register 生命周期结构符合 DVR-RULE-REGISTER-001"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.economy-building-lua"
+      ],
+      "related_contract_sections": [
+        "Lua Module Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.ui.hud-wiring",
+      "kind": "mcp_readback",
+      "target": "ET_HUDRoot",
+      "status": "fail",
+      "blocking": true,
+      "evidence": [
+        "HUDRoot 已命名，但关键文本和绑定点未完整落地"
+      ],
+      "violated_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "related_task_ids": [
+        "et.r1.unity-scene-wiring",
+        "et.r1.ui-hud"
+      ],
+      "related_contract_sections": [
+        "Scene Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.battle.reward-loop",
+      "kind": "manual",
+      "target": "battle-to-economy loop",
+      "status": "warn",
+      "blocking": false,
+      "evidence": [
+        "战斗奖励回流规则已定义，但反馈层还不够清晰"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.economy-building-lua",
+        "et.r1.ui-hud"
+      ],
+      "related_contract_sections": [
+        "First-Round Gameplay Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.qa.player-path",
+      "kind": "manual",
+      "target": "first-session player path",
+      "status": "warn",
+      "blocking": false,
+      "evidence": [
+        "玩家主路径已明确，但开局引导仍可能不够清晰"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.qa-playtest"
+      ],
+      "related_contract_sections": [
+        "First-Round Gameplay Contract"
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "elemental-tycoon.dev.hud-not-fully-wired",
+      "severity": "high",
+      "kind": "missing",
+      "description": "HUDRoot 已定义，但关键货币、元素数和目标提示尚未形成完整接线。",
+      "source": "mcp_readback",
+      "root_cause_level": "unity_config",
+      "violated_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "related_task_ids": [
+        "et.r1.unity-scene-wiring",
+        "et.r1.ui-hud"
+      ],
+      "related_targets": [
+        "ET_HUDRoot"
+      ],
+      "blocking": true
+    },
+    {
+      "deviation_id": "elemental-tycoon.dev.battle-reward-feedback-thin",
+      "severity": "medium",
+      "kind": "mismatch",
+      "description": "战斗奖励回流逻辑存在，但玩家反馈层还不够清晰。",
+      "source": "manual",
+      "root_cause_level": "business_logic",
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.economy-building-lua",
+        "et.r1.ui-hud"
+      ],
+      "related_targets": [
+        "BattleLoopSystem",
+        "RewardPopupView"
+      ],
+      "blocking": false
+    },
+    {
+      "deviation_id": "elemental-tycoon.dev.onboarding-clarity-gap",
+      "severity": "medium",
+      "kind": "validation_gap",
+      "description": "首轮主路径可执行，但 QA 仍预期新玩家会在建造-升级-战斗切换处迷失。",
+      "source": "manual",
+      "root_cause_level": "mixed",
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r1.qa-playtest",
+        "et.r1.ui-hud"
+      ],
+      "related_targets": [
+        "ET_HUDRoot",
+        "ET_BuildPromptAnchor"
+      ],
+      "blocking": false
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "elemental-tycoon.fix.reward-feedback",
+      "owner_role": "lua-programmer",
+      "goal": "让战斗奖励回流在 HUD / 世界空间 UI 中更易读。",
+      "addresses": [
+        "elemental-tycoon.dev.battle-reward-feedback-thin"
+      ],
+      "priority": "p1",
+      "blocking": false
+    },
+    {
+      "action_id": "elemental-tycoon.fix.onboarding-copy",
+      "owner_role": "ui-art",
+      "goal": "压缩和重写首轮目标提示文案，提高新玩家可理解性。",
+      "addresses": [
+        "elemental-tycoon.dev.onboarding-clarity-gap"
+      ],
+      "priority": "p1",
+      "blocking": false
+    },
+    {
+      "action_id": "elemental-tycoon.fix.hud-wiring",
+      "owner_role": "unity-configurer",
+      "goal": "把 HUDRoot、核心文本和数据绑定点接完整。",
+      "addresses": [
+        "elemental-tycoon.dev.hud-not-fully-wired"
+      ],
+      "priority": "p0",
+      "blocking": true
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "report_id": "coin-collection.phase1.runtime-framework-init.validation",
+  "feature": "Coin Collection",
+  "phase": "phase1",
+  "source_contract": "docs/coin-collection-lua-unity-contract.md",
+  "source_task_pack": "docs/examples/coin-collection-task-pack-example.json",
+  "summary": {
+    "status": "fail",
+    "blocking_count": 2,
+    "non_blocking_count": 2,
+    "passed_count": 3,
+    "notes": [
+      "这是一个用于演示真实运行时调试场景的样例。",
+      "重点是展示 GetSys nil 时 review-checker 如何先给出 framework_init 判断。"
+    ]
+  },
+  "root_cause": {
+    "level": "framework_init",
+    "judgement": "当前主要阻断在框架入口或 IOC 初始化链，业务 symptom 应视为连带结果，不应先修改 CoinCollection 业务模块。",
+    "preconditions_checked": [
+      "调试器日志中报错对象为框架服务对象 AnimSystemRigster。",
+      "报错类型为 attempt to call a nil value (global 'GetSys')。",
+      "玩家侧 symptom 同时表现为金币未隐藏、UI 未刷新、Billboard 未跟随。"
+    ],
+    "why_not_lower_level": [
+      "GetSys 为 nil 发生在框架服务对象，早于 CoinCollection 业务逻辑执行。",
+      "如果框架 IOC 全局未建立，即使继续修改 CoinTriggerView / CoinBillboardView，也无法从根上恢复运行时行为。"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "coin.runtime.log-framework-getsys-nil",
+      "kind": "manual",
+      "target": "AnimSystemRigster runtime log",
+      "status": "fail",
+      "blocking": true,
+      "violated_rules": [
+        "DVR-RULE-IOC-001"
+      ],
+      "evidence": [
+        "AnimSystemRigster.lua:47 报 attempt to call a nil value (global 'GetSys')",
+        "报错对象属于框架服务层，而不是 CoinCollection 自定义模块"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Lua Contract",
+        "Validation Plan"
+      ]
+    },
+    {
+      "check_id": "coin.runtime.index-entry-reviewed",
+      "kind": "checker",
+      "target": "Assets/GamePlay/index.lua",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "已核对 index.lua 需要先回到官方最小入口口径",
+        "review-checker 已将问题优先归类为框架初始化链排查，而不是业务 fallback"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Lua Contract"
+      ]
+    },
+    {
+      "check_id": "coin.runtime.scene-loader-preconditions",
+      "kind": "mcp_readback",
+      "target": "DouyinWorldRoot / 游戏框架 / CustomScriptsPath",
+      "status": "pass",
+      "blocking": false,
+      "violated_rules": [],
+      "evidence": [
+        "场景存在 DouyinWorldRoot",
+        "场景存在 游戏框架",
+        "CustomScriptsPath 指向 Assets/GamePlay"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Scene Contract"
+      ]
+    },
+    {
+      "check_id": "coin.runtime.coin-trigger-symptom",
+      "kind": "manual",
+      "target": "玩家进入 Coin_001 触发区",
+      "status": "warn",
+      "blocking": false,
+      "violated_rules": [
+        "DVR-RULE-IOC-001"
+      ],
+      "evidence": [
+        "玩家进入后金币没有立即隐藏",
+        "该 symptom 当前应视为上游 framework_init 问题未解决前的连带结果"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Manual Validation"
+      ]
+    },
+    {
+      "check_id": "coin.runtime.billboard-refresh-symptom",
+      "kind": "manual",
+      "target": "CoinBillboard text refresh",
+      "status": "warn",
+      "blocking": false,
+      "violated_rules": [
+        "DVR-RULE-IOC-001"
+      ],
+      "evidence": [
+        "Coins: 0 未刷新到 Coins: 1",
+        "当前不应先判定为 CoinBillboardView 业务逻辑错误"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Manual Validation"
+      ]
+    },
+    {
+      "check_id": "coin.runtime.billboard-follow-symptom",
+      "kind": "manual",
+      "target": "CoinBillboard follow actor",
+      "status": "warn",
+      "blocking": false,
+      "violated_rules": [
+        "DVR-RULE-IOC-001"
+      ],
+      "evidence": [
+        "CoinBillboard 未跟随本地 Actor 位置",
+        "在 framework_init 未恢复前，该 symptom 仍不足以单独指向业务层"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Manual Validation"
+      ]
+    },
+    {
+      "check_id": "coin.runtime.framework-vs-business-layering",
+      "kind": "contract_diff",
+      "target": "review-checker root cause classification",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "本报告已把 root_cause.level 归类为 framework_init",
+        "已明确 symptom 与根因层级分离"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Validation Plan"
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "coin.dev.framework-getsys-global-missing",
+      "severity": "high",
+      "kind": "unexpected",
+      "description": "框架服务对象运行时出现 GetSys 全局为 nil，说明 IOC 初始化链未按预期进入当前 Lua 环境。",
+      "source": "manual",
+      "root_cause_level": "framework_init",
+      "violated_rules": [
+        "DVR-RULE-IOC-001"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_targets": [
+        "Assets/GamePlay/index.lua",
+        "AnimSystemRigster runtime log",
+        "DouyinScriptLoader"
+      ],
+      "blocking": true
+    },
+    {
+      "deviation_id": "coin.dev.framework-init-investigation-gap",
+      "severity": "high",
+      "kind": "validation_gap",
+      "description": "当前需要先补一轮框架入口、脚本加载路径与 IOC 初始化链排查，再继续判断业务模块是否有问题。",
+      "source": "manual",
+      "root_cause_level": "framework_init",
+      "violated_rules": [
+        "DVR-RULE-ENTRY-001",
+        "DVR-RULE-LOADER-001",
+        "DVR-RULE-IOC-001"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_targets": [
+        "Assets/GamePlay/index.lua",
+        "DouyinWorldRoot",
+        "游戏框架"
+      ],
+      "blocking": true
+    },
+    {
+      "deviation_id": "coin.dev.coin-loop-runtime-symptom",
+      "severity": "medium",
+      "kind": "unexpected",
+      "description": "金币未隐藏、UI 未刷新、Billboard 未跟随属于当前框架初始化阻断下的连带 symptom，暂不直接归因为业务逻辑实现错误。",
+      "source": "manual",
+      "root_cause_level": "framework_init",
+      "violated_rules": [
+        "DVR-RULE-IOC-001"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_targets": [
+        "Coin_001",
+        "CoinBillboard",
+        "CoinCollection runtime loop"
+      ],
+      "blocking": false
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "coin.fix.framework-entry-and-ioc-chain",
+      "owner_role": "review-checker",
+      "goal": "先按 getsys-nil debug checklist 核对官方入口、CustomScriptsPath 与 IOC 初始化链，再输出二次验证结果。",
+      "addresses": [
+        "coin.dev.framework-getsys-global-missing",
+        "coin.dev.framework-init-investigation-gap"
+      ],
+      "priority": "p0",
+      "blocking": true
+    },
+    {
+      "action_id": "coin.fix.framework-scene-loader-review",
+      "owner_role": "unity-configurer",
+      "goal": "复核 DouyinWorldRoot、DouyinScriptLoader、游戏框架 prefab 与脚本加载前提是否完全符合官方接线要求。",
+      "addresses": [
+        "coin.dev.framework-init-investigation-gap"
+      ],
+      "priority": "p0",
+      "blocking": true
+    },
+    {
+      "action_id": "coin.fix.runtime-loop-reverify-after-framework",
+      "owner_role": "review-checker",
+      "goal": "仅在 framework_init 问题解除后，再重新验证金币隐藏、UI 刷新和 Billboard 跟随是否仍有业务层偏差。",
+      "addresses": [
+        "coin.dev.coin-loop-runtime-symptom"
+      ],
+      "priority": "p1",
+      "blocking": false
+    }
+  ]
+}

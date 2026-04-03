@@ -6,8 +6,30 @@
 echo "=== SESSION STATE BEFORE COMPACTION ==="
 echo "Timestamp: $(date)"
 
+CONTEXT_FILE="context.md"
+
+if [ -x "tools/update-context.sh" ]; then
+    bash tools/update-context.sh >/dev/null 2>&1 || true
+fi
+
 # --- Active session state file ---
 STATE_FILE="production/session-state/active.md"
+if [ -f "$CONTEXT_FILE" ]; then
+    echo ""
+    echo "## Durable Project Handoff Context (from $CONTEXT_FILE)"
+    CONTEXT_LINES=$(wc -l < "$CONTEXT_FILE" 2>/dev/null | tr -d ' ')
+    if [ "$CONTEXT_LINES" -gt 120 ] 2>/dev/null; then
+        head -n 120 "$CONTEXT_FILE"
+        echo "... (truncated — $CONTEXT_LINES total lines, showing first 120)"
+    else
+        cat "$CONTEXT_FILE"
+    fi
+else
+    echo ""
+    echo "## No durable handoff context file found"
+    echo "Consider maintaining context.md for cross-thread recovery."
+fi
+
 if [ -f "$STATE_FILE" ]; then
     echo ""
     echo "## Active Session State (from $STATE_FILE)"
@@ -75,6 +97,7 @@ echo "Context compaction occurred at $(date)." \
 
 echo ""
 echo "## Recovery Instructions"
+echo "First read $CONTEXT_FILE for durable project context."
 echo "After compaction, read $STATE_FILE to recover full working context."
 echo "Then read any files listed above that are being actively worked on."
 echo "=== END SESSION STATE ==="

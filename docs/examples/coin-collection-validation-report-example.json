@@ -1,0 +1,262 @@
+{
+  "report_id": "coin-collection.phase1.validation",
+  "feature": "Coin Collection",
+  "phase": "phase1",
+  "source_contract": "docs/coin-collection-lua-unity-contract.md",
+  "source_task_pack": "docs/examples/coin-collection-task-pack-example.json",
+  "summary": {
+    "status": "concerns",
+    "blocking_count": 0,
+    "non_blocking_count": 3,
+    "passed_count": 5,
+    "notes": [
+      "当前样例展示的是 Phase 1 早期验证形态",
+      "示例重点是说明报告结构，不代表真实最新执行结果"
+    ]
+  },
+  "root_cause": {
+    "level": "unity_config",
+    "judgement": "当前样例中的主要偏差仍是场景对象和占位资源尚未落地，不是框架初始化链或业务逻辑实现错误。",
+    "preconditions_checked": [
+      "index.lua 已加载 DouyinGameplayLuaFramework.Scripts.index",
+      "index.lua 未误加载 Register",
+      "场景中存在 DouyinWorldRoot / 游戏框架 / Plane"
+    ],
+    "why_not_lower_level": [
+      "当前样例没有出现 GetSys/GetMol 为 nil 一类框架初始化 symptom。",
+      "当前 warning 主要集中在对象未创建和 UI 占位未提交，仍属于场景接线与资源落地层。"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "coin.checker.index-entry",
+      "kind": "checker",
+      "target": "Assets/GamePlay/index.lua",
+      "status": "pass",
+      "blocking": false,
+      "violated_rules": [],
+      "evidence": [
+        "已加载 DouyinGameplayLuaFramework.Scripts.index",
+        "未在 index.lua 中误加载 Register"
+      ],
+      "related_task_ids": [
+        "coin.t2.lua-scaffold"
+      ],
+      "related_contract_sections": [
+        "Lua Contract"
+      ]
+    },
+    {
+      "check_id": "coin.mcp.scene-baseline",
+      "kind": "mcp_readback",
+      "target": "Assets/Scenes/SampleScene.unity",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "场景中存在 DouyinWorldRoot",
+        "场景中存在 游戏框架",
+        "场景中存在 Plane"
+      ],
+      "related_task_ids": [
+        "coin.t3.unity-scene-wiring"
+      ],
+      "related_contract_sections": [
+        "Scene Contract"
+      ]
+    },
+    {
+      "check_id": "coin.mcp.coin-manager-object",
+      "kind": "mcp_readback",
+      "target": "CoinCollectionManagers",
+      "status": "warn",
+      "blocking": false,
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-001"
+      ],
+      "evidence": [
+        "示例阶段假设该对象尚未实际创建"
+      ],
+      "related_task_ids": [
+        "coin.t3.unity-scene-wiring"
+      ],
+      "related_contract_sections": [
+        "Scene Contract"
+      ]
+    },
+    {
+      "check_id": "coin.mcp.coin-trigger-object",
+      "kind": "mcp_readback",
+      "target": "Coin_001",
+      "status": "warn",
+      "blocking": false,
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-001"
+      ],
+      "evidence": [
+        "示例阶段假设该对象尚未实际创建"
+      ],
+      "related_task_ids": [
+        "coin.t3.unity-scene-wiring"
+      ],
+      "related_contract_sections": [
+        "Scene Contract"
+      ]
+    },
+    {
+      "check_id": "coin.contract.ui-placeholder",
+      "kind": "contract_diff",
+      "target": "CoinBillboard placeholder plan",
+      "status": "warn",
+      "blocking": false,
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "evidence": [
+        "契约中已定义 UI 方向，但样例阶段未提交具体占位资源"
+      ],
+      "related_task_ids": [
+        "coin.t4.ui-placeholder"
+      ],
+      "related_contract_sections": [
+        "UI / Animation / Model Dependency Contract"
+      ]
+    },
+    {
+      "check_id": "coin.checker.task-pack-structure",
+      "kind": "contract_diff",
+      "target": "docs/examples/coin-collection-task-pack-example.json",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "任务包包含 pack_id、tasks、success_definition",
+        "各 task 具备 role、goal、validation、handoff_to"
+      ],
+      "related_task_ids": [
+        "coin.t1.contract-freeze"
+      ],
+      "related_contract_sections": [
+        "Agent Collaboration Contract"
+      ]
+    },
+    {
+      "check_id": "coin.manual.runtime-loop",
+      "kind": "manual",
+      "target": "玩家进入触发区 -> 金币+1 -> UI刷新",
+      "status": "skipped",
+      "blocking": false,
+      "evidence": [
+        "当前示例未进入真实运行时调试阶段"
+      ],
+      "related_task_ids": [
+        "coin.t5.validation"
+      ],
+      "related_contract_sections": [
+        "Manual Validation"
+      ]
+    },
+    {
+      "check_id": "coin.checker.lua-skeleton",
+      "kind": "checker",
+      "target": "Coin Collection Lua scaffold files",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "本样例仅表达通过后的目标状态"
+      ],
+      "related_task_ids": [
+        "coin.t2.lua-scaffold"
+      ],
+      "related_contract_sections": [
+        "Lua Contract"
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "coin.dev.missing-manager-object",
+      "severity": "medium",
+      "kind": "missing",
+      "description": "CoinCollectionManagers 尚未在场景中创建或未被验证读到",
+      "source": "mcp_readback",
+      "root_cause_level": "unity_config",
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-001"
+      ],
+      "related_task_ids": [
+        "coin.t3.unity-scene-wiring"
+      ],
+      "related_targets": [
+        "CoinCollectionManagers"
+      ],
+      "blocking": false
+    },
+    {
+      "deviation_id": "coin.dev.missing-coin-object",
+      "severity": "medium",
+      "kind": "missing",
+      "description": "Coin_001 尚未在场景中创建或未被验证读到",
+      "source": "mcp_readback",
+      "root_cause_level": "unity_config",
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-001"
+      ],
+      "related_task_ids": [
+        "coin.t3.unity-scene-wiring"
+      ],
+      "related_targets": [
+        "Coin_001"
+      ],
+      "blocking": false
+    },
+    {
+      "deviation_id": "coin.dev.ui-placeholder-gap",
+      "severity": "low",
+      "kind": "validation_gap",
+      "description": "UI 占位方案已有契约方向，但尚无具体资源或结构化提交",
+      "source": "contract_diff",
+      "root_cause_level": "unity_config",
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "related_task_ids": [
+        "coin.t4.ui-placeholder"
+      ],
+      "related_targets": [
+        "CoinBillboard placeholder plan"
+      ],
+      "blocking": false
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "coin.fix.create-manager-object",
+      "owner_role": "unity-configurer",
+      "goal": "在 SampleScene 中创建 CoinCollectionManagers 并按契约挂载脚本",
+      "addresses": [
+        "coin.dev.missing-manager-object"
+      ],
+      "priority": "p1",
+      "blocking": false
+    },
+    {
+      "action_id": "coin.fix.create-coin-object",
+      "owner_role": "unity-configurer",
+      "goal": "在 SampleScene 中创建 Coin_001 并配置 Trigger Collider 与 DouyinScript",
+      "addresses": [
+        "coin.dev.missing-coin-object"
+      ],
+      "priority": "p1",
+      "blocking": false
+    },
+    {
+      "action_id": "coin.fix.define-ui-placeholder",
+      "owner_role": "ui-art",
+      "goal": "补一份 CoinBillboard 的最小占位方案并回写契约",
+      "addresses": [
+        "coin.dev.ui-placeholder-gap"
+      ],
+      "priority": "p2",
+      "blocking": false
+    }
+  ]
+}

@@ -6,6 +6,8 @@
 
 echo "=== Claude Code Game Studios — Session Context ==="
 
+CONTEXT_FILE="context.md"
+
 # Current branch
 BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 if [ -n "$BRANCH" ]; then
@@ -56,6 +58,20 @@ fi
 
 # --- Active session state recovery ---
 STATE_FILE="production/session-state/active.md"
+if [ -f "$CONTEXT_FILE" ]; then
+    echo ""
+    echo "=== PROJECT HANDOFF CONTEXT DETECTED ==="
+    echo "Read $CONTEXT_FILE first for durable project state and recovery links."
+    echo ""
+    echo "Quick summary:"
+    head -20 "$CONTEXT_FILE" 2>/dev/null
+    TOTAL_CONTEXT_LINES=$(wc -l < "$CONTEXT_FILE" 2>/dev/null)
+    if [ "$TOTAL_CONTEXT_LINES" -gt 20 ]; then
+        echo "  ... ($TOTAL_CONTEXT_LINES total lines — read the full file to continue)"
+    fi
+    echo "=== END PROJECT HANDOFF CONTEXT PREVIEW ==="
+fi
+
 if [ -f "$STATE_FILE" ]; then
     echo ""
     echo "=== ACTIVE SESSION STATE DETECTED ==="

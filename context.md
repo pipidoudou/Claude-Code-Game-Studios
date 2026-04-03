@@ -43,13 +43,14 @@ The flagship sample is now `elemental-tycoon`.
 
 Current phase:
 
-- `Playable flagship baseline established; preparing round-07 scope on top of a stable dual-node economy loop`
+- `Playable flagship baseline established; round-08 post-expansion challenge slice completed; installing speed-up package before round-09`
 
 Current objective:
 
 - keep `elemental-tycoon` as the main validation object
 - preserve first-pass compliance by pushing more rules into generation-time constraints and gates
-- open `round-07` from a stable `round-06` baseline instead of re-debugging old runtime blockers
+- stop expanding the flagship sample through micro-slice rounds
+- install the speed-up package and stable templates before opening the next playable stage-pack round
 
 Priority order for decisions:
 
@@ -193,7 +194,8 @@ Round status:
 - `round-04`: completed
 - `round-05`: completed
 - `round-06`: completed
-- `round-07`: not started yet; next action is producer scope framing
+- `round-07`: completed
+- `round-08`: completed
 
 What the first 6 rounds achieved:
 
@@ -204,6 +206,21 @@ What the first 6 rounds achieved:
 - `round-05`: added passive economy ticks and Lv1/Lv2 production pacing
 - `round-06`: connected `ET_RefineryPad_A` as the second economy node and promoted the prefab interaction-shell lessons into rules, docs, and checker coverage
 
+What round-07 achieved:
+
+- added `ET_ExpansionZone_A` as the first unlockable expansion slice
+- proved the dual-node economy can pay for a spatial-growth sink
+- enlarged the playable area and removed legacy coin scene objects from `SampleScene`
+- closed with `validation = pass` and `reconciliation = advance`
+
+What round-08 achieved:
+
+- added `ET_BattleGate_Beta` as the first post-expansion challenge entry
+- proved the expansion-unlocked area can host a second challenge reward loop
+- fixed one real objective-orchestration bug by routing updates through total-state refresh instead of scattered event-local objective writes
+- fixed expansion-area world-text rendering by compensating parent scale instead of relying on camera-facing rotation
+- closed with `validation = pass` and `reconciliation = advance`
+
 Current stable gameplay baseline:
 
 - first extractor activation works
@@ -211,6 +228,9 @@ Current stable gameplay baseline:
 - extractor upgrade to `Lv2` works
 - passive economy ticks work
 - `ET_RefineryPad_A` now unlocks, becomes available, and can be activated as the second production node
+- `ET_ExpansionZone_A` now becomes available after the dual-node baseline and unlocks for `40 currency / 20 primary element`
+- `ET_BattleGate_Beta` now grants the post-expansion reward loop
+- objective progression now reaches `目标：扩张区后的挑战已完成，等待下一轮内容`
 
 Round-06 root-cause conclusion:
 
@@ -219,11 +239,16 @@ Round-06 root-cause conclusion:
 - it was **not** a size-only problem
 - the exact single offending field was not isolated; the strongest validated conclusion is still at the interaction-shell level
 
-Round-07 starting point:
+Current process upgrade:
 
-- do not revisit round-06 runtime debugging unless new evidence appears
-- start from the stable dual-node economy baseline
-- let `producer` decide the next minimum viable slice on top of that baseline
+- do not default to single-object micro-slice rounds anymore
+- next rounds should open as `playable stage packs`
+- stable interaction shell, world prompt text, and objective refresh patterns should be reused as templates first
+
+Primary speed-up references:
+
+- [docs/flagship-speedup-package.md](/Users/_work/code/Claude-Code-Game-Studios/docs/flagship-speedup-package.md)
+- [docs/douyin-vworld-stable-pattern-templates.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-stable-pattern-templates.md)
 
 Primary references:
 
@@ -233,12 +258,11 @@ Primary references:
 - [docs/elemental-tycoon-agent-dispatch-pack.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-agent-dispatch-pack.md)
 - [docs/elemental-tycoon-artifact-index.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-artifact-index.md)
 - [output/agent-runs/elemental-tycoon/round-01/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-01/status.json)
-- [output/agent-runs/elemental-tycoon/round-06/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/status.json)
-- [output/agent-runs/elemental-tycoon/round-06/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/run-log.md)
-- [output/agent-runs/elemental-tycoon/round-06/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/qa-playtest-report.md)
-- [output/agent-runs/elemental-tycoon/round-06/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/validation-report.json)
-- [output/agent-runs/elemental-tycoon/round-06/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/reconciliation.json)
-- [output/agent-runs/elemental-tycoon/round-06/snapshots/et.r06.refinery-shell-compare.01-after.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/snapshots/et.r06.refinery-shell-compare.01-after.md)
+- [output/agent-runs/elemental-tycoon/round-08/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/status.json)
+- [output/agent-runs/elemental-tycoon/round-08/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/run-log.md)
+- [output/agent-runs/elemental-tycoon/round-08/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/qa-playtest-report.md)
+- [output/agent-runs/elemental-tycoon/round-08/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/validation-report.json)
+- [output/agent-runs/elemental-tycoon/round-08/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-08/reconciliation.json)
 
 ## Threading And Handoff
 
@@ -314,8 +338,8 @@ If the task is about smoke-test regression, read this next:
 
 If no newer session note overrides this file, resume from:
 
-- `elemental-tycoon` round-03
-- next concrete task: improve gameplay feedback readability and expand playtest from the first interaction to a fuller economy -> battle -> reward loop
+- `elemental-tycoon` round-08 scope decision
+- next concrete task: choose the next minimum slice on top of the stable expansion-unlocked baseline
 - keep `coin-collection` available for smoke-test and checker regression only
 
 ## Auto-Generated Runtime Snapshot

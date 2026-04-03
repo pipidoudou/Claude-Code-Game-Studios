@@ -1,0 +1,89 @@
+# Elemental Tycoon Artifact Index
+
+## Purpose
+
+这份文档明确 `elemental-tycoon` 作为旗舰样本时，各层工件之间的关系。
+
+## Artifact Layers
+
+### 1. Requirement Layer
+
+| File | Role | Source Of Truth |
+|------|------|------|
+| [design/gdd/elemental-tycoon.md](/Users/_work/code/Claude-Code-Game-Studios/design/gdd/elemental-tycoon.md) | 旗舰样本 GDD | yes |
+
+### 2. Contract Layer
+
+| File | Role | Source Of Truth |
+|------|------|------|
+| [docs/elemental-tycoon-lua-unity-contract.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-lua-unity-contract.md) | Lua、Unity、UI、验证边界统一契约 | yes |
+
+### 3. Human-Readable Task Layer
+
+| File | Role | Source Of Truth |
+|------|------|------|
+| [docs/elemental-tycoon-agent-task-pack.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-agent-task-pack.md) | 旗舰样本任务包 | yes |
+| [docs/elemental-tycoon-agent-dispatch-pack.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-agent-dispatch-pack.md) | 可直接派发给各角色的简报 | yes |
+| [docs/elemental-tycoon-orchestrator-runboard.md](/Users/_work/code/Claude-Code-Game-Studios/docs/elemental-tycoon-orchestrator-runboard.md) | 主控最短运行看板 | yes |
+
+### 4. Structured Example Layer
+
+| File | Role | Source Of Truth |
+|------|------|------|
+| [docs/examples/elemental-tycoon-task-pack-example.json](/Users/_work/code/Claude-Code-Game-Studios/docs/examples/elemental-tycoon-task-pack-example.json) | task pack 样例 | no |
+| [docs/examples/elemental-tycoon-validation-report-example.json](/Users/_work/code/Claude-Code-Game-Studios/docs/examples/elemental-tycoon-validation-report-example.json) | validation 样例 | no |
+| [docs/examples/elemental-tycoon-reconciliation-example.json](/Users/_work/code/Claude-Code-Game-Studios/docs/examples/elemental-tycoon-reconciliation-example.json) | reconciliation 样例 | no |
+
+### 5. Runtime Artifact Layer
+
+| File | Role | Source Of Truth |
+|------|------|------|
+| [output/agent-runs/elemental-tycoon/round-01/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-01/task-pack.json) | 首轮运行态任务包 | yes |
+| [output/agent-runs/elemental-tycoon/round-01/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-01/validation-report.json) | 首轮运行态验证报告 | yes |
+| [output/agent-runs/elemental-tycoon/round-01/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-01/reconciliation.json) | 首轮运行态收敛结果 | yes |
+| [output/agent-runs/elemental-tycoon/round-01/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-01/status.json) | 首轮状态摘要 | yes |
+| [output/agent-runs/elemental-tycoon/round-01/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-01/run-log.md) | 首轮运行记录 | yes |
+| [output/agent-runs/elemental-tycoon/round-02/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-02/task-pack.json) | 第二轮运行态任务包，承接 round-01 reconciliation 的 3 条 follow-up task | yes |
+| [output/agent-runs/elemental-tycoon/round-02/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-02/validation-report.json) | 第二轮运行态验证报告，已确认首个经营交互闭环通过 | yes |
+| [output/agent-runs/elemental-tycoon/round-02/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-02/reconciliation.json) | 第二轮运行态收敛结果，已推进到 round-03 | yes |
+| [output/agent-runs/elemental-tycoon/round-02/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-02/status.json) | 第二轮状态摘要，当前已完成 | yes |
+| [output/agent-runs/elemental-tycoon/round-02/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-02/run-log.md) | 第二轮运行记录 | yes |
+| [output/agent-runs/elemental-tycoon/round-03/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-03/task-pack.json) | 第三轮运行态任务包，聚焦反馈 pass 与完整路径回归 | yes |
+| [output/agent-runs/elemental-tycoon/round-03/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-03/validation-report.json) | 第三轮运行态验证报告，占位为待 QA 回写状态 | yes |
+| [output/agent-runs/elemental-tycoon/round-03/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-03/reconciliation.json) | 第三轮运行态收敛结果，占位为待 round-03 完整验证后回写 | yes |
+| [output/agent-runs/elemental-tycoon/round-03/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-03/status.json) | 第三轮状态摘要，当前等待完整路径 QA | yes |
+| [output/agent-runs/elemental-tycoon/round-03/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-03/run-log.md) | 第三轮运行记录 | yes |
+| [output/agent-runs/elemental-tycoon/round-04/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-04/task-pack.json) | 第四轮运行态任务包，聚焦第一次成长选择 | yes |
+| [output/agent-runs/elemental-tycoon/round-04/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-04/status.json) | 第四轮状态摘要，当前等待升级闭环 QA | yes |
+| [output/agent-runs/elemental-tycoon/round-04/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-04/run-log.md) | 第四轮运行记录 | yes |
+| [output/agent-runs/elemental-tycoon/round-05/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-05/task-pack.json) | 第五轮运行态任务包，聚焦持续自动产出节奏 | yes |
+| [output/agent-runs/elemental-tycoon/round-05/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-05/status.json) | 第五轮状态摘要，当前等待自动产出 QA | yes |
+| [output/agent-runs/elemental-tycoon/round-05/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-05/run-log.md) | 第五轮运行记录 | yes |
+| [output/agent-runs/elemental-tycoon/round-06/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/task-pack.json) | 第六轮运行态任务包，聚焦第二经营节点 ET_RefineryPad_A | yes |
+| [output/agent-runs/elemental-tycoon/round-06/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/status.json) | 第六轮状态摘要，当前等待第二节点 QA | yes |
+| [output/agent-runs/elemental-tycoon/round-06/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/run-log.md) | 第六轮运行记录 | yes |
+
+## Source-Of-Truth Policy
+
+针对 `elemental-tycoon`，当前建议遵循下面的判定顺序：
+
+1. 玩法目标有疑问：
+   先看 GDD
+2. 命名、对象、边界有疑问：
+   先看 contract
+3. 谁做什么、交给谁有疑问：
+   先看 task pack 和 dispatch pack
+4. 主控现在该派谁有疑问：
+   先看 runboard 和 runtime `status.json`
+5. 结构字段怎么表示有疑问：
+   看 schema
+
+## Relationship To Coin Collection
+
+`coin-collection` 继续保留，但只承担：
+
+- 平台规范 smoke test
+- Unity MCP smoke test
+- checker / orchestrator 快速回归
+
+不再承担旗舰样本叙事。

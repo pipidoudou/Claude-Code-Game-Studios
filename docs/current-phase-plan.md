@@ -2,7 +2,7 @@
 
 ## Phase
 
-`Post-round-06 flagship baseline; opening round-07 from a stable dual-node economy loop`
+`Post-round-08 flagship baseline; switch from micro-slice rounds to playable stage-pack rounds`
 
 来源：
 
@@ -12,7 +12,7 @@
 
 当前只聚焦一个目标：
 
-`从已经稳定的 dual-node elemental-tycoon baseline 出发，继续推进旗舰样本，而不是反复回到旧 runtime blocker。`
+`在已经稳定的 round-08 baseline 之上，先完成提速改造包，再用“可玩阶段包”粒度推进旗舰样本。`
 
 这里说的“主验证对象”不是只补一套新文档，而是：
 
@@ -62,12 +62,12 @@
 
 目标：
 
-- 把已经验证通过的 extractor -> battle -> upgrade -> passive -> refinery baseline 视为稳定起点
+- 把已经验证通过的 extractor -> battle -> upgrade -> passive -> refinery -> expansion baseline 视为稳定起点
 
 完成标准：
 
-- round-06 运行工件完整
-- `context.md`、handoff、phase 文档都指向 round-06 事实版本
+- round-07 运行工件完整
+- `context.md`、handoff、phase 文档都指向 round-07 事实版本
 - 新线程不会继续从 round-02/03 的过期状态接手
 
 ### 2. Keep Pushing Rules Earlier Than Review
@@ -83,19 +83,30 @@
 - `check-douyin-vworld-project.sh` 能命中最小调试日志和 prefab shell contract
 - `orchestrate-feature-round.sh` 已能运行 `project_rule_gate`
 
-### 3. Open Round-07 With A Clear Producer Scope Decision
+### 3. Install The Flagship Speed-Up Package
 
 目标：
 
-- 让 round-07 从稳定基线继续扩一个最小新切片，而不是一边做 scope 一边临时 debug
+- 把当前已经验证过的稳定模式真正前移成模板和默认工作方式
 
 完成标准：
 
-- 存在 `round-07/producer-scope-frame.md`
-- 存在 `round-07/task-pack.json`
-- 下一轮最小切片有清晰 in-scope / out-of-scope / exit criteria
+- 存在 [docs/flagship-speedup-package.md](/Users/_work/code/Claude-Code-Game-Studios/docs/flagship-speedup-package.md)
+- 存在 [docs/douyin-vworld-stable-pattern-templates.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-stable-pattern-templates.md)
+- 关键角色入口、handoff、context 都引用这两份文档
 
-### 4. Preserve Root-Cause Quality
+### 4. Change Round Granularity To Playable Stage Packs
+
+目标：
+
+- 让后续 round 默认不再是微切片，而是“一个可玩阶段包”
+
+完成标准：
+
+- runtime artifact 约定明确支持 playable stage pack
+- producer/orchestrator 文档默认要求按阶段包组织任务
+- 后续 round 不再默认只围绕单对象收口
+### 5. Preserve Root-Cause Quality
 
 目标：
 
@@ -122,17 +133,17 @@
 当前阶段的当前判定应满足：
 
 1. `elemental-tycoon` 仍是系统主样本
-2. round-06 已完成并形成稳定 dual-node economy baseline
-3. 文档、rules、checker、orchestrator gate 已对齐到这条现实状态
-4. round-07 可以直接从 producer scope decision 开始
+2. round-08 已完成并形成稳定 post-expansion challenge baseline
+3. 提速改造包与稳定模板已进入默认入口链
+4. 后续 round 采用 playable stage pack 粒度推进
 
 ## Recommended Next Step
 
 当前阶段最值得立刻做的，就是：
 
-1. 保存 round-06 稳定版本并让其他线程能准确接手
-2. 让 `producer` 打开 round-07 的最小新切片
-3. 继续把更多高频规范前移到生成约束和 gate
+1. 固化旗舰样本提速改造包
+2. 固化稳定模式模板
+3. 让 `producer` 用 playable stage pack 粒度打开下一轮
 
 ## Change Log
 
@@ -140,3 +151,5 @@
 |------|------|------|
 | `2026-03-31` | `初始化当前阶段行动计划` | `Codex` |
 | `2026-04-03` | `更新为 round-06 已完成、round-07 待开启的现实状态` | `Codex` |
+| `2026-04-03` | `更新为 round-07 已完成、round-08 待开启的现实状态` | `Codex` |
+| `2026-04-03` | `更新为 round-08 已完成，并引入提速改造包和 playable stage-pack 粒度` | `Codex` |

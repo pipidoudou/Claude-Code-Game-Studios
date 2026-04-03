@@ -1,0 +1,21 @@
+{
+  "reconciliation_id": "elemental-tycoon.round-03.reconcile",
+  "source_report": "output/agent-runs/elemental-tycoon/round-03/validation-report.json",
+  "source_root_cause_level": "validation_gap",
+  "source_rules": [],
+  "root_cause_applied": true,
+  "decision": "advance",
+  "blocking_deviations": [],
+  "followup_tasks": [
+    {
+      "task_id": "et.r4.scope-decision",
+      "owner_role": "producer",
+      "goal": "决定 round-04 是扩建筑成长/经营内容，还是继续做原型 polish",
+      "source_root_cause_level": "validation_gap",
+      "source_rules": [],
+      "root_cause_applied": true
+    }
+  ],
+  "contract_updates_needed": [],
+  "user_decision_needed": false
+}

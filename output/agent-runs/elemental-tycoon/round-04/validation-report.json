@@ -1,0 +1,133 @@
+{
+  "report_id": "elemental-tycoon.round-04.validation",
+  "feature": "Elemental Tycoon",
+  "phase": "round-04",
+  "round": "round-04",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-04/task-pack.json",
+  "summary": {
+    "status": "pass",
+    "blocking_count": 0,
+    "non_blocking_count": 1,
+    "passed_count": 4,
+    "notes": [
+      "round-04 已把挑战奖励回流扩展成第一次采集器升级闭环。",
+      "升级成本、目标推进和提示变化均已通过真实 playtest 验证。"
+    ]
+  },
+  "root_cause": {
+    "level": "validation_gap",
+    "judgement": "round-03 之后的主要缺口不是稳定性，而是主路径缺少第一次真实成长选择；本轮已用 Lv2 升级闭环填补该缺口。",
+    "preconditions_checked": [
+      "round-03 已验证经营入口 -> 挑战入口 -> 奖励回流完整路径",
+      "round-04 仅扩展首个采集器升级，不接入第二资源链"
+    ],
+    "why_not_lower_level": [
+      "当前没有新的框架、加载顺序或 Unity wiring 阻断。",
+      "用户回归已确认升级提示、扣费、升级结果和目标推进都正常。"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "elemental-tycoon.round-04.upgrade-prompt",
+      "kind": "manual",
+      "target": "build prompt upgrade copy",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "完成挑战后，采集器旁提示会变成带升级成本的文案。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r4.first-upgrade-loop"
+      ],
+      "related_contract_sections": [
+        "Building",
+        "UI Data Mapping"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.round-04.upgrade-cost-spend",
+      "kind": "manual",
+      "target": "upgrade cost spend",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "回到采集器触碰后，金币和元素会按成本扣减。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r4.first-upgrade-loop"
+      ],
+      "related_contract_sections": [
+        "Economy",
+        "Building"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.round-04.upgrade-state",
+      "kind": "manual",
+      "target": "extractor upgraded state",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "采集器提示会变成 `采集器已升级至 Lv2`。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r4.first-upgrade-loop"
+      ],
+      "related_contract_sections": [
+        "Building",
+        "Interaction Contract"
+      ]
+    },
+    {
+      "check_id": "elemental-tycoon.round-04.objective-progression",
+      "kind": "manual",
+      "target": "objective progression after first upgrade",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "HUD 目标会推进到 `目标：首个成长节点完成`。"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r4.first-upgrade-loop"
+      ],
+      "related_contract_sections": [
+        "UI Data Mapping",
+        "Validation Contract"
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "elemental-tycoon.round-04.auto-economy-still-thin",
+      "severity": "medium",
+      "kind": "mismatch",
+      "description": "当前成长闭环已成立，但资源增长仍偏事件驱动，尚未体现更持续的自动经营节奏。",
+      "source": "manual",
+      "root_cause_level": "validation_gap",
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r4.first-upgrade-loop"
+      ],
+      "related_targets": [
+        "ElementEconomySystem",
+        "BuildPadSystem"
+      ],
+      "blocking": false
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "elemental-tycoon.round-05.scope-decision",
+      "owner_role": "producer",
+      "goal": "判断下一轮优先接第二生产对象，还是先补更持续的自动经营节奏",
+      "source_root_cause_level": "validation_gap",
+      "source_rules": [],
+      "root_cause_applied": true
+    }
+  ]
+}

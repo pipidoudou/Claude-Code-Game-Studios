@@ -1,0 +1,94 @@
+{
+  "report_id": "coin-collection.phase1.round-01.validation",
+  "feature": "Coin Collection",
+  "phase": "phase1",
+  "round": "round-01",
+  "source_contract": "docs/coin-collection-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/coin-collection/round-01/task-pack.json",
+  "summary": {
+    "status": "concerns",
+    "blocking_count": 0,
+    "non_blocking_count": 1,
+    "passed_count": 7,
+    "notes": [
+      "Lua 脚手架与场景最小接线已完成。",
+      "当前仍缺头顶 UI 的实际场景实例或 prefab 接入，因此本轮结论为 concerns。"
+    ]
+  },
+  "root_cause": {
+    "level": "unity_config",
+    "judgement": "当前主要问题是场景中的 CoinBillboard 占位对象尚未真正接入，因此偏差首先属于 Unity 配置与资源落地层，而不是框架初始化或业务逻辑层。",
+    "preconditions_checked": [
+      "Lua 脚手架已生成",
+      "Register 生命周期结构已就位",
+      "CoinCollectionManagers 与 Coin_001 已存在"
+    ],
+    "why_not_lower_level": "当前没有证据表明金币收集链路的主要阻断来自框架入口、IOC 初始化链或业务系统逻辑；主要缺口集中在场景 UI 对象尚未落地。"
+  },
+  "checks": [
+    {
+      "check_id": "lua.index.entry",
+      "status": "pass",
+      "evidence": "Assets/GamePlay/index.lua 已按官方最小入口加载 DouyinGameplayLuaFramework.Scripts.index，且未 require Register"
+    },
+    {
+      "check_id": "lua.system.register-shape",
+      "status": "pass",
+      "evidence": "CoinCollectionSystemRegister.lua 使用全局 Awake/Start/Update/OnDestroy"
+    },
+    {
+      "check_id": "lua.base-init",
+      "status": "pass",
+      "evidence": "CoinCollectionSystem 与 CoinCollectionModel 已显式调用 BaseSystem/BaseModelData 构造"
+    },
+    {
+      "check_id": "lua.nil-guard",
+      "status": "pass",
+      "evidence": "Register 与系统访问已通过 checker 的 IOC nil-guard 启发式检查"
+    },
+    {
+      "check_id": "scene.manager-object",
+      "status": "pass",
+      "evidence": "CoinCollectionManagers 已存在并绑定 CoinCollectionSystemRegister"
+    },
+    {
+      "check_id": "scene.coin-object",
+      "status": "pass",
+      "evidence": "Coin_001 已存在并绑定 CoinTriggerView"
+    },
+    {
+      "check_id": "scene.coin-trigger",
+      "status": "pass",
+      "evidence": "Coin_001 的 SphereCollider.isTrigger = true"
+    },
+    {
+      "check_id": "scene.coin-billboard",
+      "status": "concerns",
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "evidence": "已形成 UI placeholder 方案，但场景中尚未存在 CoinBillboard prefab 或实例"
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "dev.ui.billboard-not-wired",
+      "severity": "non_blocking",
+      "owner_role": "unity-configurer",
+      "summary": "头顶 UI 占位方案已定义，但实际 UI 对象还未进场景",
+      "fix_direction": "下一轮为玩家对象补一个最小 CoinBillboard 占位实例或 prefab 接线",
+      "root_cause_level": "unity_config",
+      "violated_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ]
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "action.add-coin-billboard-placeholder",
+      "priority": "p1",
+      "owner_role": "unity-configurer",
+      "summary": "把头顶 UI 占位对象接入 SampleScene"
+    }
+  ]
+}

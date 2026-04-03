@@ -3,14 +3,25 @@ name: start
 description: "First-time onboarding — asks where you are, then guides you to the right workflow. No assumptions."
 argument-hint: "[no arguments]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, AskUserQuestion
+allowed-tools: Read, Glob, Grep
 ---
 
 # Guided Onboarding
 
-This skill is the entry point for new users. It does NOT assume you have a game
-idea, an engine preference, or any prior experience. It asks first, then routes
-you to the right workflow.
+## Codex Compatibility
+
+在当前 Codex 分支中，这个文件应视为“引导式 onboarding 工作流说明”。
+不要依赖 `AskUserQuestion`，改为直接在对话中给出清晰选项并让用户回复。
+
+推荐的 Codex 入口语句：
+
+- “盘点这个仓库当前状态，并告诉我下一步最合理的工作流”
+- “我现在适合先 brainstorm、做系统设计，还是继续已有实现？”
+- “继续推进 elemental-tycoon 的下一轮工作室闭环”
+
+This skill is the entry point for new users. In this repository, it should also
+recognize that the current flagship sample is `elemental-tycoon`, while
+`coin-collection` is only a smoke test.
 
 ---
 
@@ -42,7 +53,7 @@ self-assessment and to tailor follow-up recommendations.
 
 This is the first thing the user sees. Present these 4 options clearly:
 
-> **Welcome to Claude Code Game Studios!**
+> **Welcome to the Codex Douyin VWorld Dev System!**
 >
 > Before I suggest anything, I'd like to understand where you're starting from.
 > Where are you at with your game idea right now?
@@ -131,6 +142,11 @@ The user has artifacts already. Figure out what exists and what's missing.
    - `/design-system` — if systems index exists but GDDs are incomplete
    - `/gate-check` — validate readiness for next phase
    - `/sprint-plan` — organize the work
+
+If the detected project is this repository specifically, prefer mentioning:
+
+- `elemental-tycoon` for flagship-sample design / implementation / validation work
+- `coin-collection` only for smoke-test or checker verification
 
 ---
 

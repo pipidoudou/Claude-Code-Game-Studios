@@ -1,0 +1,59 @@
+{
+  "report_id": "coin-collection.phase1.round-03.validation",
+  "feature": "Coin Collection",
+  "phase": "phase1",
+  "round": "round-03",
+  "source_contract": "docs/coin-collection-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/coin-collection/round-03/task-pack.json",
+  "summary": {
+    "status": "pass",
+    "blocking_count": 0,
+    "non_blocking_count": 0,
+    "passed_count": 4,
+    "notes": [
+      "场景里已接入 SamplePlayerManager 与 SamplePlayer。",
+      "CoinBillboard 已作为 SamplePlayer 的子对象存在，当前场景更接近完整调试链路。"
+    ]
+  },
+  "root_cause": {
+    "level": "unknown",
+    "judgement": "本轮主要是在 SDK 调试前补齐运行时验证前提，当前没有新的失败型主根因层级；更像是进入真实调试前的准备态通过。",
+    "preconditions_checked": [
+      "SamplePlayerManager 已在场景中",
+      "SamplePlayer 已在场景中",
+      "CoinBillboard 已作为 SamplePlayer 子对象存在"
+    ],
+    "why_not_lower_level": "当前验证结果没有显示 framework_init、unity_config、register_ioc 或 business_logic 层面的明确失败；下一步应进入真实 SDK 调试验证。"
+  },
+  "checks": [
+    {
+      "check_id": "scene.player-manager.exists",
+      "status": "pass",
+      "evidence": "SamplePlayerManager 已进入 SampleScene"
+    },
+    {
+      "check_id": "scene.sample-player.exists",
+      "status": "pass",
+      "evidence": "SamplePlayer 已进入 SampleScene"
+    },
+    {
+      "check_id": "scene.billboard.parenting",
+      "status": "pass",
+      "evidence": "CoinBillboard 当前路径为 SamplePlayer/CoinBillboard"
+    },
+    {
+      "check_id": "scene.billboard.script-and-text",
+      "status": "pass",
+      "evidence": "CoinBillboard 绑定 CoinBillboardView 且文本占位为 Coins: 0"
+    }
+  ],
+  "deviations": [],
+  "recommended_actions": [
+    {
+      "action_id": "action.sdk-debug-validate-coin-loop",
+      "priority": "p1",
+      "owner_role": "review-checker",
+      "summary": "使用抖音虚拟世界 SDK 调试器验证碰撞收集与头顶文本刷新"
+    }
+  ]
+}

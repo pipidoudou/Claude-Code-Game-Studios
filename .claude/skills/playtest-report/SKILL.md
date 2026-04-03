@@ -6,7 +6,19 @@ user-invocable: true
 allowed-tools: Read, Glob, Grep, Write
 ---
 
-When invoked with `new`, generate this template:
+When invoked with `new`, generate this template.
+
+If the current feature is a flagship sample such as `elemental-tycoon`, expand
+the `Test Focus` and `Feature-Specific Feedback` sections so they explicitly
+cover:
+
+- onboarding / first-session comprehension
+- economy loop and upgrade clarity
+- battle trigger and reward return
+- HUD readability and world-space UI
+- blocker ownership and next-round priorities
+
+Base template:
 
 ```markdown
 # Playtest Report

@@ -7,7 +7,32 @@ paths:
 
 抖音虚拟世界 Lua 脚本规范。
 
-## ⚠️ P0 阻断问题（必须遵守）
+## Source Priority
+
+本规则文件只应承接两类来源：
+
+1. L1 官方文档
+2. L2 基于官方文档提炼、且可回溯来源的仓库内文档
+
+来源分级规则见：
+
+- `docs/douyin-vworld-knowledge-source-policy.md`
+
+统一代码生成/审查入口见：
+
+- `docs/douyin-vworld-codegen-playbook.md`
+- `docs/douyin-vworld-p0-rule-pack.md`
+- `docs/douyin-vworld-role-rule-packs.md`
+
+Obsidian 知识库：
+
+- `/Users/_work/vault/douyin-vworld/`
+
+只可作为补充线索或待验证经验来源，不能自动视为硬规范。
+
+---
+
+## ⚠️ P0 阻断问题（快速参考）
 
 ### 1. 事件监听时序
 
@@ -30,12 +55,12 @@ end
 ### 2. 事件清理
 
 - OnDestroy 必须清理所有事件监听
-- 使用 `EvtMsgSystem:Off(listener)` 移除
+- 使用 `EvtMsgSystem:Off("OnCoinChanged", listener)` 这类显式事件名写法移除
 
 ```lua
 function MyView:OnDestroy()
     for _, listener in ipairs(self._listeners) do
-        EvtMsgSystem:Off(listener)
+        EvtMsgSystem:Off("OnCoinChanged", listener)
     end
 end
 ```
@@ -97,6 +122,7 @@ end
 - **必须**先加载框架：`require "DouyinGameplayLuaFramework.Scripts.index"`
 - **禁止**修改 `DouyinGameplayLuaFramework/` 下的任何文件
 - 使用 IOC 容器管理系统生命周期
+- 如果遇到本规则未覆盖的问题，先补读 `docs/douyin-vworld-codegen-playbook.md`，再按需回源官方文档
 
 ---
 
@@ -135,6 +161,11 @@ if actor.isLocal then
 end
 ```
 
+- `OnNetSpawned()` 之后才可安全读取同步变量有效值
+- 但 `OnNetSpawned()` 不代表房间网络已经稳定
+- 涉及 `HasOwnership()`、`GetOwner()`、发消息、玩家对象依赖时，先判断 `DouyinNetService.isNetworkSettled`
+- 如果需要等房间数据同步完成，监听 `DouyinNetService.OnNetworkSettled(...)`
+
 ---
 
 ## 事件系统
@@ -143,17 +174,21 @@ end
 -- ✅ 正确：在 Start 中监听，保存 listener
 function MyView:Start()
     self._listeners = {}
-    table.insert(self._listeners, EvtMsgSystem:On("OnCoinChanged", function(data)
+    table.insert(self._listeners, EvtMsgSystem:On("OnCoinChanged", function(eventName, data)
         self:UpdateUI(data)
     end))
 end
 
 function MyView:OnDestroy()
     for _, listener in ipairs(self._listeners) do
-        EvtMsgSystem:Off(listener)
+        EvtMsgSystem:Off("OnCoinChanged", listener)
     end
 end
 ```
+
+- `listener` 不要只写成 `function(data)`
+- `GetLocalActor()` / 玩家对象依赖不要默认在 `Start()` 就一定可用
+- 需要本地 Actor 时，同时考虑 `OnPlayerJoined()`、`OnActorSpawned()` 和判空
 
 ---
 
@@ -184,11 +219,16 @@ obj:Delete()
 Assets/GamePlay/
 ├── index.lua                    # 入口脚本（必须在此位置）
 ├── DouyinGameplayLuaFramework/  # 官方框架（禁止修改）
-└── YourGame/                    # 自定义游戏模块
+└── YourGame/                    # 自定义游戏模块（feature 局部结构）
     ├── Views/                   # 视图层
     ├── Systems/                 # 系统层
     ├── Model/                   # 数据模型
     └── Prefabs/                 # 预制体
+
+注意：
+
+- feature 局部命名和样式规则，优先写入对应 feature contract
+- 不要把所有 feature 经验都回填到这份全局 Lua 规则里
 ```
 
 ---
@@ -203,3 +243,12 @@ Assets/GamePlay/
 | 忘记配置地面 | 小火人没有地面会一直往下掉 |
 | 忘记配置网络对象生成引用 | 会报 `NetSpawn Object is invalid` 错误 |
 | 忘记清理事件监听 | OnDestroy 中必须清理 |
+
+---
+
+## Source Discipline
+
+- 发现新的“经验规则”时，不要直接写进本文件
+- 先确认是否能追溯到官方文档
+- 若暂时只有 Obsidian / AI 总结来源，应标记为候选经验
+- 只有完成官方校验后，才能进入本规则或自动检查器

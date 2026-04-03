@@ -3,8 +3,24 @@ name: design-system
 description: "Guided, section-by-section GDD authoring for a single game system. Gathers context from existing docs, walks through each required section collaboratively, cross-references dependencies, and writes incrementally to file. Optimized for Douyin Virtual World platform."
 argument-hint: "<system-name> (e.g., 'combat-system', 'inventory', 'dialogue')"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion, TodoWrite
+allowed-tools: Read, Glob, Grep, Write, Edit, Task, TodoWrite
 ---
+
+## Codex Compatibility
+
+当前分支中，这个文件应作为 Codex 的“系统设计工作流规范”使用。
+不要依赖 `AskUserQuestion`，而是通过普通对话：
+
+- 先总结上下文
+- 给出 2 到 4 个设计选项
+- 让用户在聊天中直接回复选择或补充方向
+- 再继续写文档
+
+推荐的 Codex 入口语句：
+
+- “帮我设计 [system-name] 的 GDD，按章节推进”
+- “基于现有文档，为 [system-name] 生成架构和设计文档”
+- “review 并补全 [system-name] 的系统设计”
 
 ## Platform Constraints (Douyin Virtual World)
 
@@ -94,7 +110,7 @@ If any upstream dependencies are undesigned, warn:
 > its interface. Consider designing it first, or we can define the expected
 > contract and flag it as provisional."
 
-Use `AskUserQuestion`:
+Use normal conversation text:
 - "Ready to start designing [system-name]?"
   - Options: "Yes, let's go", "Show me more context first", "Design a dependency first"
 
@@ -352,41 +368,126 @@ reference them here. Don't create duplicate knobs — point to the source of tru
 
 ---
 
-### Section H: Acceptance Criteria
+### Section H: Visual/Audio Requirements (Required for Game Systems)
 
-**Goal**: Testable conditions that prove the system works as designed.
+**Goal**: Define visual and audio specifications that are implementable by artists and audio designers.
 
 **Questions to ask**:
-- What's the minimum set of tests that prove this works?
-- What performance budget does this system get? (frame time, memory)
-- What would a QA tester check first?
+- What is the overall visual style of this system?
+- What are the key visual feedbacks players need to see?
+- What audio cues accompany the interactions?
+- What are the platform resource constraints?
 
-**Cross-reference**: Include criteria that verify cross-system interactions work,
-not just this system in isolation.
+**Platform Constraints (Douyin Virtual World)**:
+Read the resource specifications from `/Users/_work/douyin-virtual-world-docs/2-douyin-virtual-world/02-资源规范.md` and include in the document:
+- Total resource budget: ≤ 700MB
+- Total polygons: ≤ 1.3M
+- Textures: ≤ 300, max 1024 resolution
+- Particle systems: ≤ 150
+- Materials: ≤ 1500
+- Shaders: ≤ 30
+
+**Agent delegation**:
+- **Required**: Use Task tool to delegate to `art-director` for:
+  - Visual style direction
+  - Color palette definition (specific RGB values)
+  - Material specifications (name, color, shader, texture resolution)
+  - Model budget allocation
+  - UI visual design
+- **Required**: Use Task tool to delegate to `audio-director` for:
+  - Audio direction
+  - Sound design specifications
+  - Music cues
+
+**Output format**: Use the enhanced Visual/Audio Requirements template from `.claude/docs/templates/game-design-document.md`.
+
+**Cross-reference**: Check that visual specifications align with the game's pillars and existing art bible.
+
+**Critical**: All specifications must be concrete:
+- Materials must have specific RGB color values
+- Textures must have specific resolutions
+- Particles must have maximum particle counts
+- Never use "optional" or vague descriptions
 
 ---
 
-### Optional Sections: Visual/Audio, UI Requirements, Open Questions
+### Section H 完成后：自动生成美术规格文档
 
-These sections are included in the template but aren't part of the 8 required
-sections. Offer them after the required sections are done:
+**重要**：在 Section H (Visual/Audio Requirements) 获得用户批准后，**自动执行以下流程**：
 
-Use `AskUserQuestion`:
-- "The 8 required sections are complete. Do you want to also define Visual/Audio
-  requirements, UI requirements, or capture open questions?"
-  - Options: "Yes, all three", "Just open questions", "Skip — I'll add these later"
+#### 1. 生成系统美术规格文档
 
-For **Visual/Audio**: Coordinate with `art-director` and `audio-director` if detail
-is needed. Often a brief note suffices at the GDD stage.
+使用 Task tool 调用 `art-director` agent：
 
-For **UI Requirements**: Coordinate with `ux-designer` for complex UI systems.
+```
+输入：
+- 系统名称
+- 游戏概念摘要
+- 当前 GDD 内容（特别是 Visual/Audio Requirements 章节）
+- 平台约束（抖音虚拟世界）
 
-For **Open Questions**: Capture anything that came up during design that wasn't
-fully resolved. Each question should have an owner and target resolution date.
+输出：
+- 详细美术规格文档
+```
+
+#### 2. 输出文件位置
+
+```
+design/art/{system-name}-art-spec.md
+```
+
+#### 3. 美术规格文档内容
+
+```markdown
+# {System Name} - 美术规格
+
+> **生成日期**: {date}
+> **关联 GDD**: design/gdd/{system-name}.md
+
+## 模型规格
+
+| 物体 | 面数预算 | LOD | 占位几何体 |
+|------|----------|-----|------------|
+| ... | ... | ... | ... |
+
+## 材质规格
+
+| 材质名称 | RGB | Shader | 状态 |
+|----------|-----|--------|------|
+| ... | ... | ... | ... |
+
+## 粒子特效规格
+
+| 特效名称 | 最大粒子数 | 持续时间 | 颜色 |
+|----------|-----------|----------|------|
+| ... | ... | ... | ... |
+
+## 音效规格
+
+| 音效名称 | 触发时机 | 类型 | 状态 |
+|----------|----------|------|------|
+| ... | ... | ... | 缺失（需外部） |
+```
+
+#### 4. 在 GDD 中引用
+
+在 GDD 的 Visual/Audio Requirements 章节末尾添加：
+
+```markdown
+---
+
+> **详细美术规格**: `design/art/{system-name}-art-spec.md`
+```
+
+#### 5. 确认流程
+
+使用 AskUserQuestion：
+- "已生成美术规格文档到 `design/art/{system-name}-art-spec.md`。是否需要修改？"
+  - 选项: "很好，继续", "需要调整"
 
 ---
 
-## 5. Post-Design Validation
+### Section I: Acceptance Criteria
 
 After all sections are written:
 
@@ -394,7 +495,7 @@ After all sections are written:
 
 Read back the complete GDD from file (not from conversation memory — the file is
 the source of truth). Verify:
-- All 8 required sections have real content (not placeholders)
+- All 9 required sections have real content (not placeholders)
 - Formulas reference defined variables
 - Edge cases have resolutions
 - Dependencies are listed with interfaces

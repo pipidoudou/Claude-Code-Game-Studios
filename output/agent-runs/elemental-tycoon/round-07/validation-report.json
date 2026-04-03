@@ -1,0 +1,85 @@
+{
+  "report_id": "elemental-tycoon.round-07.validation",
+  "feature": "Elemental Tycoon",
+  "phase": "round-07",
+  "round": "round-07",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-07/task-pack.json",
+  "summary": {
+    "status": "pass",
+    "blocking_count": 0,
+    "non_blocking_count": 0,
+    "passed_count": 4,
+    "notes": [
+      "round-07 expansion unlock path passed runtime QA on top of the stable round-06 dual-node baseline."
+    ]
+  },
+  "root_cause": {
+    "level": "none",
+    "judgement": "no blocking deviation found in round-07 runtime validation",
+    "preconditions_checked": [
+      "extractor activation",
+      "first challenge completion",
+      "extractor upgrade to Lv2",
+      "refinery activation",
+      "expansion unlock cost spend",
+      "objective progression after expansion unlock"
+    ],
+    "why_not_lower_level": [
+      "runtime path completed without blocker; no defect required root-cause decomposition"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "et.r7.runtime.01",
+      "name": "Expansion zone becomes available after dual-node baseline is complete",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "evidence": [
+        "qa confirmed ET_ExpansionZone_A entered available state after refinery activation"
+      ]
+    },
+    {
+      "check_id": "et.r7.runtime.02",
+      "name": "Expansion zone unlock spends the configured cost",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "evidence": [
+        "qa confirmed 40 currency and 20 primary element were spent on unlock"
+      ]
+    },
+    {
+      "check_id": "et.r7.runtime.03",
+      "name": "Objective advances after expansion unlock",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002"
+      ],
+      "evidence": [
+        "qa confirmed objective changed to 目标：扩张区已解锁，等待下一轮内容"
+      ]
+    },
+    {
+      "check_id": "et.r7.runtime.04",
+      "name": "Scene is cleaned up for flagship validation",
+      "status": "pass",
+      "source_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "evidence": [
+        "Plane enlarged",
+        "legacy coin sample objects removed from SampleScene"
+      ]
+    }
+  ],
+  "deviations": [],
+  "recommended_actions": [
+    "advance to round-08 scope decision from the round-07 stable expansion baseline"
+  ]
+}

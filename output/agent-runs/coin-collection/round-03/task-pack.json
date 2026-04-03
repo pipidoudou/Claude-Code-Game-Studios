@@ -1,0 +1,74 @@
+{
+  "pack_id": "coin-collection.phase1.round-03",
+  "feature": "Coin Collection",
+  "phase": "phase1",
+  "round": "round-03",
+  "source_gdd": "/Users/tiger/Desktop/CoinCollection-GDD.md",
+  "source_contract": "docs/coin-collection-lua-unity-contract.md",
+  "source_task_pack_doc": "docs/coin-collection-agent-task-pack.md",
+  "must_follow_rules": [
+    "DVR-RULE-SAMPLE-001",
+    "DVR-RULE-SAMPLE-002"
+  ],
+  "global_constraints": [
+    "只围绕 Phase 1 最小闭环工作",
+    "不扩大到特效、音效或排行榜",
+    "优先让当前场景更接近可调试的完整链路"
+  ],
+  "tasks": [
+    {
+      "task_id": "coin.r3.player-proxy-and-billboard-follow",
+      "role": "unity-configurer",
+      "goal": "接入 SamplePlayer 样本并让 CoinBillboard 作为其头顶 UI 占位子对象存在",
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "读取更新后的场景契约"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "SamplePlayerManager",
+          "required": true
+        },
+        {
+          "kind": "scene_change",
+          "ref": "SamplePlayer",
+          "required": true
+        },
+        {
+          "kind": "scene_change",
+          "ref": "SamplePlayer/CoinBillboard",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改核心模块名",
+        "不改 Coin_001 命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-001",
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "SamplePlayerManager、SamplePlayer、SamplePlayer/CoinBillboard 均存在",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-001",
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "orchestrator"
+      ],
+      "status": "completed"
+    }
+  ]
+}

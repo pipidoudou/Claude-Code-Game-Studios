@@ -6,6 +6,90 @@ This directory contains realistic, end-to-end session transcripts showing how th
 
 ## 📚 **Available Examples**
 
+### [Elemental Tycoon Task Pack Example](elemental-tycoon-task-pack-example.json)
+**Type:** Task Pack / Studio Coordination
+**Agent:** producer / orchestrator / architect
+**Complexity:** High
+
+**Scenario:**
+`elemental-tycoon` 作为旗舰样本，需要把设计、经济、建筑、战斗、UI、占位美术、验证、reconciliation 组织成一套可被多 Agent 消费的任务包。这个样例展示如何在一个 feature 中同时体现 `must_follow_rules`、跨角色 handoff 和 `producer` 的范围控制职责。
+
+**Learn:**
+- 旗舰样本任务包应如何组织“部门协作”而不是单纯按技术块拆分
+- `producer` 如何进入 task pack，而不是停留在角色表
+- 如何把 `must_follow_rules` 和 `validation.source_rules` 下发给更复杂的 feature
+
+### [Elemental Tycoon Validation Report Example](elemental-tycoon-validation-report-example.json)
+**Type:** Validation / Review / QA
+**Agent:** review-checker / qa-tester
+**Complexity:** High
+
+**Scenario:**
+旗舰样本首轮完成后，验证报告不仅要写功能症状，还要区分 `unity_config`、`business_logic`、`economy_balance` 等问题层级，并给出可回流下一轮的 `violated_rules` 与推荐动作。
+
+**Learn:**
+- 复杂 feature 下如何同时容纳规则偏差和体验缺陷
+- `review-checker` 与 `qa-tester` 的输出如何并行存在
+- 为什么旗舰样本需要更强的 `root_cause + violated_rules` 传播
+
+### [Elemental Tycoon Reconciliation Example](elemental-tycoon-reconciliation-example.json)
+**Type:** Reconciliation / Follow-up Planning
+**Agent:** producer / orchestrator / architect
+**Complexity:** High
+
+**Scenario:**
+首轮验证后，系统需要在不过度扩 scope 的前提下生成第二轮 follow-up tasks。这个样例展示如何把 `source_root_cause_level`、`source_rules`、`must_follow_rules` 和 `producer` 的范围控制合并进下一轮任务。
+
+**Learn:**
+- 旗舰样本 reconciliation 不只是修 bug，还要管范围和迭代顺序
+- `producer` 与 `orchestrator` 如何协同决定下一轮
+- follow-up task 如何在复杂 feature 中继续继承规则约束
+
+### [Coin Collection Runtime Framework-Init Validation Example](coin-collection-runtime-framework-init-validation-example.json)
+**Type:** Validation / Debug
+**Agent:** review-checker
+**Complexity:** Medium
+
+**Scenario:**
+SDK 调试器里出现 `GetSys` 全局为 `nil`，而玩家侧同时表现为金币未隐藏、UI 未刷新、Billboard 未跟随。这个样例展示 `review-checker` 如何先把问题归类为 `framework_init`，而不是直接把 symptom 下发成业务代码修复任务。
+
+**Learn:**
+- 如何区分 symptom 和 root cause
+- 为什么 `GetSys nil` 应先排查框架入口与 IOC 初始化链
+- Validation report 如何驱动更准确的 reconciliation
+- 如何在样例里使用 `violated_rules`
+
+### [Coin Collection Reconciliation Example](coin-collection-reconciliation-example.json)
+**Type:** Reconciliation
+**Agent:** architect / orchestrator
+**Complexity:** Medium
+
+**Scenario:**
+验证报告已把当前主问题归类为 `unity_config`。这个样例展示 `reconciliation` 如何显式消费 `source_report.root_cause.level`，并把 follow-up task 优先派给 `unity-configurer / ui-art`，而不是误派给 `lua-programmer`。
+
+**Learn:**
+- `reconciliation.json.source_root_cause_level` 的作用
+- `root_cause_applied = true` 代表什么
+- 为什么 symptom 一样，任务分派仍可能因为根因层级不同而变化
+
+---
+
+## Rule-Aware Consumption
+
+新的推荐阅读顺序不是直接从单个样例跳到完整手册，而是：
+
+1. [docs/douyin-vworld-p0-rule-pack.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-p0-rule-pack.md)
+2. [docs/douyin-vworld-role-rule-packs.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-role-rule-packs.md)
+3. 如果是旗舰样本，优先读 `elemental-tycoon` 系列 contract / task pack / validation
+4. 如果是 smoke test，再读 `coin-collection`
+5. [docs/douyin-vworld-rule-catalog.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-rule-catalog.md) 中的 `rule_id`
+
+这样样例不会继续膨胀成新的全局规范，而是服务于：
+
+- 旗舰样本和 smoke test 的局部学习
+- `review-checker` 的 `violated_rules`
+- `orchestrator` 的规则化派发
+
 ### [Session: Designing the Crafting System](session-design-crafting-system.md)
 **Type:** Design
 **Agent:** game-designer
@@ -187,13 +271,13 @@ After reading these examples, try this exercise:
    - ✅ Requests approval before writing files
 
 If the agent skips any of these, remind it:
-> "Please follow the collaborative protocol from docs/COLLABORATIVE-DESIGN-PRINCIPLE.md"
+> "Please follow the collaborative protocol from docs/archive/template-history/COLLABORATIVE-DESIGN-PRINCIPLE.md"
 
 ---
 
 ## 📝 **Additional Resources**
 
-- **Full Principle Documentation:** [docs/COLLABORATIVE-DESIGN-PRINCIPLE.md](../COLLABORATIVE-DESIGN-PRINCIPLE.md)
-- **Workflow Guide:** [docs/WORKFLOW-GUIDE.md](../WORKFLOW-GUIDE.md)
+- **Full Principle Documentation:** [docs/archive/template-history/COLLABORATIVE-DESIGN-PRINCIPLE.md](../archive/template-history/COLLABORATIVE-DESIGN-PRINCIPLE.md)
+- **Workflow Guide:** [docs/archive/template-history/WORKFLOW-GUIDE.md](../archive/template-history/WORKFLOW-GUIDE.md)
 - **Agent Roster:** [.claude/docs/agent-roster.md](../../.claude/docs/agent-roster.md)
 - **CLAUDE.md (Collaboration Protocol):** [CLAUDE.md](../../CLAUDE.md#collaboration-protocol)

@@ -1,0 +1,380 @@
+{
+  "pack_id": "coin-collection.phase1.round-01",
+  "feature": "Coin Collection",
+  "phase": "phase1",
+  "round": "round-01",
+  "source_gdd": "/Users/tiger/Desktop/CoinCollection-GDD.md",
+  "source_contract": "docs/coin-collection-lua-unity-contract.md",
+  "source_task_pack_doc": "docs/coin-collection-agent-task-pack.md",
+  "must_follow_rules": [
+    "DVR-RULE-ENTRY-001",
+    "DVR-RULE-ENTRY-002",
+    "DVR-RULE-LOADER-001",
+    "DVR-RULE-LIFECYCLE-001",
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-EVENT-002"
+  ],
+  "global_constraints": [
+    "只围绕 Phase 1 最小闭环工作",
+    "先保持 TEST-Codex-01 为干净样本，不引入无关业务系统",
+    "命名只能使用契约里已有名字",
+    "任何新增对象名、模块名、prefab 名，必须先回写契约"
+  ],
+  "tasks": [
+    {
+      "task_id": "coin.t1.contract-freeze",
+      "role": "architect",
+      "goal": "固定 Coin Collection Phase 1 的命名、模块、场景对象和验收标准",
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "/Users/tiger/Desktop/CoinCollection-GDD.md",
+          "purpose": "读取原始玩法需求"
+        },
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "冻结当前契约"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接写 Lua 文件",
+        "不直接改 Unity 场景"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-ENTRY-001",
+        "DVR-RULE-ENTRY-002"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "契约中包含 Scene、Lua、UI、Validation 四块内容",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "lua-programmer",
+        "unity-configurer",
+        "ui-art"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "coin.t2.lua-scaffold",
+      "role": "lua-programmer",
+      "goal": "按契约生成 Coin Collection 的最小 Lua 脚手架",
+      "depends_on": [
+        "coin.t1.contract-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "读取模块命名和职责"
+        },
+        {
+          "kind": "rule",
+          "ref": "tools/check-douyin-vworld-project.sh",
+          "purpose": "遵守现有 checker 规则"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/TestCodex01/Systems/CoinCollectionSystem.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/TestCodex01/Systems/CoinCollectionSystemRegister.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/TestCodex01/Model/CoinCollectionModel.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/TestCodex01/Views/CoinTriggerView.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/TestCodex01/Views/CoinBillboardView.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/TestCodex01/Config/CoinCollectionConfig.lua",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改场景对象名",
+        "不新增契约外模块"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-ENTRY-001",
+        "DVR-RULE-ENTRY-002",
+        "DVR-RULE-IOC-001",
+        "DVR-RULE-LIFECYCLE-001",
+        "DVR-RULE-LIFECYCLE-002",
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-001",
+        "DVR-RULE-RUNTIME-002"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "Register、Base init、listener teardown 等规则通过",
+          "source_rules": [
+            "DVR-RULE-ENTRY-001",
+            "DVR-RULE-ENTRY-002",
+            "DVR-RULE-IOC-001",
+            "DVR-RULE-LIFECYCLE-001",
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-EVENT-002",
+            "DVR-RULE-RUNTIME-001",
+            "DVR-RULE-RUNTIME-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "unity-configurer"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "coin.t3.unity-scene-wiring",
+      "role": "unity-configurer",
+      "goal": "按契约完成 Coin Collection Phase 1 的最小场景接线",
+      "depends_on": [
+        "coin.t1.contract-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "读取场景对象和脚本挂载要求"
+        },
+        {
+          "kind": "scene",
+          "ref": "Assets/Scenes/SampleScene.unity",
+          "purpose": "作为当前配置目标场景"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "CoinCollectionManagers",
+          "required": true
+        },
+        {
+          "kind": "scene_change",
+          "ref": "Coin_001",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改契约外命名",
+        "不扩展无关玩法对象"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-LOADER-001",
+        "DVR-RULE-LOADER-002",
+        "DVR-RULE-SAMPLE-001",
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "对象存在、脚本已挂、Collider 为 Trigger",
+          "source_rules": [
+            "DVR-RULE-LOADER-001",
+            "DVR-RULE-LOADER-002",
+            "DVR-RULE-SAMPLE-001",
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-inspector",
+        "review-checker"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "coin.t4.ui-placeholder",
+      "role": "ui-art",
+      "goal": "提供 Phase 1 可用的最小金币显示 UI 占位方案",
+      "depends_on": [
+        "coin.t1.contract-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "读取 UI 名称、挂点和数据来源"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "CoinBillboard placeholder plan",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不擅自改系统事件命名",
+        "不引入复杂美术依赖"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "契约可回填 UI 名称、数据来源和绑定点",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "lua-programmer",
+        "unity-configurer"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "coin.t5.validation",
+      "role": "review-checker",
+      "goal": "检查 Lua 和 Unity 场景是否同时符合契约",
+      "depends_on": [
+        "coin.t2.lua-scaffold",
+        "coin.t3.unity-scene-wiring",
+        "coin.t4.ui-placeholder"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/coin-collection-lua-unity-contract.md",
+          "purpose": "作为事实来源"
+        },
+        {
+          "kind": "report",
+          "ref": "checker + mcp readback",
+          "purpose": "生成偏差清单"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/coin-collection/round-01/validation-report.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不自行改需求",
+        "不自行重命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-IOC-001",
+        "DVR-RULE-LOADER-001",
+        "DVR-RULE-LOADER-002",
+        "DVR-RULE-LIFECYCLE-002",
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-RUNTIME-001"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "输出同时包含通过项和偏差项",
+          "source_rules": [
+            "DVR-RULE-IOC-001",
+            "DVR-RULE-LOADER-001",
+            "DVR-RULE-LOADER-002",
+            "DVR-RULE-LIFECYCLE-002",
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-EVENT-002",
+            "DVR-RULE-RUNTIME-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "coin.t6.reconciliation",
+      "role": "architect",
+      "goal": "根据验证结果更新契约与下一轮任务",
+      "depends_on": [
+        "coin.t5.validation"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/coin-collection/round-01/validation-report.json",
+          "purpose": "读取偏差和阻断项"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/coin-collection/round-01/reconciliation.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不跳过验证结果直接宣布完成"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-IOC-001",
+        "DVR-RULE-LOADER-001",
+        "DVR-RULE-LOADER-002"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "契约、任务包、偏差修复方向三者一致",
+          "source_rules": [
+            "DVR-RULE-IOC-001",
+            "DVR-RULE-LOADER-001",
+            "DVR-RULE-LOADER-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "orchestrator"
+      ],
+      "status": "completed"
+    }
+  ],
+  "success_definition": [
+    "Coin Collection 契约已冻结并可回溯",
+    "Lua 脚手架已生成且通过关键静态规则",
+    "Unity 场景中已存在契约要求的最小对象和挂载",
+    "头顶 UI 占位方案已确定",
+    "checker 和 MCP 回读没有阻断性偏差"
+  ]
+}

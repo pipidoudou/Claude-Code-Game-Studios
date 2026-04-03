@@ -1,0 +1,586 @@
+{
+  "pack_id": "elemental-tycoon.round-01",
+  "feature": "Elemental Tycoon",
+  "phase": "round-01",
+  "round": "round-01",
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack_doc": "docs/elemental-tycoon-agent-task-pack.md",
+  "must_follow_rules": [
+    "DVR-RULE-ENTRY-001",
+    "DVR-RULE-ENTRY-002",
+    "DVR-RULE-LOADER-001",
+    "DVR-RULE-LIFECYCLE-001",
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-EVENT-002",
+    "DVR-RULE-NET-001",
+    "DVR-RULE-NET-002",
+    "DVR-RULE-SCENE-001",
+    "DVR-RULE-REGISTER-001"
+  ],
+  "global_constraints": [
+    "只围绕 Round 01 的首条完整玩家主路径工作",
+    "不为了看起来完整而提前扩大量内容",
+    "所有新命名必须先回写 contract",
+    "coin-collection 只用作 smoke test"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r1.scope-frame",
+      "role": "producer",
+      "goal": "固定旗舰样本 Round 01 的阶段目标、scope 边界、风险和 handoff 顺序",
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "purpose": "读取旗舰样本目标和首轮范围"
+        },
+        {
+          "kind": "doc",
+          "ref": "docs/system-development-roadmap.md",
+          "purpose": "对齐当前阶段目标"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "round-01 scope frame",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改玩法规则",
+        "不改 Lua 模块命名",
+        "不改场景接线"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "round 目标、非目标、风险 owner、handoff_to 四者明确一致",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "game-designer",
+        "architect",
+        "orchestrator"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.design-foundation",
+      "role": "game-designer",
+      "goal": "固定首轮经营 + 建造 + 轻战斗的玩家主路径和系统边界",
+      "depends_on": [
+        "et.r1.scope-frame"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "purpose": "读取当前旗舰样本设计"
+        },
+        {
+          "kind": "doc",
+          "ref": "round-01 scope frame",
+          "purpose": "读取 producer 给出的范围和阶段目标"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不擅自扩多人社交主玩法",
+        "不直接拍板技术结构"
+      ],
+      "must_follow_rules": [],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "主路径、非目标、经济/战斗关系、体验目标清晰",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect",
+        "producer"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.contract-freeze",
+      "role": "architect",
+      "goal": "固定 Round 01 的 Lua、Unity、UI、验证边界",
+      "depends_on": [
+        "et.r1.design-foundation"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "purpose": "读取当前旗舰样本 GDD"
+        },
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "冻结统一契约"
+        },
+        {
+          "kind": "doc",
+          "ref": "design-foundation-note",
+          "purpose": "吸收设计 foundation 的结论"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接写 Lua 文件",
+        "不直接改 Unity 场景"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-ENTRY-001",
+        "DVR-RULE-ENTRY-002",
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "contract 中包含 Scene、Lua、UI、Battle、Validation 五块内容",
+          "source_rules": [
+            "DVR-RULE-ENTRY-001",
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "lua-programmer",
+        "unity-configurer",
+        "ui-art",
+        "technical-artist"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.economy-building-lua",
+      "role": "lua-programmer",
+      "goal": "实现首轮经济、建造、升级、战斗奖励回流的 Lua 主循环",
+      "depends_on": [
+        "et.r1.contract-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取 contract 中的 Lua 边界"
+        },
+        {
+          "kind": "rule",
+          "ref": "tools/check-douyin-vworld-project.sh",
+          "purpose": "遵守现有 checker 规则"
+        },
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-agent-task-pack.md",
+          "purpose": "读取任务边界和 handoff"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/System/ElementalTycoonSystem.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/System/ElementalTycoonSystemRegister.lua",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改契约外对象名",
+        "不改场景结构",
+        "不补 SDK fallback"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-ENTRY-001",
+        "DVR-RULE-ENTRY-002",
+        "DVR-RULE-REGISTER-001",
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-NET-001",
+        "DVR-RULE-NET-002"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "checker 对入口、Register、事件监听、网络时序风险通过",
+          "source_rules": [
+            "DVR-RULE-ENTRY-001",
+            "DVR-RULE-REGISTER-001",
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-NET-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "unity-configurer"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.unity-scene-wiring",
+      "role": "unity-configurer",
+      "goal": "搭建基地、建造位、战斗入口、HUDRoot 和关键脚本接线",
+      "depends_on": [
+        "et.r1.contract-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取场景和挂载要求"
+        },
+        {
+          "kind": "scene",
+          "ref": "Assets/Scenes/ElementalTycoon.unity",
+          "purpose": "作为目标场景"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "ET_BaseRoot",
+          "required": true
+        },
+        {
+          "kind": "scene_change",
+          "ref": "ET_BuildPads",
+          "required": true
+        },
+        {
+          "kind": "scene_change",
+          "ref": "ET_BattleGate",
+          "required": true
+        },
+        {
+          "kind": "scene_change",
+          "ref": "ET_HUDRoot",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不新增契约外大型系统",
+        "不篡改 Lua 模块命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-LOADER-001",
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-SPAWN-001"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "MCP 回读确认场景对象、脚本、UI anchor、战斗入口存在",
+          "source_rules": [
+            "DVR-RULE-LOADER-001",
+            "DVR-RULE-SCENE-001",
+            "DVR-RULE-SPAWN-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "qa-tester"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.ui-hud",
+      "role": "ui-art",
+      "goal": "为旗舰样本提供最小可读 HUD 与世界空间 UI 结构",
+      "depends_on": [
+        "et.r1.contract-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取 UI 边界"
+        },
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "purpose": "读取体验目标"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "hud-and-world-space-ui-plan",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不自行改经济规则",
+        "不引入重美术依赖"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "HUD 字段、建造提示、战斗提示、奖励提示都有明确来源和绑定点",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-configurer",
+        "technical-artist",
+        "review-checker"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.placeholder-art-pass",
+      "role": "technical-artist",
+      "goal": "提供基地、采集器、战斗入口、奖励反馈的 AI 占位资产和反馈策略",
+      "depends_on": [
+        "et.r1.contract-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取对象命名和挂点"
+        },
+        {
+          "kind": "doc",
+          "ref": "hud-and-world-space-ui-plan",
+          "purpose": "对齐反馈与 UI 结构"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "placeholder-art-plan",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改玩法逻辑",
+        "不改 contract 外命名"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "占位资源与对象命名、挂点、替换策略可被后续 Unity 流程消费",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-configurer",
+        "qa-tester"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.validation",
+      "role": "review-checker",
+      "goal": "汇总规则、场景、功能和主路径偏差，生成首轮 validation report",
+      "depends_on": [
+        "et.r1.economy-building-lua",
+        "et.r1.unity-scene-wiring",
+        "et.r1.ui-hud"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "对齐 contract"
+        },
+        {
+          "kind": "rule",
+          "ref": "checker + mcp readback",
+          "purpose": "读取 checker 与场景事实"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "elemental-tycoon.validation-report",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不自行改需求",
+        "不直接修实现"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-ENTRY-001",
+        "DVR-RULE-LOADER-001",
+        "DVR-RULE-NET-001",
+        "DVR-RULE-NET-002",
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "输出必须包含通过项、偏差项、root_cause.level、violated_rules",
+          "source_rules": [
+            "DVR-RULE-LOADER-001",
+            "DVR-RULE-NET-002",
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "producer",
+        "orchestrator"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.qa-playtest",
+      "role": "qa-tester",
+      "goal": "按完整玩家主路径输出首轮 playtest / regression 结果",
+      "depends_on": [
+        "et.r1.validation"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "purpose": "读取玩家主路径"
+        },
+        {
+          "kind": "report",
+          "ref": "validation-report",
+          "purpose": "读取已知偏差"
+        },
+        {
+          "kind": "doc",
+          "ref": "playable-build-brief",
+          "purpose": "读取当前可玩范围"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "elemental-tycoon.qa-playtest-report",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修 bug",
+        "不重定义需求"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "报告必须回答 onboarding、经济、建造、战斗、奖励回流、UI 可读性六类问题",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "producer",
+        "orchestrator",
+        "architect"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r1.reconciliation",
+      "role": "orchestrator",
+      "goal": "基于 validation 与 QA 生成下一轮 follow-up tasks，并保持 scope 稳定",
+      "depends_on": [
+        "et.r1.validation",
+        "et.r1.qa-playtest"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "validation-report",
+          "purpose": "读取 validation 结论"
+        },
+        {
+          "kind": "report",
+          "ref": "qa-playtest-report",
+          "purpose": "读取 QA 结论"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "elemental-tycoon.reconciliation",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不跳过验证结果直接宣布完成",
+        "不擅自扩大玩法范围"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-NET-001",
+        "DVR-RULE-NET-002",
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "decision、source_root_cause_level、source_rules、must_follow_rules 传播一致",
+          "source_rules": [
+            "DVR-RULE-NET-002",
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "producer",
+        "architect",
+        "lua-programmer",
+        "unity-configurer"
+      ],
+      "status": "pending"
+    }
+  ],
+  "success_definition": [
+    "GDD 与 contract 已冻结到可执行层级",
+    "`producer` 已明确 Round 01 的 scope 和 blocker 管理方式",
+    "经济、建造、战斗、UI 的首轮任务都已派发结构化落地",
+    "validation report 已形成 `root_cause + violated_rules`",
+    "QA 已形成主路径 playtest 结论",
+    "reconciliation 已能为 Round 02 生成 follow-up tasks"
+  ]
+}

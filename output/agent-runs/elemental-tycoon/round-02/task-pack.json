@@ -1,0 +1,384 @@
+{
+  "pack_id": "elemental-tycoon.round-02",
+  "feature": "Elemental Tycoon",
+  "phase": "round-02",
+  "round": "round-02",
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack_doc": "docs/elemental-tycoon-agent-task-pack.md",
+  "source_round": "round-01",
+  "must_follow_rules": [
+    "DVR-RULE-SCENE-001",
+    "DVR-RULE-EVENT-001"
+  ],
+  "global_constraints": [
+    "Round 02 只收敛 round-01 已暴露的问题",
+    "不新增第二条资源链或第二战斗区",
+    "优先修 HUD 落地、奖励反馈、开局提示可读性",
+    "补齐首个建造位和首个战斗入口的真实交互闭环",
+    "不扩大玩法范围"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r2.hud-wiring",
+      "role": "unity-configurer",
+      "goal": "完成 ET_HUDRoot 的货币、元素数和目标提示接线",
+      "depends_on": [],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-01/reconciliation.json",
+          "purpose": "读取 round-01 的首个阻断项"
+        },
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取 HUDRoot 和 UI data mapping"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "ET_HUDRoot",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不扩大玩法范围"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "HUDRoot 已包含关键文本和绑定点",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "qa-tester"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r2.interaction-wiring",
+      "role": "unity-configurer",
+      "goal": "为 ET_PrimaryExtractorPad 和 ET_BattleGate_Alpha 补齐交互可达性、碰撞体配置和摆位前提",
+      "depends_on": [
+        "et.r2.hud-wiring"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取 Interaction Contract 与对象命名"
+        },
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/validation-report.json",
+          "purpose": "读取当前 runtime validation gap"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "ET_PrimaryExtractorPad + ET_BattleGate_Alpha interaction wiring",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不扩展第二战斗区",
+        "不新增 contract 外对象"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "首个建造位和首个战斗入口都具备可触达、可交互的场景前提",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "lua-programmer",
+        "review-checker",
+        "qa-tester"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r2.interaction-loop",
+      "role": "lua-programmer",
+      "goal": "实现 ET_PrimaryExtractorPad 和 ET_BattleGate_Alpha 的触碰交互闭环，让实体触碰后能推进系统状态",
+      "depends_on": [
+        "et.r2.interaction-wiring"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取 Interaction Contract 与 Validation Contract"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/unity-configurer-delivery.md",
+          "purpose": "读取当前场景实体与挂载事实"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/View/ExtractorPadView.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/View/BattleGateView.lua",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不引入第二资源链",
+        "不引入 contract 外新系统"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-NET-002"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "玩家触碰后应至少触发建造位状态变化、战斗入口状态变化或奖励反馈之一",
+          "source_rules": [
+            "DVR-RULE-EVENT-001",
+            "DVR-RULE-NET-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "qa-tester"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r2.reward-feedback",
+      "role": "lua-programmer",
+      "goal": "增强战斗奖励回流的可见反馈与 HUD 联动",
+      "depends_on": [
+        "et.r2.hud-wiring"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-01/validation-report.json",
+          "purpose": "读取奖励回流的体验风险"
+        },
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "读取事件流和 UI data mapping"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/System/BattleLoopSystem.lua",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/View/RewardPopupView.lua",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不扩展新的战斗系统"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "奖励获得后 HUD / 世界空间 UI 有明确可读反馈",
+          "source_rules": [],
+          "blocking": false
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "qa-tester"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r2.onboarding-copy",
+      "role": "ui-art",
+      "goal": "收紧开局目标提示、建造提示和战斗提示的首轮文案",
+      "depends_on": [
+        "et.r2.hud-wiring"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-01/qa-playtest-report.md",
+          "purpose": "读取开局理解风险"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-01/ui-art-delivery.md",
+          "purpose": "读取首轮 HUD / prompt 文案方向"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "round-02 onboarding copy pass",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不引入第二轮以后才会出现的功能文案"
+      ],
+      "must_follow_rules": [],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "新玩家能从当前目标提示中理解下一步行动",
+          "source_rules": [],
+          "blocking": false
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "qa-tester"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r2.review-pass",
+      "role": "review-checker",
+      "goal": "复核 round-02 的 HUD、prompt、reward-feedback 是否符合 contract 与规则基线",
+      "depends_on": [
+        "et.r2.reward-feedback",
+        "et.r2.onboarding-copy",
+        "et.r2.interaction-loop"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "purpose": "核对 HUD / 世界空间 UI / reward popup 契约"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/lua-programmer-delivery.md",
+          "purpose": "读取奖励反馈 Lua 变更"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/unity-configurer-delivery.md",
+          "purpose": "读取场景接线与 anchor 事实"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/ui-art-delivery.md",
+          "purpose": "读取 onboarding copy pass"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/validation-report.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不把 review 变成新功能开发"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-EVENT-001"
+      ],
+      "validation": [
+        {
+          "kind": "artifact",
+          "rule": "validation report 必须能说明当前偏差是否已从 scene wiring 转到 runtime validation",
+          "source_rules": [
+            "DVR-RULE-SCENE-001",
+            "DVR-RULE-EVENT-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "orchestrator"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r2.playtest",
+      "role": "qa-tester",
+      "goal": "验证新 HUD、开局提示和奖励反馈是否足够支撑玩家理解下一步行动",
+      "depends_on": [
+        "et.r2.reward-feedback",
+        "et.r2.onboarding-copy",
+        "et.r2.interaction-loop"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/ui-art-delivery.md",
+          "purpose": "读取 copy pass 目标"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-02/unity-configurer-delivery.md",
+          "purpose": "读取 anchor 与 HUD 场景事实"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "round-02 playtest findings",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不把 QA 结论伪装成实现完成"
+      ],
+      "must_follow_rules": [],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "玩家能从 HUD 和世界空间提示理解当前最该做什么",
+          "source_rules": [],
+          "blocking": false
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "orchestrator"
+      ],
+      "status": "completed"
+    }
+  ],
+  "success_definition": [
+    "ET_HUDRoot 已真正进入可回读状态",
+    "奖励回流反馈比 round-01 更清楚",
+    "开局目标与关键提示文案更容易理解",
+    "review-checker 与 qa-tester 能对 round-02 给出更细的收敛判断"
+  ]
+}

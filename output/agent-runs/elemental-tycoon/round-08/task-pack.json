@@ -1,0 +1,236 @@
+{
+  "pack_id": "elemental-tycoon.round-08",
+  "feature": "Elemental Tycoon",
+  "phase": "round-08",
+  "round": "round-08",
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "unity_project_path": "/Users/_work/unity_workspace/TEST-Codex-01",
+  "source_round": "round-07",
+  "must_follow_rules": [
+    "DVR-RULE-ENTRY-001",
+    "DVR-RULE-ENTRY-002",
+    "DVR-RULE-IOC-001",
+    "DVR-RULE-LIFECYCLE-001",
+    "DVR-RULE-LIFECYCLE-002",
+    "DVR-RULE-REGISTER-001",
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-EVENT-002",
+    "DVR-RULE-EVENT-003",
+    "DVR-RULE-EVENT-004",
+    "DVR-RULE-NET-001",
+    "DVR-RULE-NET-002",
+    "DVR-RULE-SYNC-001",
+    "DVR-RULE-SYNC-002",
+    "DVR-RULE-SCENE-001",
+    "DVR-RULE-MCP-REF-001",
+    "DVR-RULE-MCP-REF-002",
+    "DVR-RULE-MCP-PARAM-001",
+    "DVR-RULE-MCP-PARAM-002",
+    "DVR-RULE-RUNTIME-003",
+    "DVR-RULE-RUNTIME-004",
+    "DVR-RULE-RUNTIME-005",
+    "DVR-RULE-RUNTIME-006",
+    "DVR-RULE-RUNTIME-007",
+    "DVR-RULE-RUNTIME-008",
+    "DVR-RULE-RUNTIME-009"
+  ],
+  "global_constraints": [
+    "本轮只做扩张区后的第一类新挑战入口",
+    "不引入第三经营节点",
+    "不修改官方框架或 SDK 文件",
+    "必须保持 round-07 的扩张区解锁链可用"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r8.scope-decision",
+      "role": "producer",
+      "goal": "冻结 round-08 的最小切片为扩张区后的第一类新挑战入口",
+      "depends_on": [],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "output/agent-runs/elemental-tycoon/round-08/producer-scope-frame.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不扩第三生产节点",
+        "不改 round-07 已通过链路"
+      ],
+      "must_follow_rules": [],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "round-08 范围明确为扩张区后的第一类新挑战入口",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "game-designer",
+        "architect"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r8.challenge-design",
+      "role": "game-designer",
+      "goal": "定义扩张区后的第一类新挑战入口、目标推进和奖励回流意图",
+      "depends_on": [
+        "et.r8.scope-decision"
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不扩第三生产节点",
+        "不引入新资源类型"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-LIFECYCLE-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "新挑战入口、奖励类型、目标推进和后续约束都明确",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect",
+        "producer"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r8.contract-freeze",
+      "role": "architect",
+      "goal": "冻结扩张区后挑战入口的对象命名、Lua/Unity边界和验证方式",
+      "depends_on": [
+        "et.r8.challenge-design"
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接写实现代码"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-ENTRY-001",
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-RUNTIME-004"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "contract 已包含扩张区后挑战对象、状态、数据源和验证要求",
+          "source_rules": [
+            "DVR-RULE-SCENE-001",
+            "DVR-RULE-RUNTIME-004"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "lua-programmer",
+        "unity-configurer",
+        "review-checker"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r8.challenge-loop",
+      "role": "lua-programmer",
+      "goal": "实现扩张区后挑战入口的解锁逻辑、奖励回流和目标推进",
+      "depends_on": [
+        "et.r8.contract-freeze"
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/System/ElementalTycoonSystem.lua",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不扩第三生产节点",
+        "不引入新资源类型"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-NET-002",
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "扩张区后挑战入口可解锁、可触发、奖励可回流，关键链路具备最小调试日志",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-008"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "review-checker"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r8.challenge-wiring",
+      "role": "unity-configurer",
+      "goal": "在扩张区中接入 ET_BattleGate_Beta 和必要的交互前提",
+      "depends_on": [
+        "et.r8.contract-freeze"
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "post-expansion challenge wiring",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不破坏 round-07 已稳定的扩张区和双节点链路"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002",
+        "DVR-RULE-MCP-PARAM-001",
+        "DVR-RULE-MCP-PARAM-002",
+        "DVR-RULE-RUNTIME-005",
+        "DVR-RULE-RUNTIME-006",
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "ET_BattleGate_Beta 对象、脚本绑定和场景位置可被 MCP 回读确认",
+          "source_rules": [
+            "DVR-RULE-SCENE-001",
+            "DVR-RULE-RUNTIME-009"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "review-checker"
+      ],
+      "status": "completed"
+    }
+  ]
+}

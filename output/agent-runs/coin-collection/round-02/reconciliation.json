@@ -1,0 +1,12 @@
+{
+  "reconciliation_id": "coin-collection.phase1.round-02.reconcile",
+  "source_report": "output/agent-runs/coin-collection/round-02/validation-report.json",
+  "source_root_cause_level": "unknown",
+  "source_rules": [],
+  "root_cause_applied": false,
+  "decision": "advance",
+  "blocking_deviations": [],
+  "followup_tasks": [],
+  "contract_updates_needed": [],
+  "user_decision_needed": false
+}

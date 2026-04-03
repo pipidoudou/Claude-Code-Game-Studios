@@ -1,10 +1,20 @@
-# Available Skills (Slash Commands)
+# Available Skills (Workflow Specs)
+
+这些文件最初是为 Claude 风格的 `/命令` 工作流编写的。
+在当前 Codex 分支中，应把它们视为“工作流说明”和“提示词模板”，而不是运行时保证存在的 slash command。
+
+与抖音虚拟世界相关的技能，在生成或审查硬规则前应先遵守：
+
+- `docs/douyin-vworld-knowledge-source-policy.md`
+- `docs/douyin-vworld-codegen-playbook.md`
+- `docs/douyin-vworld-candidate-rules.md`
 
 ## Douyin Virtual World 开发
 
 | Command | Purpose |
 |---------|---------|
 | `/douyin-vworld-dev` | 抖音虚拟世界开发（全局技能）— Lua 脚本、Unity 配置、SDK/API |
+| `/douyin-vworld-codegen` | 基于统一官方文档手册生成或审查抖音虚拟世界 Lua 代码 |
 
 ## 设计与规划
 
@@ -35,6 +45,7 @@
 | Command | Purpose |
 |---------|---------|
 | `/bug-report` | 创建结构化缺陷报告 |
+| `/scene-config-review` | 按抖音虚拟世界官方场景接线基线审查 Unity 配置方案、检查记录或项目准备度 |
 | `/playtest-report` | 生成结构化试玩报告模板 |
 | `/balance-check` | 分析游戏平衡数据并标记异常值 |
 | `/tech-debt` | 扫描、跟踪、优先级排序和报告技术债务 |

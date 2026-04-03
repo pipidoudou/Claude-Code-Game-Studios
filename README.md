@@ -1,19 +1,19 @@
 <p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
+  <h1 align="center">Codex Douyin VWorld Dev System</h1>
   <p align="center">
-    Turn a single Claude Code session into a full game development studio.
+    Turn a Codex session into an AI-assisted Douyin Virtual World development system.
     <br />
-    48 agents. 37 workflows. One coordinated AI team.
+    Domain-specialized agents, reusable workflows, and a production-oriented game dev toolkit.
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-48-blueviolet" alt="48 Agents"></a>
-  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-37-green" alt="37 Skills"></a>
+  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-domain--specialized-blueviolet" alt="Domain-specialized Agents"></a>
+  <a href=".claude/skills"><img src="https://img.shields.io/badge/workflows-reusable-green" alt="Reusable Workflows"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-8-orange" alt="8 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
-  <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
+  <a href="docs/codex-migration-plan.md"><img src="https://img.shields.io/badge/runtime-Codex-f5f5f5" alt="Runtime Codex"></a>
   <a href="https://ko-fi.com/donchitos"><img src="https://img.shields.io/badge/Ko--fi-Support%20this%20project-ff5e5b?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 </p>
 
@@ -23,9 +23,17 @@
 
 Building a game solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There's no QA pass, no design review, no one asking "does this actually fit the game's vision?"
 
-**Claude Code Game Studios** solves this by giving your AI session the structure of a real studio. Instead of one general-purpose assistant, you get 48 specialized agents organized into a studio hierarchy — directors who guard the vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
+This branch turns the original studio template into a **Codex-first Douyin Virtual World development system**. Instead of centering on a generic game template, it centers on one specific production target: building AI-assisted workflows, project structure, rules, and docs for Douyin Virtual World projects using Unity + Lua + platform SDK constraints.
 
-The result: you still make every decision, but now you have a team that asks the right questions, catches mistakes early, and keeps your project organized from first brainstorm to launch.
+The result: you still make every decision, but now the repository is shaped around the right platform constraints, technical boundaries, and delivery flow for Douyin Virtual World development.
+
+## Branch Focus
+
+This repository currently has a Codex working branch:
+
+- `codex-douyin-vworld-system`
+
+That branch is where the Codex migration and system-level improvements are happening. The existing `.claude/` assets are treated as source material: some parts are already useful as domain docs, while Claude-specific interaction patterns are being adapted into Codex-friendly workflows.
 
 ---
 
@@ -33,8 +41,9 @@ The result: you still make every decision, but now you have a team that asks the
 
 - [What's Included](#whats-included)
 - [Studio Hierarchy](#studio-hierarchy)
-- [Slash Commands](#slash-commands)
+- [Workflow Entry Points](#workflow-entry-points)
 - [Getting Started](#getting-started)
+- [Codex Migration](#codex-migration)
 - [Upgrading](#upgrading)
 - [Project Structure](#project-structure)
 - [How It Works](#how-it-works)
@@ -50,30 +59,29 @@ The result: you still make every decision, but now you have a team that asks the
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| **Agents** | 48 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 37 | Slash commands for common workflows (`/start`, `/sprint-plan`, `/code-review`, `/brainstorm`, etc.) |
+| **Agents** | evolving | Domain-specialized roles for design, architecture, Lua implementation, Unity configuration, QA, and production |
+| **Workflows** | reusable | Promptable workflows for planning, design, review, prototyping, release, and team coordination |
 | **Hooks** | 8 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit, and gap detection |
-| **Rules** | 11 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
-| **Templates** | 29 | Document templates for GDDs, ADRs, sprint plans, economy models, faction design, and more |
+| **Rules** | 11 | Path-scoped standards for Lua gameplay, docs, assets, UI, and production workflows |
+| **Templates** | 29 | Templates for GDDs, architecture docs, sprint plans, config guides, and production artifacts |
 
 ## Studio Hierarchy
 
-Agents are organized into three tiers, matching how real studios operate:
+Agents are organized into three tiers, matching how real studios operate. On this branch, the Douyin Virtual World roles are the primary focus:
 
 ```
-Tier 1 — Directors (Opus)
+Tier 1 — Directors
   creative-director    technical-director    producer
 
-Tier 2 — Department Leads (Sonnet)
-  game-designer        lead-programmer       art-director
+Tier 2 — Department Leads
+  game-designer        douyin-vworld-architect  art-director
   audio-director       narrative-director    qa-lead
   release-manager      localization-lead
 
-Tier 3 — Specialists (Sonnet/Haiku)
-  gameplay-programmer  engine-programmer     ai-programmer
-  network-programmer   tools-programmer      ui-programmer
+Tier 3 — Specialists
+  douyin-vworld-programmer  unity-configurer  ui-programmer
   systems-designer     level-designer        economy-designer
-  technical-artist     sound-designer        writer
+  sound-designer       writer
   world-builder        ux-designer           prototyper
   performance-analyst  devops-engineer       analytics-engineer
   security-engineer    qa-tester             accessibility-specialist
@@ -90,34 +98,24 @@ The template includes agent sets for all three major engines. Use the set that m
 | **Unity** | `unity-specialist` | DOTS/ECS, Shaders/VFX, Addressables, UI Toolkit |
 | **Unreal Engine 5** | `unreal-specialist` | GAS, Blueprints, Replication, UMG/CommonUI |
 
-## Slash Commands
+## Workflow Entry Points
 
-Type `/` in Claude Code to access all 37 skills:
+The repository still contains the original workflow definitions under `.claude/skills/`, but on this branch they should be treated as **workflow specs**, not as a promise that a `/command` runtime exists in Codex.
 
-**Reviews & Analysis**
-`/design-review` `/code-review` `/balance-check` `/asset-audit` `/scope-check` `/perf-profile` `/tech-debt`
+Recommended entry points in Codex:
 
-**Production**
-`/sprint-plan` `/milestone-review` `/estimate` `/retrospective` `/bug-report`
-
-**Project Management**
-`/start` `/project-stage-detect` `/reverse-document` `/gate-check` `/map-systems` `/design-system`
-
-**Release**
-`/release-checklist` `/launch-checklist` `/changelog` `/patch-notes` `/hotfix`
-
-**Creative**
-`/brainstorm` `/playtest-report` `/prototype` `/onboard` `/localize`
-
-**Team Orchestration** (coordinate multiple agents on a single feature)
-`/team-combat` `/team-narrative` `/team-ui` `/team-release` `/team-polish` `/team-audio` `/team-level`
+- “设计一个抖音虚拟世界玩法系统”
+- “把这个玩法拆成 Lua 架构和 Unity 配置任务”
+- “基于现有设计文档生成 Sprint 计划”
+- “审查这批 Lua 代码是否符合平台规范”
+- “为这个系统生成测试清单和联调步骤”
 
 ## Getting Started
 
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`npm install -g @anthropic-ai/claude-code`)
+- Codex
 - **Recommended**: [jq](https://jqlang.github.io/jq/) (for hook validation) and Python 3 (for JSON validation)
 
 All hooks fail gracefully if optional tools are missing — nothing breaks, you just lose validation.
@@ -130,18 +128,16 @@ All hooks fail gracefully if optional tools are missing — nothing breaks, you 
    cd my-game
    ```
 
-2. **Open Claude Code** and start a session:
-   ```bash
-   claude
-   ```
+2. **Open a Codex session** at the repo root.
 
-3. **Run `/start`** — the system asks where you are (no idea, vague concept,
-   clear design, existing work) and guides you to the right workflow. No assumptions.
+3. **Start from intent, not slash commands**:
+   - Ask for a brainstorm if you are still exploring the game/system direction
+   - Ask for architecture if you already have a system concept
+   - Ask for a sprint breakdown if you already have docs and want execution tasks
 
-   Or jump directly to a specific skill if you already know what you need:
-   - `/brainstorm` — explore game ideas from scratch
-   - `/setup-engine godot 4.6` — configure your engine if you already know
-   - `/project-stage-detect` — analyze an existing project
+## Codex Migration
+
+See [docs/codex-migration-plan.md](docs/codex-migration-plan.md) for the current migration strategy from the original Claude-oriented template to a Codex-first Douyin Virtual World system.
 
 ## Upgrading
 
