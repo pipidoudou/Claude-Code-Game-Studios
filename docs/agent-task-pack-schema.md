@@ -22,6 +22,11 @@
 | `pack_id` | string | yes | 当前任务包唯一标识 |
 | `feature` | string | yes | 对应玩法或系统名 |
 | `phase` | string | yes | 当前阶段，如 `phase1` |
+| `simulation_module_id` | string | yes | 当前仿真模块唯一标识 |
+| `module_type` | string | yes | 模块类型，如 `gameplay / ui / unity_network / art_pipeline` |
+| `rule_focus` | string[] | yes | 当前模块重点命中的 `rule_id` 列表 |
+| `workflow_mode` | string | yes | 工作流模式，固定为 `master_planned` |
+| `reusable_pattern_output` | string[] | yes | 本模块预期沉淀的可复用模式标识 |
 | `source_gdd` | string | no | 对应需求或 GDD 路径 |
 | `source_contract` | string | yes | 对应契约文档路径 |
 | `unity_project_path` | string | no | 对应真实 Unity 工程路径，供 orchestrator / checker 直接跑项目 gate |
@@ -44,6 +49,11 @@
 | `must_produce` | OutputRef[] | yes | 必须交付的产物 |
 | `must_not_change` | string[] | yes | 禁改边界 |
 | `must_follow_rules` | string[] | no | 该任务必须显式遵守的 `rule_id` |
+| `simulation_module_id` | string | no | 任务级模块标识，默认继承 top-level |
+| `module_type` | string | no | 任务级模块类型，默认继承 top-level |
+| `rule_focus` | string[] | no | 任务级重点规则，默认继承 top-level |
+| `workflow_mode` | string | no | 任务级工作流模式，默认继承 top-level |
+| `reusable_pattern_output` | string[] | no | 任务级模式沉淀输出 |
 | `validation` | ValidationRef[] | yes | 完成判定方式 |
 | `handoff_to` | string[] | yes | 下一跳角色或任务 |
 | `status` | string | no | `pending / in_progress / done / blocked` |
@@ -102,12 +112,14 @@ schema 文档本身只保留通用结构，不内嵌具体游戏样例。
 4. 每个任务都有至少一种验证方式
 5. 至少有一个 top-level `success_definition`
 6. 所有依赖的 `task_id` 都真实存在
+7. top-level 已包含 `simulation_module_id`、`module_type`、`rule_focus`、`workflow_mode`、`reusable_pattern_output`
+8. `workflow_mode` 为 `master_planned`
 
 如果任务已经与规则目录对齐，推荐进一步满足：
 
-7. top-level 或 task-level 已给出 `must_follow_rules`
-8. `validation[].source_rules` 已标出重点规则来源
-9. 若任务需要真实 Unity 工程验证，top-level 已给出 `unity_project_path`
+9. top-level 或 task-level 已给出 `must_follow_rules`
+10. `validation[].source_rules` 已标出重点规则来源
+11. 若任务需要真实 Unity 工程验证，top-level 已给出 `unity_project_path`
 
 ## Recommended Next Step
 
@@ -119,3 +131,4 @@ schema 文档本身只保留通用结构，不内嵌具体游戏样例。
 |------|------|------|
 | `2026-03-31` | `初始化 Agent Task Pack schema` | `Codex` |
 | `2026-04-01` | `补充 must_follow_rules / source_rules，支持规则目录贯穿任务派发链` | `Codex` |
+| `2026-04-03` | `新增模块化仿真必填字段（simulation_module_id/module_type/rule_focus/workflow_mode/reusable_pattern_output）` | `Codex` |

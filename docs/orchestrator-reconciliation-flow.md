@@ -255,6 +255,9 @@ Task Pack
 | `decision` | `advance / fix_then_repeat / escalate` |
 | `blocking_deviations` | 当前阻断偏差列表 |
 | `followup_tasks` | 生成的后续任务 |
+| `pattern_promoted` | 当前模块经验是否提升为可复用模式 |
+| `pattern_scope` | 模式适用范围（角色、模块类型、规则簇） |
+| `next_module_dispatch_ready` | 是否允许派发下一个仿真模块 |
 | `contract_updates_needed` | 是否需要改契约 |
 | `user_decision_needed` | 是否需要用户拍板 |
 
@@ -302,6 +305,11 @@ Task Pack
 
 - `round-01 / round-02` 不是当前项目临时发明的词
 - 而是未来 Agent 工作室成功后也应继续保留的标准运行单位
+
+在模块化仿真模式下，`round` 还承担一层附加语义：
+
+- 每个 round 对应一个 `simulation_module_id`
+- reconciliation 需要明确该模块是否已经形成可复用模式，并决定是否允许进入下一模块
 
 ## Coin Collection Example Mapping
 
@@ -353,3 +361,4 @@ Task Pack
 | `2026-03-31` | `初始化 orchestrator 的 reconciliation 流转规范` | `Codex` |
 | `2026-04-01` | `补充 root_cause 驱动的 reconciliation 规则与字段建议` | `Codex` |
 | `2026-04-01` | `补充 source_rules 在 reconciliation 和 follow-up task 中的传播建议` | `Codex` |
+| `2026-04-03` | `新增 pattern_promoted/pattern_scope/next_module_dispatch_ready 字段，适配模块化仿真收口` | `Codex` |

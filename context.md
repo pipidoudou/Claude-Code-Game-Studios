@@ -29,7 +29,7 @@ It is a Codex-first AI development system for Douyin Virtual World games, with t
 
 The current validation target is:
 
-`Use a near-production-prototype Douyin Virtual World game to verify a compact, multi-agent game studio workflow in Codex.`
+`Use one flagship sample with one-time master planning plus multi-module simulation rounds to verify a compact, rule-first multi-agent game studio workflow in Codex.`
 
 ## Current North Star
 
@@ -43,17 +43,15 @@ The flagship sample is now `elemental-tycoon`.
 
 Current phase:
 
-- `Playable flagship baseline established; round-12 opened as the combat prototype stage pack`
+- `Master-plan replacement completed; shifted to one-time planning plus module-simulation execution`
 
 Current objective:
 
 - keep `elemental-tycoon` as the main validation object
 - preserve first-pass compliance by pushing more rules into generation-time constraints and gates
-- stop letting round scope frames carry master product planning
-- execute the frozen route:
-  - combat prototype
-  - productized scene and visual
-  - productized onboarding and information design
+- stop using round scope frames to redesign the master route
+- run module-simulation rounds where each round covers one distinct development type and rule focus
+- measure success by compliance hit rate and workflow stability, not total game content size
 
 Priority order for decisions:
 
@@ -396,8 +394,8 @@ If the task is about smoke-test regression, read this next:
 
 If no newer session note overrides this file, resume from:
 
-- `elemental-tycoon` round-11 runtime QA
-- next concrete task: run the real player path for `ET_ChargeCrystal_D -> ET_OverdrivePad_D -> ET_BattleGate_Epsilon`, then write back validation and reconciliation
+- `elemental-tycoon` module-simulation master plan rollout
+- next concrete task: execute Stage A artifacts as single source of truth, then dispatch one delta module round with full execution/validation/QA/reconciliation outputs
 - keep `coin-collection` available for smoke-test and checker regression only
 
 ## Auto-Generated Runtime Snapshot

@@ -2,8 +2,33 @@
   "report_id": "elemental-tycoon.round-01.validation",
   "feature": "Elemental Tycoon",
   "phase": "round-01",
+  "simulation_module_id": "module.resource_collection.v1",
+  "module_type": "gameplay",
+  "rule_focus": [
+    "DVR-RULE-ENTRY-001",
+    "DVR-RULE-ENTRY-002",
+    "DVR-RULE-LIFECYCLE-001",
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-SCENE-001",
+    "DVR-RULE-UI-001",
+    "DVR-RULE-UI-002",
+    "DVR-RULE-UI-003"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.resource-pad-interaction-shell",
+    "pattern.resource-loop-hud-binding"
+  ],
   "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
   "source_task_pack": "docs/examples/elemental-tycoon-task-pack-example.json",
+  "first_pass_rule_result": {
+    "status": "partial",
+    "notes": [
+      "入口与生命周期规则首轮命中。",
+      "HUD 合规规则首轮未完全命中。"
+    ]
+  },
+  "repeat_violation_from_previous_modules": [],
   "summary": {
     "status": "concerns",
     "blocking_count": 1,

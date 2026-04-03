@@ -198,16 +198,14 @@
 
 - 设计描述与 AI 占位资源都能服务现有主流程，而不破坏系统主干
 
-## Phase F: Near-Production-Prototype Execution
+## Phase F: Module-Simulation Master Execution
 
 重点：
 
-- 不再由 round scope 临场决定主产品方向
-- 按主计划顺序推进：
-  - 战斗原型化
-  - 场景与视觉产品化
-  - 新手体验和信息设计产品化
-- 让 Agent 自主交付能力贯穿每个阶段包
+- 不再以“完整游戏内容推进”作为主目标
+- 采用“一次完整流程演练 + 多模块仿真建设”主路线
+- 先冻结一次性上游主计划，再按模块 round 进行 delta 执行与收口
+- 让 Agent 自主交付能力和规范前置命中能力贯穿每个模块
 
 主计划文件：
 
@@ -215,25 +213,26 @@
 
 ### Exit Criteria
 
-- 至少完成一个 `combat prototype stage pack`
-- 至少完成一个 `scene / visual productization stage pack`
-- 后续 round 不再承担主计划设计，而只执行已冻结的产品路线
+- 不同开发类型模块都至少完成一次有效仿真
+- 每个模块都具备执行、validation、QA、reconciliation 四件套
+- 规则命中与流程稳定指标持续达标
+- 后续 round 只执行模块，不承担主路线改写
 
 ## Current Recommendation
 
 当前建议只盯住下面 4 个近程目标：
 
 1. 把平台规范约束继续做强
-2. 建立 `elemental-tycoon` 的旗舰样本工件链
-3. 把 `producer` 纳入主流程
-4. 用旗舰样本完成两轮真实闭环
+2. 冻结一次性上游主计划与统一契约
+3. 以模块化 round 持续验证 Agent 流程稳定性
+4. 把高频问题回灌到 codegen/task-pack/validation 模板
 
 ## Current Status Snapshot
 
 截至 `2026-04-03`，当前实际状态是：
 
 - `coin-collection` 已稳定退到 smoke test
-- `elemental-tycoon` 已完成 `round-01` 到 `round-08`
+- `elemental-tycoon` 已推进到 `round-12`
 - 当前可验证的旗舰样本基线已包含：
   - extractor activation
   - first battle reward loop
@@ -248,8 +247,8 @@
 因此当前更合理的近程焦点是：
 
 1. 以 `round-11` 作为新的稳定 baseline
-2. 用主计划 v2 冻结 near-production-prototype 路线
-3. 从 `round-12` 开始执行 `combat prototype stage pack`
+2. 用主计划 v2 冻结模块化仿真路线
+3. 从当前 round 开始按模块类型推进，不重开主路线设计
 
 当前不建议把主要精力转向：
 

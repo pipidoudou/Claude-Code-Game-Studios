@@ -2,6 +2,20 @@
   "pack_id": "elemental-tycoon.round-01",
   "feature": "Elemental Tycoon",
   "phase": "round-01",
+  "simulation_module_id": "module.resource_collection.v1",
+  "module_type": "gameplay",
+  "rule_focus": [
+    "DVR-RULE-ENTRY-001",
+    "DVR-RULE-ENTRY-002",
+    "DVR-RULE-LIFECYCLE-001",
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-SCENE-001"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.resource-pad-interaction-shell",
+    "pattern.resource-loop-hud-binding"
+  ],
   "source_gdd": "design/gdd/elemental-tycoon.md",
   "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
   "must_follow_rules": [
@@ -76,7 +90,6 @@
     {
       "task_id": "et.r1.design-foundation",
       "role": "game-designer",
-      "goal": "固定首轮经营、建造、轻战斗主路径",
       "goal": "固定首轮经营 + 建造 + 轻战斗的玩家主路径和系统边界",
       "depends_on": [
         "et.r1.scope-frame"

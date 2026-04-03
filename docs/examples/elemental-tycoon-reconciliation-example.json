@@ -6,6 +6,13 @@
     "DVR-RULE-SCENE-001"
   ],
   "root_cause_applied": true,
+  "pattern_promoted": false,
+  "pattern_scope": [
+    "role:unity-configurer",
+    "module_type:gameplay",
+    "rule:DVR-RULE-SCENE-001"
+  ],
+  "next_module_dispatch_ready": false,
   "decision": "fix_then_repeat",
   "blocking_deviations": [
     "elemental-tycoon.dev.hud-not-fully-wired"
@@ -14,6 +21,18 @@
     {
       "task_id": "et.r2.hud-wiring",
       "role": "unity-configurer",
+      "simulation_module_id": "module.screen_hud_compliance.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-UI-001",
+        "DVR-RULE-UI-002",
+        "DVR-RULE-UI-003"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.canvas-hud-compliance"
+      ],
       "goal": "完成 ET_HUDRoot 的货币、元素数和目标提示接线",
       "must_follow_rules": [
         "DVR-RULE-SCENE-001"
@@ -42,6 +61,16 @@
     {
       "task_id": "et.r2.reward-feedback",
       "role": "lua-programmer",
+      "simulation_module_id": "module.battle_reward_feedback.v1",
+      "module_type": "gameplay",
+      "rule_focus": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.reward-feedback-binding"
+      ],
       "goal": "增强战斗奖励回流的可见反馈",
       "must_follow_rules": [
         "DVR-RULE-EVENT-001"
