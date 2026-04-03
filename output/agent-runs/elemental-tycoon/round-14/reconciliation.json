@@ -1,0 +1,70 @@
+{
+  "reconciliation_id": "elemental-tycoon.round-14.reconcile",
+  "source_report": "output/agent-runs/elemental-tycoon/round-14/validation-report.json",
+  "source_root_cause_level": "ui_spec",
+  "source_rules": [
+    "DVR-RULE-SAMPLE-002",
+    "DVR-RULE-RUNTIME-007",
+    "DVR-RULE-SCENE-001"
+  ],
+  "root_cause_applied": true,
+  "decision": "advance_module",
+  "blocking_deviations": [],
+  "pattern_promoted": true,
+  "pattern_scope": [
+    "role:ui-art",
+    "role:technical-artist",
+    "role:unity-configurer",
+    "module_type:ui",
+    "rule_cluster:worldspace_readability"
+  ],
+  "next_module_dispatch_ready": true,
+  "followup_tasks": [
+    {
+      "task_id": "et.r15.art-placeholder-kickoff",
+      "role": "producer",
+      "goal": "开启 module.art_placeholder_replacement.v1 并冻结占位替换边界",
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "仅覆盖占位替换流程，不改 gameplay 路径",
+          "source_rules": [
+            "DVR-RULE-SCENE-001"
+          ],
+          "blocking": true
+        }
+      ],
+      "validation_source_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "must_not_change": [
+        "不重开主计划",
+        "不修改 SDK 与框架"
+      ],
+      "handoff_to": [
+        "architect",
+        "technical-artist"
+      ],
+      "simulation_module_id": "module.art_placeholder_replacement.v1",
+      "module_type": "art_pipeline",
+      "rule_focus": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.art-placeholder-replacement-safety"
+      ]
+    }
+  ],
+  "contract_updates_needed": [],
+  "user_decision_needed": false
+}

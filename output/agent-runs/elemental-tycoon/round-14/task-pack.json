@@ -1,0 +1,491 @@
+{
+  "pack_id": "elemental-tycoon.round-14",
+  "feature": "elemental-tycoon",
+  "phase": "round-14",
+  "simulation_module_id": "module.worldspace_readability.v1",
+  "module_type": "ui",
+  "rule_focus": [
+    "DVR-RULE-SAMPLE-002",
+    "DVR-RULE-RUNTIME-007",
+    "DVR-RULE-SCENE-001"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.worldspace-text-readability",
+    "pattern.runtime-root-visual-separation"
+  ],
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "global_constraints": [
+    "本轮只处理 module.worldspace_readability.v1",
+    "不修改 SDK 与框架源码",
+    "不回退 round-13 HUD 合规产物"
+  ],
+  "must_follow_rules": [
+    "DVR-RULE-SAMPLE-002",
+    "DVR-RULE-RUNTIME-007",
+    "DVR-RULE-SCENE-001"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r14.worldspace.scope-freeze",
+      "role": "producer",
+      "goal": "冻结 world-space 可读性范围、风险与 handoff",
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/producer-scope-frame.md",
+          "purpose": "读取本轮范围与边界"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/producer-scope-confirmation.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不新增 gameplay 目标",
+        "不改动 ET_HUDRoot 主链"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "范围仅限 world-space 提示可读性",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r14.worldspace.contract-delta",
+      "role": "architect",
+      "goal": "冻结 world-space 提示 contract delta 与规则映射",
+      "depends_on": [
+        "et.r14.worldspace.scope-freeze"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "docs/elemental-tycoon-simulation-master-contract.md",
+          "purpose": "读取模块化主契约"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/producer-scope-confirmation.md",
+          "purpose": "读取范围冻结结果"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/architect-contract-delta-note.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改 gameplay 状态机",
+        "不新增网络同步边界"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "contract delta 只覆盖 world-space 可读性",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002",
+            "DVR-RULE-RUNTIME-007"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "ui-art",
+        "technical-artist"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r14.worldspace.ui-layout",
+      "role": "ui-art",
+      "goal": "定义 world-space 提示布局、文本层级与可读性策略",
+      "depends_on": [
+        "et.r14.worldspace.contract-delta"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/architect-contract-delta-note.md",
+          "purpose": "读取 contract delta"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/ui-worldspace-layout-note.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不修改屏幕 HUD 结构"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "world-space 提示文本和背景对比可读",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "technical-artist",
+        "unity-configurer"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r14.worldspace.readability-pass",
+      "role": "technical-artist",
+      "goal": "完成提示文本对比度与 root/visual 分层策略",
+      "depends_on": [
+        "et.r14.worldspace.ui-layout"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/ui-worldspace-layout-note.md",
+          "purpose": "读取布局规范"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/technical-artist-readability-note.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不引入高保真资产依赖"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability",
+        "pattern.runtime-root-visual-separation"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "root 与 visual 分层明确，可避免 root scale pulse",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-007"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "unity-configurer"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r14.worldspace.unity-wiring",
+      "role": "unity-configurer",
+      "goal": "将 world-space 提示方案接入场景并回读关键字段",
+      "depends_on": [
+        "et.r14.worldspace.readability-pass"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/ui-worldspace-layout-note.md",
+          "purpose": "读取 world-space 布局"
+        },
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/technical-artist-readability-note.md",
+          "purpose": "读取对比度与分层策略"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/unity-configurer-delivery.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改动 ET_HUDRoot 主链",
+        "不扩展 gameplay 模块"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability",
+        "pattern.runtime-root-visual-separation"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "WorldPrompt 文本、背景和 root scale 约束回读通过",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002",
+            "DVR-RULE-RUNTIME-007"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r14.worldspace.validation",
+      "role": "review-checker",
+      "goal": "输出 world-space 可读性验证报告与首次规则命中结论",
+      "depends_on": [
+        "et.r14.worldspace.unity-wiring"
+      ],
+      "inputs": [
+        {
+          "kind": "doc",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/task-pack.json",
+          "purpose": "读取本轮任务约束"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/validation-report.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接修改实现"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability",
+        "pattern.runtime-root-visual-separation"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "validation report 包含 violated_rules/root_cause_level/first_pass_rule_result",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "orchestrator"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r14.worldspace.qa",
+      "role": "qa-tester",
+      "goal": "验证 world-space 提示在主路径与偏角视角下的可读性",
+      "depends_on": [
+        "et.r14.worldspace.validation"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/validation-report.json",
+          "purpose": "读取验证结果与风险点"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/qa-playtest-report.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接改实现"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "QA 报告覆盖主路径 + 偏角路径可读性",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "orchestrator"
+      ],
+      "status": "done"
+    },
+    {
+      "task_id": "et.r14.worldspace.reconciliation",
+      "role": "orchestrator",
+      "goal": "输出模块收口决策与 pattern promotion 结果",
+      "depends_on": [
+        "et.r14.worldspace.qa"
+      ],
+      "inputs": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/validation-report.json",
+          "purpose": "读取规则命中与偏差"
+        },
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/qa-playtest-report.md",
+          "purpose": "读取主路径与偏角路径验证"
+        }
+      ],
+      "must_produce": [
+        {
+          "kind": "report",
+          "ref": "output/agent-runs/elemental-tycoon/round-14/reconciliation.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不改写主计划"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-SAMPLE-002",
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SCENE-001"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability",
+        "pattern.runtime-root-visual-separation"
+      ],
+      "validation": [
+        {
+          "kind": "checker",
+          "rule": "reconciliation 包含 pattern_promoted/pattern_scope/next_module_dispatch_ready",
+          "source_rules": [
+            "DVR-RULE-SAMPLE-002"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "producer"
+      ],
+      "status": "done"
+    }
+  ],
+  "success_definition": [
+    "本轮四件套齐全",
+    "world-space 可读性规则命中可追溯",
+    "reconciliation 判断 next_module_dispatch_ready 为 true"
+  ]
+}

@@ -112,6 +112,14 @@
 | [output/agent-runs/elemental-tycoon/round-13/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/validation-report.json) | 第十三轮验证报告，状态为 concerns（无阻断） | yes |
 | [output/agent-runs/elemental-tycoon/round-13/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/qa-playtest-report.md) | 第十三轮 QA 报告，HUD 可读性基线通过 | yes |
 | [output/agent-runs/elemental-tycoon/round-13/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/reconciliation.json) | 第十三轮收敛工件，决策为 advance_module | yes |
+| [output/agent-runs/elemental-tycoon/round-14/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/producer-scope-frame.md) | 第十四轮 producer scope frame，冻结 world-space 可读性模块范围 | yes |
+| [output/agent-runs/elemental-tycoon/round-14/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/task-pack.json) | 第十四轮任务包，聚焦 world-space 提示可读性与 root/visual 分层 | yes |
+| [output/agent-runs/elemental-tycoon/round-14/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/status.json) | 第十四轮状态摘要，当前已完成并可开启下一模块 | yes |
+| [output/agent-runs/elemental-tycoon/round-14/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/run-log.md) | 第十四轮运行记录，含 world-space 提示接线与规则命中结果 | yes |
+| [output/agent-runs/elemental-tycoon/round-14/unity-configurer-delivery.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/unity-configurer-delivery.md) | 第十四轮 Unity 交付记录，包含 WorldPrompt 回读证据 | yes |
+| [output/agent-runs/elemental-tycoon/round-14/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/validation-report.json) | 第十四轮验证报告，状态为 concerns（无阻断） | yes |
+| [output/agent-runs/elemental-tycoon/round-14/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/qa-playtest-report.md) | 第十四轮 QA 报告，world-space 可读性基线通过 | yes |
+| [output/agent-runs/elemental-tycoon/round-14/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-14/reconciliation.json) | 第十四轮收敛工件，决策为 advance_module | yes |
 
 ## Source-Of-Truth Policy
 
