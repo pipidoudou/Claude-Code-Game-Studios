@@ -1,0 +1,160 @@
+{
+  "report_id": "elemental-tycoon.round-16.validation",
+  "feature": "elemental-tycoon",
+  "phase": "round-16",
+  "simulation_module_id": "module.netspawn_sync.v1",
+  "module_type": "unity_network",
+  "rule_focus": [
+    "DVR-RULE-SPAWN-001",
+    "DVR-RULE-NET-001",
+    "DVR-RULE-NET-002",
+    "DVR-RULE-SYNC-001",
+    "DVR-RULE-SYNC-002"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.netspawn-sync-ownership-guard",
+    "pattern.network-settled-gated-api"
+  ],
+  "source_contract": "docs/elemental-tycoon-simulation-master-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-16/task-pack.json",
+  "first_pass_rule_result": {
+    "status": "partial",
+    "notes": [
+      "首次生成已前置 settled/ownership guard 并落地 net probe 脚本。",
+      "运行态按键行为与文本状态仍待用户 playtest 确认。"
+    ]
+  },
+  "repeat_violation_from_previous_modules": [],
+  "summary": {
+    "status": "concerns",
+    "blocking_count": 0,
+    "non_blocking_count": 1,
+    "passed_count": 4,
+    "notes": [
+      "工程侧 net probe 已接入，当前等待运行态确认收口。"
+    ]
+  },
+  "root_cause": {
+    "level": "validation_gap",
+    "judgement": "当前缺口来自运行态验证未回写，不是规则命中缺失。",
+    "preconditions_checked": [
+      "ET_NetSyncProbe 已存在并挂载 DouyinScript",
+      "ScriptAsset 已指向 NetSyncProbeView.lua",
+      "IsNetworked=true 且脚本含 settled/ownership guard"
+    ],
+    "why_not_lower_level": [
+      "MCP 回读已确认关键配置在场"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "et.r16.net.probe-binding",
+      "kind": "mcp_readback",
+      "target": "ET_NetSyncProbe DouyinScript binding",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "ScriptAsset instanceID=69994",
+        "scriptName=NetSyncProbeView",
+        "IsNetworked=true"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r16.netspawn-sync.unity-wiring"
+      ],
+      "related_contract_sections": [
+        "Rule-Mapping Contract"
+      ]
+    },
+    {
+      "check_id": "et.r16.net.lua-guard-pattern",
+      "kind": "code_review",
+      "target": "NetSyncProbeView guard pattern",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "network API 入口前使用 isNetworkSettled",
+        "sync SetValue 前使用 HasOwnership"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r16.netspawn-sync.lua-implementation"
+      ],
+      "related_contract_sections": [
+        "Cross-Domain Boundary Contract"
+      ]
+    },
+    {
+      "check_id": "et.r16.net.spawn-key-alignment",
+      "kind": "asset_check",
+      "target": "NetSpawn key registration",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "NetSpawnObjects.asset 已包含 key=NetworkBuff",
+        "脚本使用 NetSpawn(\"NetworkBuff\")"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r16.netspawn-sync.lua-implementation",
+        "et.r16.netspawn-sync.unity-wiring"
+      ],
+      "related_contract_sections": [
+        "Rule-Mapping Contract"
+      ]
+    },
+    {
+      "check_id": "et.r16.net.runtime-probe-playtest",
+      "kind": "manual",
+      "target": "runtime probe text and key interaction",
+      "status": "warn",
+      "blocking": false,
+      "evidence": [
+        "尚未收到用户运行态回写",
+        "需确认 N/T 按键路径在运行时表现符合预期"
+      ],
+      "violated_rules": [
+        "DVR-RULE-NET-001"
+      ],
+      "related_task_ids": [
+        "et.r16.netspawn-sync.qa-runtime"
+      ],
+      "related_contract_sections": [
+        "Handoff Contract"
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "et.r16.dev.runtime-validation-pending",
+      "severity": "medium",
+      "kind": "validation_gap",
+      "description": "NetSyncProbe 运行态表现尚未由用户验证回写。",
+      "source": "manual",
+      "root_cause_level": "validation_gap",
+      "violated_rules": [
+        "DVR-RULE-NET-001"
+      ],
+      "related_task_ids": [
+        "et.r16.netspawn-sync.qa-runtime"
+      ],
+      "related_targets": [
+        "ET_NetSyncProbe"
+      ],
+      "blocking": false
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "et.r16.runtime-user-playtest-confirm",
+      "owner_role": "qa-tester",
+      "goal": "由用户运行态确认 NetSyncProbe 文本与按键行为。",
+      "addresses": [
+        "et.r16.dev.runtime-validation-pending"
+      ],
+      "priority": "p0",
+      "blocking": true
+    }
+  ]
+}

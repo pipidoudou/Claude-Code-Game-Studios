@@ -1,0 +1,50 @@
+{
+  "feature": "elemental-tycoon",
+  "round": "round-16",
+  "status": "in_progress",
+  "simulation_module_id": "module.netspawn_sync.v1",
+  "module_type": "unity_network",
+  "workflow_mode": "master_planned",
+  "rule_focus": [
+    "DVR-RULE-SPAWN-001",
+    "DVR-RULE-NET-001",
+    "DVR-RULE-NET-002",
+    "DVR-RULE-SYNC-001",
+    "DVR-RULE-SYNC-002"
+  ],
+  "pre_execution_gate": "passed",
+  "artifact_health_gate": "passed",
+  "project_rule_gate": "passed",
+  "dispatch": {
+    "producer": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "architect": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "lua-programmer": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "unity-configurer": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "review-checker": {
+      "delivery_status": "completed",
+      "capability_status": "verified"
+    },
+    "qa-tester": {
+      "delivery_status": "pending",
+      "capability_status": "pending"
+    },
+    "orchestrator": {
+      "delivery_status": "in_progress",
+      "capability_status": "partially_verified"
+    }
+  },
+  "next_action": "User runtime validation for round-16 netspawn sync probe",
+  "pre_reconciliation_gate": "pending"
+}
