@@ -43,14 +43,17 @@ The flagship sample is now `elemental-tycoon`.
 
 Current phase:
 
-- `Playable flagship baseline established; round-08 post-expansion challenge slice completed; installing speed-up package before round-09`
+- `Playable flagship baseline established; round-12 opened as the combat prototype stage pack`
 
 Current objective:
 
 - keep `elemental-tycoon` as the main validation object
 - preserve first-pass compliance by pushing more rules into generation-time constraints and gates
-- stop expanding the flagship sample through micro-slice rounds
-- install the speed-up package and stable templates before opening the next playable stage-pack round
+- stop letting round scope frames carry master product planning
+- execute the frozen route:
+  - combat prototype
+  - productized scene and visual
+  - productized onboarding and information design
 
 Priority order for decisions:
 
@@ -64,6 +67,8 @@ Primary references:
 - [PLAN.md](/Users/_work/code/Claude-Code-Game-Studios/PLAN.md)
 - [docs/current-phase-plan.md](/Users/_work/code/Claude-Code-Game-Studios/docs/current-phase-plan.md)
 - [docs/system-development-roadmap.md](/Users/_work/code/Claude-Code-Game-Studios/docs/system-development-roadmap.md)
+- [docs/near-production-prototype-plan-v2.md](/Users/_work/code/Claude-Code-Game-Studios/docs/near-production-prototype-plan-v2.md)
+- [docs/phase4-plan-gap-analysis.md](/Users/_work/code/Claude-Code-Game-Studios/docs/phase4-plan-gap-analysis.md)
 
 ## Studio Model
 
@@ -196,6 +201,10 @@ Round status:
 - `round-06`: completed
 - `round-07`: completed
 - `round-08`: completed
+- `round-09`: completed
+- `round-10`: completed
+- `round-11`: completed
+- `round-12`: in_progress
 
 What the first 6 rounds achieved:
 
@@ -221,6 +230,34 @@ What round-08 achieved:
 - fixed expansion-area world-text rendering by compensating parent scale instead of relying on camera-facing rotation
 - closed with `validation = pass` and `reconciliation = advance`
 
+What round-09 achieved:
+
+- added `ET_ExpansionZone_B`, `ET_CatalystPad_B`, and `ET_BattleGate_Gamma` as the first real frontier stage pack
+- proved a full post-expansion stage pack can be implemented and validated in one round
+- promoted spatial layout from an implementation afterthought into a required upstream artifact
+- closed with `validation = pass` and `reconciliation = advance`
+
+What round-10 achieved:
+
+- added `ET_AttackUnlockPad_C`, `ET_AttackTrialZone_C`, and `ET_BattleGate_Delta` as the first player-attack stage pack
+- proved the flagship sample can progress from trigger-only advancement to player-driven elemental attack input through the official `Throw` button
+- closed the full `unlock attack -> trial -> challenge -> reward return` loop without introducing a new resource type or rewriting the combat stack
+- closed with `validation = pass` and `reconciliation = advance`
+
+What round-11 achieved:
+
+- added `ET_ChargeCrystal_D`, `ET_OverdrivePad_D`, and `ET_BattleGate_Epsilon` as the next playable stage pack
+- extended Lua state, objective routing, and scene wiring so player attack can drive a new economy node and then a new challenge
+- found and closed one real runtime blocker in `ET_ChargeCrystal_D` scene placement
+- completed runtime QA, validation, and reconciliation with `advance_round`
+
+What round-12 has opened:
+
+- defined `ET_CombatArena_F`, `ET_ElementalSentinel_F`, and `ET_BattleGate_Zeta` as the first real combat-entity stage pack
+- added a dedicated `combat-experience-pack` so this round is framed by battle experience goals instead of only scene or code tasks
+- extended the GDD and Lua / Unity contract with the round-12 combat prototype state machine and spatial band
+- opened runtime artifacts and passed orchestration gates; current next action is `Dispatch et.r12.lua-implementation to lua-programmer`
+
 Current stable gameplay baseline:
 
 - first extractor activation works
@@ -244,6 +281,27 @@ Current process upgrade:
 - do not default to single-object micro-slice rounds anymore
 - next rounds should open as `playable stage packs`
 - stable interaction shell, world prompt text, and objective refresh patterns should be reused as templates first
+
+Round-09 opening point:
+
+- round-09 is the first round that explicitly adopts the new `playable stage pack` granularity
+- current in-scope pack:
+  - `ET_ExpansionZone_B`
+  - `ET_CatalystPad_B`
+  - `ET_BattleGate_Gamma`
+- scene layout is now treated as a contract, not ad-hoc placement:
+  - the playable path expands along world `X`
+  - `Plane` must include one future reserved band beyond the current frontier objects
+  - current stage bands are frozen in the GDD + contract so later rounds do not pile objects onto the edge
+
+Round-10 opening point:
+
+- round-10 is a completed `player elemental attack stage pack`
+- target pack:
+  - `ET_AttackUnlockPad_C`
+  - `ET_AttackTrialZone_C`
+  - `ET_BattleGate_Delta`
+- the design intent was to create the first clear `unlock attack -> trial -> challenge` rhythm, and that path is now stable
 
 Primary speed-up references:
 
@@ -338,8 +396,8 @@ If the task is about smoke-test regression, read this next:
 
 If no newer session note overrides this file, resume from:
 
-- `elemental-tycoon` round-08 scope decision
-- next concrete task: choose the next minimum slice on top of the stable expansion-unlocked baseline
+- `elemental-tycoon` round-11 runtime QA
+- next concrete task: run the real player path for `ET_ChargeCrystal_D -> ET_OverdrivePad_D -> ET_BattleGate_Epsilon`, then write back validation and reconciliation
 - keep `coin-collection` available for smoke-test and checker regression only
 
 ## Auto-Generated Runtime Snapshot

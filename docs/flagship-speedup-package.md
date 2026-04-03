@@ -26,11 +26,12 @@
 
 ## Package Scope
 
-提速改造包包含 3 条主线：
+提速改造包包含 4 条主线：
 
 1. 稳定模式模板化
 2. round 粒度升级为“可玩阶段包”
-3. 把高频正确做法提前到生成入口，而不是等 debug
+3. 把空间布局设计提前到 Unity 接线之前
+4. 把高频正确做法提前到生成入口，而不是等 debug
 
 ## Track 1: Stable Pattern Templates
 
@@ -126,6 +127,32 @@
 
 ## Track 3: Generation-Time Enforcement
 
+## Track 3: Spatial Layout Before Scene Wiring
+
+后续旗舰样本扩张不能再按“当前哪里有空位就摆哪里”的方式推进。
+
+默认要求：
+
+1. `game-designer` 先定义空间体验目标和玩家动线
+2. `ui-art` 先定义世界提示、视线焦点和可读性区
+3. `technical-artist` 先定义占位体量和轮廓层级
+4. `architect` 把这些内容冻结成 `layout contract`
+5. `unity-configurer` 只能按 contract 落对象
+
+禁止顺序：
+
+1. 先由 `unity-configurer` 临场摆对象
+2. 再由其他角色事后解释为什么这样摆
+
+布局 contract 至少必须回答：
+
+- 基地区、主循环区、扩张区、挑战区、预留区在哪里
+- 玩家出生后先看到什么
+- 主路径如何前进
+- 哪些坐标带留给未来 round
+
+## Track 4: Generation-Time Enforcement
+
 提速不等于放松规范，而是把规范更早落实。
 
 后续生成默认要求：
@@ -145,8 +172,9 @@
 
 1. 新经营节点和挑战入口不再重复探索交互壳
 2. 世界文字问题不再每轮重查一遍
-3. objective 推进不再被多个 listener 互相覆盖
-4. 每轮产出从“一个修补点”提升到“一个可玩阶段”
+3. 对象不会继续被临时堆到地面边缘
+4. objective 推进不再被多个 listener 互相覆盖
+5. 每轮产出从“一个修补点”提升到“一个可玩阶段”
 
 ## Adoption Rule
 

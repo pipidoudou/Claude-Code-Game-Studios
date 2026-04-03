@@ -58,46 +58,79 @@
 
 ## 关键参数格式
 
-### 1. `gameObjectRef` / `componentRef` 需要传 JSON 字符串
+### 1. 当前 Codex Unity MCP 包装层优先传“原生结构化对象”，不要再传 JSON 字符串
+
+当前这套 developer tool wrapper 下，下面这些参数应优先传原生 JSON 对象 / 数组：
+
+- `gameObjectRef`
+- `componentRef`
+- `objectRef`
+- `assetRef`
+- `searchInFolders`
 
 可用示例：
 
 ```json
-"{\"instanceID\":-2454}"
+{
+  "gameObjectRef": {
+    "instanceID": -99196
+  }
+}
 ```
 
-按名称查找也可用：
-
 ```json
-"{\"instanceID\":0,\"name\":\"DouyinWorldRoot\"}"
+{
+  "searchInFolders": [
+    "Assets/GamePlay/Prefabs/ElementalTycoon"
+  ]
+}
 ```
 
 说明：
 
-- 优先用 `instanceID`
-- 如果对象还没拿到 `instanceID`，可以临时按 `name` 查
-- `componentRef` 同样使用 `"{\"instanceID\":...}"` 这种字符串格式
-- 最稳妥的做法是直接复用前一个 MCP 返回里的 `Reference`
+- 优先直接复用 MCP 返回里的 `Reference`
+- `gameObjectRef` / `componentRef` / `objectRef` / `assetRef` 都不要只传裸数字
+- `searchInFolders` 在当前 wrapper 下是 `System.String[]`，必须传原生数组
 
-错误示例：
+错误示例 1：
 
 ```json
-"ET_EconomyManagers"
+{
+  "gameObjectRef": -99196
+}
 ```
 
 这会报：
 
 - `Expected start of object token`
 
-### 2. `assets-prefab-instantiate` 的 `position` / `rotation` / `scale` 也要传 JSON 字符串
-
-可用示例：
+错误示例 2：
 
 ```json
-"{\"x\":0,\"y\":0,\"z\":0}"
+{
+  "searchInFolders": "Assets/GamePlay/Prefabs/ElementalTycoon"
+}
 ```
 
-不要传普通对象。
+这会报：
+
+- `The JSON value could not be converted to System.String[]`
+
+### 2. `assets-prefab-instantiate` 的向量参数要按工具当前接受的真实类型传值
+
+如果当前工具声明接受结构化向量，就直接传原生对象：
+
+```json
+{
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}
+```
+
+如果某个调用通道明确要求字符串化 JSON，再按该通道要求传，不要把旧 bridge 写法默认套到当前 wrapper。
 
 ### 3. `gameobject-component-modify.componentDiff` 不是普通对象字典
 
@@ -149,23 +182,20 @@
 }
 ```
 
-### 4. `gameobject-component-add.componentNames` 需要传数组形态
+### 4. 先看工具签名，再决定是传单字符串还是数组
 
-错误写法：
+不要把历史 bridge 经验直接复用到当前 tool wrapper。
 
-```json
-"DouyinScript"
-```
+例如当前这套工具签名里：
 
-这会报它期望的是 `System.String[]`。
+- `gameobject-component-add.componentNames` 是单个 `string`
+- `assets-find.searchInFolders` 是 `string[]`
 
-正确写法：
+结论：
 
-```json
-"[\"DouyinScript\"]"
-```
-
-如果要一次加多个组件，也沿用同样的数组 JSON 字符串格式。
+- 组件类型名不要想当然包一层 JSON 数组字符串
+- 文件夹列表不要想当然传单个字符串
+- 先看当前 tool schema，再决定参数形态
 
 ### 5. `assets-find.searchInFolders` 要传原生数组
 
@@ -346,21 +376,27 @@ filter: "CoinBillboardView"
 
 也就是说，给 `DouyinScript` 绑 Lua 脚本时，不一定要补全 `assetPath` 和 `assetGuid`，最小可用值是 `instanceID`。
 
-### 10. `gameobject-set-parent` 可直接用路径引用做层级接线
+### 10. `gameobject-set-parent` 的参数形态也要以当前 wrapper 为准
 
-这次把 `CoinBillboard` 挂到 `SamplePlayer` 下时，已验证下面这种写法可用：
+旧桥接写法里可能会把对象引用序列化成 JSON 字符串。
+
+当前 wrapper 下，应优先尝试原生结构化引用：
 
 ```json
 {
-  "gameObjectRefs": "[{\"path\":\"CoinBillboard\"}]",
-  "parentGameObjectRef": "{\"path\":\"SamplePlayer\"}",
+  "gameObjectRefs": [
+    {
+      "path": "CoinBillboard"
+    }
+  ],
+  "parentGameObjectRef": {
+    "path": "SamplePlayer"
+  },
   "worldPositionStays": false
 }
 ```
 
-回读后对象路径会变成：
-
-- `SamplePlayer/CoinBillboard`
+如果工具签名或返回错误明确要求别的形态，再按该通道修正，不要混用历史样例。
 
 ### 11. `DouyinScriptLoader.CustomScriptsPath` 不能只靠 Inspector 肉眼判断
 

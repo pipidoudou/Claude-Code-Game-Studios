@@ -112,6 +112,7 @@
 - 奖励回流系统
 - HUD 与世界空间 UI
 - AI 占位美术与反馈
+- 场景空间布局与阶段分区设计
 - QA 回归路径
 - 完整 validation / reconciliation / follow-up 链
 
@@ -199,14 +200,47 @@
 按真实玩家体验顺序推进：
 
 1. `game-designer` 固定游戏 pillars、经济与战斗关系
-2. `architect` 固定对象命名、系统边界、contract
-3. `lua-programmer` 实现经济和战斗主循环
-4. `unity-configurer` 搭建基地、建筑位、资源节点、挑战区
-5. `ui-art` 实现 HUD / 世界空间 UI / 引导提示
-6. `technical-artist` 提供 AI 占位资源和反馈特效
-7. `review-checker` 生成首轮 validation
-8. `qa-tester` 输出真实 playtest 和回归报告
-9. `orchestrator + producer` 生成下一轮 follow-up
+2. `game-designer + ui-art + technical-artist` 先产出空间布局意图、玩家动线、区域分层和占位视觉分区
+3. `architect` 固定对象命名、系统边界、layout contract 与跨域约束
+4. `lua-programmer` 实现经济和战斗主循环
+5. `unity-configurer` 只能按已冻结的 layout contract 搭建基地、建筑位、资源节点、挑战区
+6. `ui-art` 实现 HUD / 世界空间 UI / 引导提示
+7. `technical-artist` 提供 AI 占位资源和反馈特效
+8. `review-checker` 生成首轮 validation
+9. `qa-tester` 输出真实 playtest 和回归报告
+10. `orchestrator + producer` 生成下一轮 follow-up
+
+### Phase 4A: Spatial Layout Pack
+
+这是当前计划新增的硬前置阶段，用来修补已经暴露出的流程缺口。
+
+目标：
+
+- 在继续扩张玩法之前，先冻结旗舰样本的整体空间布局
+- 让场景摆放从“工程性临时排布”升级成“玩法驱动空间设计”
+- 让后续 round 按布局 contract 落对象，而不是由 `unity-configurer` 临场找空位
+
+必须产出：
+
+- `playable lane` 定义
+- `base / core loop / expansion / challenge / reserve` 区段划分
+- 玩家出生视线与主路径动线
+- 关键对象密度、间距和未来预留区规则
+- 对应的 `world composition contract`
+
+职责分工：
+
+- `game-designer`：定义空间体验目标、区域功能和玩家动线
+- `ui-art`：定义视线焦点、文字可读性区和 HUD / 世界提示关系
+- `technical-artist`：定义占位体量、轮廓层级和可替换边界
+- `architect`：把布局方案冻结进 contract，并限制后续场景写入
+- `unity-configurer`：只按布局 contract 实施，不自行决定宏观摆放
+
+验收标准：
+
+- 任一 round 新增对象都能先落到明确的布局带，而不是继续挤压已有内容
+- `Plane`、对象间距、提示位置和预留区都能在 contract 中被回读与验证
+- QA 能围绕“空间可读性 / 扩张感 / 动线自然性”明确提出结论
 
 ### Phase 5: 跑两轮真实工作室闭环
 
@@ -224,6 +258,27 @@ Round 2：
 
 - `producer` 在控范围
 - `architect` 在传播跨域变更
+
+### Phase 6: 进入 Near-Production-Prototype 主计划
+
+当 `Phase 1` 到 `Phase 5` 已经完成后，后续不再由 round scope 临场决定产品方向，而应切换到单独的主计划。
+
+主计划文件：
+
+- [docs/near-production-prototype-plan-v2.md](/Users/_work/code/Claude-Code-Game-Studios/docs/near-production-prototype-plan-v2.md)
+
+后续固定顺序：
+
+1. 战斗原型化
+2. 产品化体验：场景与视觉
+3. 产品化体验：新手体验和信息设计
+4. Agent 自主交付能力贯穿每一步
+
+约束：
+
+- round 只能执行主计划中的阶段包
+- 不能再承担主产品路线设计
+- 经营升级不再作为主投入方向，除非服务于上述 3 条主线
 - `review-checker` 在做根因分层
 - `qa-tester` 不只是补充说明，而是真正影响下一轮任务
 - `orchestrator` 不只是看状态，而是真正选择下一个角色和任务
@@ -257,6 +312,7 @@ Round 2：
 
 - `producer` 的 Codex 版角色定义
 - `game-designer` 的抖音虚拟世界旗舰样本工作流
+- `game-designer / ui-art / technical-artist` 的空间布局协作入口
 - `qa-tester` 的 feature 级 playtest / regression 输出模板
 - 与 UI、技术美术相关的 team workflow 入口
 - `orchestrator` 与 `producer` 的协作协议
@@ -302,10 +358,12 @@ Round 2：
 QA 要至少覆盖：
 
 - 开局引导
+- 出生视线与主路径可读性
 - 第一资源链
 - 第一建筑升级
 - 第一地块扩展
 - 第一战斗触发
+- 区域分层与扩张感
 - 奖励回流
 - UI/HUD 状态变化
 - 占位资产可读性
@@ -316,6 +374,7 @@ QA 要至少覆盖：
 要明确证明：
 
 - `game-designer` 能产出可执行系统设计
+- `game-designer / ui-art / technical-artist` 能先产出可执行空间布局，而不是等 Unity 摆完再补解释
 - `producer` 能控范围和风险
 - `architect` 能处理跨 Lua / Unity / UI 变更传播
 - `lua-programmer` 和 `unity-configurer` 能独立交付

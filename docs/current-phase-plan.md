@@ -2,17 +2,18 @@
 
 ## Phase
 
-`Post-round-08 flagship baseline; switch from micro-slice rounds to playable stage-pack rounds`
+`Post-round-11 flagship baseline; shift from exploratory stage-pack rounds to near-production-prototype execution`
 
 来源：
 
 - [docs/system-development-roadmap.md](/Users/_work/code/Claude-Code-Game-Studios/docs/system-development-roadmap.md)
+- [docs/near-production-prototype-plan-v2.md](/Users/_work/code/Claude-Code-Game-Studios/docs/near-production-prototype-plan-v2.md)
 
 ## Current Objective
 
 当前只聚焦一个目标：
 
-`在已经稳定的 round-08 baseline 之上，先完成提速改造包，再用“可玩阶段包”粒度推进旗舰样本。`
+`在 round-11 已完成的基础上，停止用 round scope 继续承担主计划设计，转为执行 near-production-prototype 主计划。`
 
 这里说的“主验证对象”不是只补一套新文档，而是：
 
@@ -56,21 +57,34 @@
 
 ## Remaining Work For Current Phase
 
-当前阶段剩余工作应收敛成下面 4 项：
+当前阶段剩余工作应收敛成下面 5 项：
 
-### 1. Protect The Stable Flagship Baseline
+### 1. Freeze The Master Product Path
 
 目标：
 
-- 把已经验证通过的 extractor -> battle -> upgrade -> passive -> refinery -> expansion baseline 视为稳定起点
+- 把 near-production-prototype 的主路线冻结成上游主计划，而不是继续放在 round 里临场决定
 
 完成标准：
 
-- round-07 运行工件完整
-- `context.md`、handoff、phase 文档都指向 round-07 事实版本
-- 新线程不会继续从 round-02/03 的过期状态接手
+- 存在 [docs/near-production-prototype-plan-v2.md](/Users/_work/code/Claude-Code-Game-Studios/docs/near-production-prototype-plan-v2.md)
+- 后续 round 只执行：
+  - 战斗原型化
+  - 场景与视觉产品化
+  - 新手体验和信息设计产品化
 
-### 2. Keep Pushing Rules Earlier Than Review
+### 2. Protect The Stable Flagship Baseline
+
+目标：
+
+- 把已经验证通过的 round-11 baseline 视为稳定起点
+
+完成标准：
+
+- `context.md`、handoff、phase 文档都指向 round-11 事实版本
+- 新线程不会再从过期 baseline 接手
+
+### 3. Keep Pushing Rules Earlier Than Review
 
 目标：
 
@@ -83,7 +97,21 @@
 - `check-douyin-vworld-project.sh` 能命中最小调试日志和 prefab shell contract
 - `orchestrate-feature-round.sh` 已能运行 `project_rule_gate`
 
-### 3. Install The Flagship Speed-Up Package
+### 4. Keep Scene / Visual / Info Design Upstream
+
+目标：
+
+- 不再只让 layout 提前，而是把战斗体验、场景视觉、信息设计都提升为上游设计输入
+
+完成标准：
+
+- 后续阶段包默认需要：
+  - combat-experience-pack
+  - scene-visual-pack
+  - onboarding-information-pack
+- `ui-art` 与 `technical-artist` 不再只在实现阶段出力
+
+### 5. Preserve Root-Cause Quality
 
 目标：
 
@@ -94,30 +122,6 @@
 - 存在 [docs/flagship-speedup-package.md](/Users/_work/code/Claude-Code-Game-Studios/docs/flagship-speedup-package.md)
 - 存在 [docs/douyin-vworld-stable-pattern-templates.md](/Users/_work/code/Claude-Code-Game-Studios/docs/douyin-vworld-stable-pattern-templates.md)
 - 关键角色入口、handoff、context 都引用这两份文档
-
-### 4. Change Round Granularity To Playable Stage Packs
-
-目标：
-
-- 让后续 round 默认不再是微切片，而是“一个可玩阶段包”
-
-完成标准：
-
-- runtime artifact 约定明确支持 playable stage pack
-- producer/orchestrator 文档默认要求按阶段包组织任务
-- 后续 round 不再默认只围绕单对象收口
-### 5. Preserve Root-Cause Quality
-
-目标：
-
-- 后续 Unity / prefab 调试不要再只得到“模糊组态修复”，而要尽量留下可回放的实验链
-
-完成标准：
-
-- 关键结构调试写入 `snapshots/`
-- round 级 validation 和 reconciliation 能显式区分：
-  - 已验证事实
-  - 未隔离到单字段的残余风险
 
 ## Out Of Scope For Current Phase
 
@@ -133,17 +137,19 @@
 当前阶段的当前判定应满足：
 
 1. `elemental-tycoon` 仍是系统主样本
-2. round-08 已完成并形成稳定 post-expansion challenge baseline
-3. 提速改造包与稳定模板已进入默认入口链
-4. 后续 round 采用 playable stage pack 粒度推进
+2. round-11 已完成并形成稳定攻击驱动经营回流 baseline
+3. near-production-prototype 主计划已建立
+4. 后续 round 不再临场决定主产品方向
+5. 设计前置工件继续前移，而不是只在运行调试中补
 
 ## Recommended Next Step
 
 当前阶段最值得立刻做的，就是：
 
-1. 固化旗舰样本提速改造包
-2. 固化稳定模式模板
-3. 让 `producer` 用 playable stage pack 粒度打开下一轮
+1. 用主计划 v2 冻结后续产品路线
+2. 打开 `round-12` 作为 combat prototype stage pack
+3. 继续把场景 / 视觉 / 信息设计变成上游刚性输入
+4. 保持规则、gate、runtime diagnostics 前移
 
 ## Change Log
 
@@ -153,3 +159,5 @@
 | `2026-04-03` | `更新为 round-06 已完成、round-07 待开启的现实状态` | `Codex` |
 | `2026-04-03` | `更新为 round-07 已完成、round-08 待开启的现实状态` | `Codex` |
 | `2026-04-03` | `更新为 round-08 已完成，并引入提速改造包和 playable stage-pack 粒度` | `Codex` |
+| `2026-04-03` | `补入空间布局设计为后续扩张 round 的硬前置` | `Codex` |
+| `2026-04-03` | `切换到 near-production-prototype 主计划，并停止让 round scope 承担主产品设计` | `Codex` |

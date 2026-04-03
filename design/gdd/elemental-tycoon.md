@@ -198,6 +198,24 @@ Round 01 只做第一条可玩路径：
 - 证明扩张区不是纯视觉延展，而是承载新玩法的真实区域
 - 让挑战奖励继续回流到当前经济循环，而不是分叉出新资源体系
 
+### Round 09
+
+- 不再做单对象微切片，而是推进一个完整的 frontier stage pack
+- 让玩家从“第一块扩张区已完成”推进到“第二块扩张区 + 第三经营节点 + 新挑战回流”
+- 证明系统可以按一个完整可玩阶段包扩内容，而不是只会局部修补
+
+### Round 10
+
+- 在 round-09 的 frontier 阶段包之后，推进一个 `player elemental attack stage pack`
+- 让玩家第一次具备明确的元素攻击能力，而不是只通过触碰节点推进
+- 证明后续 round 可以从“经营与触碰交互”提升到“玩家主动战斗能力 + 更高阶挑战”
+
+### Round 11
+
+- 在 round-10 的攻击能力基线之上，推进一个 `attack-driven economy return stage pack`
+- 让玩家证明“主动攻击”不仅能过挑战，还能重新推动经营节点开启
+- 证明后续 round 可以把战斗能力继续回流到 tycoon 主循环，而不是把攻击单独隔离成支线
+
 ## Round-07 Expansion Slice
 
 ### Goal
@@ -279,6 +297,213 @@ round-08 的奖励必须满足：
 - 目标提示必须在扩张区解锁后明确刷新
 - 奖励反馈必须在 HUD 或世界空间 UI 中可读
 - 本轮不做完整敌人系统，不做第二套战斗 UI
+
+## Round-09 Frontier Stage Pack
+
+### Goal
+
+round-09 不再只做一个对象，而是一次性推进下面这组阶段包内容：
+
+- 第二块扩张区 `ET_ExpansionZone_B`
+- 第三个经营节点 `ET_CatalystPad_B`
+- 新挑战入口 `ET_BattleGate_Gamma`
+
+### Player Path Addition
+
+追加到 round-08 稳定路径之后：
+
+1. 玩家完成扩张区后的第一类挑战
+2. HUD 提示新的 frontier 扩张目标
+3. 玩家解锁 `ET_ExpansionZone_B`
+4. 玩家在新区域中激活 `ET_CatalystPad_B`
+5. 第三经营节点开始提供更高层次的产出
+6. 玩家前往 `ET_BattleGate_Gamma`
+7. 完成新挑战并获得奖励
+8. 奖励回流到当前经营系统
+9. HUD 目标推进到新的阶段完成态
+
+### Design Intent
+
+这个阶段包的目的不是单纯“继续加一个对象”，而是完成 3 件事：
+
+- 证明扩张后的内容可以形成第二段完整节奏
+- 让玩家感受到“新空间 -> 新节点 -> 新挑战 -> 新回流”的完整阶段推进
+- 证明 Agent 工作室后续 round 可以围绕一个完整可玩阶段包组织，而不是继续被微切片拖慢
+
+### Pack Rules
+
+- `ET_ExpansionZone_B` 必须是新的明确资源 sink
+- `ET_CatalystPad_B` 必须位于第二扩张区内
+- `ET_BattleGate_Gamma` 必须建立在新区域已开启的前提上
+- 奖励仍然回流现有经济系统，不引入新资源类型
+- HUD / 世界提示必须覆盖整条阶段包路径
+
+### UX Rules
+
+- 所有新对象必须复用当前稳定交互壳模板
+- 所有世界空间提示必须复用稳定文字模板
+- 目标推进必须继续由总状态刷新逻辑驱动，不能回到事件局部覆盖
+
+## Round-10 Player Elemental Attack Stage Pack
+
+### Goal
+
+round-10 应推进下面这组阶段包内容：
+
+- 玩家攻击能力解锁器 `ET_AttackUnlockPad_C`
+- 攻击试炼区 `ET_AttackTrialZone_C`
+- 新挑战入口 `ET_BattleGate_Delta`
+
+### Player Path Addition
+
+追加到 round-09 稳定路径之后：
+
+1. 玩家完成 `ET_BattleGate_Gamma`
+2. HUD 提示解锁玩家元素攻击能力
+3. 玩家前往并激活 `ET_AttackUnlockPad_C`
+4. 玩家获得第一种可用的元素攻击
+5. HUD 提示前往 `ET_AttackTrialZone_C`
+6. 玩家在试炼区确认攻击能力真实可用
+7. 玩家前往 `ET_BattleGate_Delta`
+8. 使用新攻击能力完成新挑战并获得奖励
+9. 奖励继续回流经营系统，并把目标推进到下一阶段占位态
+
+### Design Intent
+
+这个阶段包要完成 3 件事：
+
+- 让玩家第一次从“触碰解锁”跨到“主动释放元素攻击”
+- 让后续战斗入口不再只是移动到点，而是真正依赖玩家能力成长
+- 证明后续 stage pack 可以在不引入新资源类型的前提下提升战斗层次感
+
+### Pack Rules
+
+- `ET_AttackUnlockPad_C` 必须让玩家获得真实可调用的元素攻击能力，而不是只改文案
+- `ET_AttackTrialZone_C` 必须用于验证玩家攻击能力可用，不允许只是状态切换占位
+- `ET_BattleGate_Delta` 必须建立在玩家已获得攻击能力的前提上
+- 奖励仍然回流现有经济系统，不引入新资源类型
+- HUD / 世界提示必须覆盖“获得攻击能力 -> 试炼 -> 挑战”的完整路径
+
+## Round-11 Attack-Driven Economy Return Stage Pack
+
+### Goal
+
+round-11 应推进下面这组阶段包内容：
+
+- 攻击充能晶体 `ET_ChargeCrystal_D`
+- 新经营节点 `ET_OverdrivePad_D`
+- 新挑战入口 `ET_BattleGate_Epsilon`
+
+### Player Path Addition
+
+追加到 round-10 稳定路径之后：
+
+1. 玩家完成 `ET_BattleGate_Delta`
+2. HUD 提示前往新的攻击充能目标
+3. 玩家在 `ET_ChargeCrystal_D` 用 `Throw` 进行充能
+4. 充能完成后，`ET_OverdrivePad_D` 进入可激活
+5. 玩家激活新经营节点并看到经济增量反馈
+6. HUD 提示前往 `ET_BattleGate_Epsilon`
+7. 玩家在新挑战入口继续使用攻击能力完成挑战
+8. 奖励继续回流现有经济系统
+9. HUD 推进到新的阶段完成态
+
+### Design Intent
+
+这个阶段包要完成 3 件事：
+
+- 让玩家确认主动攻击已经成为经营循环的一部分，而不是一次性试炼能力
+- 让新的经营节点不再只依赖“触碰前置”，而是依赖真实玩法能力
+- 证明后续 round 可以继续把战斗能力和经济扩张捆在一起推进
+
+### Pack Rules
+
+- `ET_ChargeCrystal_D` 必须通过 `Throw` 输入完成，不允许退回单纯触碰完成
+- `ET_OverdrivePad_D` 必须建立在晶体充能完成的前提上
+- `ET_BattleGate_Epsilon` 必须建立在新经营节点已激活的前提上
+- 奖励仍然回流现有经济系统，不引入新资源类型
+- HUD / 世界提示必须覆盖“攻击充能 -> 经营节点 -> 新挑战”的完整路径
+
+## Round-12 Combat Prototype Stage Pack
+
+### Goal
+
+round-12 应推进下面这组阶段包内容：
+
+- 战斗入口区 `ET_CombatArena_F`
+- 第一类真实战斗实体 `ET_ElementalSentinel_F`
+- 战斗完成终点 `ET_BattleGate_Zeta`
+
+### Player Path Addition
+
+追加到 round-11 稳定路径之后：
+
+1. 玩家完成 `ET_BattleGate_Epsilon`
+2. HUD 提示前往新的战斗原型区
+3. 玩家进入 `ET_CombatArena_F`
+4. arena 激活后，`ET_ElementalSentinel_F` 进入可攻击状态
+5. 玩家通过 `Throw` 对真实战斗实体持续命中
+6. 玩家看到更明确的命中反馈、战斗状态反馈和完成反馈
+7. `ET_ElementalSentinel_F` 被击败后，`ET_BattleGate_Zeta` 进入完成态或可领取态
+8. 玩家获得战斗奖励，奖励继续回流现有经济系统
+9. HUD 推进到新的阶段完成态
+
+### Design Intent
+
+这个阶段包要完成 3 件事：
+
+- 让战斗目标第一次从“门 / 晶体 / 区域”升级为“真实战斗实体”
+- 让玩家读出战斗具有目标、过程和结果，而不是只验证输入是否生效
+- 证明后续原型可以在不重写现有输入层的前提下，向更可信的轻战斗推进
+
+### Pack Rules
+
+- `ET_CombatArena_F` 只负责战斗阶段激活与战斗边界表达，不允许直接替代战斗实体本身
+- `ET_ElementalSentinel_F` 必须是本轮真正的主目标
+- `ET_BattleGate_Zeta` 必须建立在 `ET_ElementalSentinel_F` 已击败的前提上
+- 仍然复用官方 `Throw` 按钮，不引入新输入系统
+- 奖励仍然回流现有经济系统，不引入新资源类型
+- HUD / 世界提示必须覆盖“进入 arena -> 击败实体 -> 完成领取”的完整路径
+- 本轮不做完整敌人 AI，只做足够像产品原型的轻战斗实体
+
+## Scene Layout Baseline
+
+### Purpose
+
+从 round-09 开始，场景布局不再允许“对象沿当前剩余空位继续堆叠”。
+
+需要固定一条可以持续扩张的主路径，避免每一轮都因为 `Plane` 边缘、文字重叠、trigger 互相压近而返工。
+
+### Layout Rules
+
+- 当前可玩主路径固定为单向前进带，主要沿世界 `X` 轴展开
+- 主交互带的 `Z` 坐标应保持在同一可读范围内，避免玩家来回横跳找对象
+- 每个阶段对象之间必须保留肉眼可读的间距，不能让提示文字和交互壳互相覆盖
+- `Plane` 必须显式预留下一轮内容空间，不能只覆盖当前已实现对象
+- 后续新 round 的对象优先落到预留带，而不是回头挤压已完成段
+
+### Current Stage Bands
+
+- 基地区：`x = -12` 到 `-6`
+- 首轮经营区：`x = -8` 到 `-2`
+- 首战过渡区：`x = -1` 到 `3`
+- 扩张区 A：`x = 4` 到 `10`
+- frontier 区 B：`x = 12` 到 `23`
+- 攻击区 C：`x = 24` 到 `39`
+- 回流区 D：`x = 40` 到 `58`
+- 战斗原型区 F：`x = 59` 到 `72`
+- 产品化预留区：`x = 73` 到 `84`
+
+### Current Placement Intent
+
+- `ET_PlayerSpawn` 应位于基地前侧，确保玩家开局正前方就是第一经营链
+- `ET_PrimaryExtractorPad`、`ET_RefineryPad_A`、`ET_BattleGate_Alpha` 组成首轮闭环
+- `ET_ExpansionZone_A` 与 `ET_BattleGate_Beta` 形成第一扩张段
+- `ET_ExpansionZone_B`、`ET_CatalystPad_B`、`ET_BattleGate_Gamma` 组成当前 frontier 阶段包
+- `ET_AttackUnlockPad_C`、`ET_AttackTrialZone_C`、`ET_BattleGate_Delta` 组成攻击能力段
+- `ET_ChargeCrystal_D`、`ET_OverdrivePad_D`、`ET_BattleGate_Epsilon` 组成攻击经营回流段
+- `ET_CombatArena_F`、`ET_ElementalSentinel_F`、`ET_BattleGate_Zeta` 组成第一类真实战斗原型段
+- 场景与视觉产品化阶段不应直接插入当前战斗带内部，而应使用新的产品化预留区继续推进
 
 ## Department Handoff Notes
 

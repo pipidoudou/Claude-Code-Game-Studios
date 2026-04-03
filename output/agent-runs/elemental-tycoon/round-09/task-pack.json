@@ -1,0 +1,379 @@
+{
+  "pack_id": "elemental-tycoon.round-09",
+  "feature": "Elemental Tycoon",
+  "phase": "round-09",
+  "round": "round-09",
+  "source_gdd": "design/gdd/elemental-tycoon.md",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "unity_project_path": "/Users/_work/unity_workspace/TEST-Codex-01",
+  "source_round": "round-08",
+  "must_follow_rules": [
+    "DVR-RULE-ENTRY-001",
+    "DVR-RULE-ENTRY-002",
+    "DVR-RULE-IOC-001",
+    "DVR-RULE-LIFECYCLE-001",
+    "DVR-RULE-LIFECYCLE-002",
+    "DVR-RULE-REGISTER-001",
+    "DVR-RULE-EVENT-001",
+    "DVR-RULE-EVENT-002",
+    "DVR-RULE-EVENT-003",
+    "DVR-RULE-EVENT-004",
+    "DVR-RULE-NET-001",
+    "DVR-RULE-NET-002",
+    "DVR-RULE-SYNC-001",
+    "DVR-RULE-SYNC-002",
+    "DVR-RULE-SCENE-001",
+    "DVR-RULE-MCP-REF-001",
+    "DVR-RULE-MCP-REF-002",
+    "DVR-RULE-MCP-PARAM-001",
+    "DVR-RULE-MCP-PARAM-002",
+    "DVR-RULE-RUNTIME-003",
+    "DVR-RULE-RUNTIME-004",
+    "DVR-RULE-RUNTIME-005",
+    "DVR-RULE-RUNTIME-006",
+    "DVR-RULE-RUNTIME-007",
+    "DVR-RULE-RUNTIME-008",
+    "DVR-RULE-RUNTIME-009"
+  ],
+  "global_constraints": [
+    "本轮必须按 playable stage pack 推进，不拆成单对象微切片",
+    "必须复用稳定模板，不重新发明交互壳和世界文字方案",
+    "不修改官方框架或 SDK 文件",
+    "必须保持 round-08 已通过链路可用"
+  ],
+  "tasks": [
+    {
+      "task_id": "et.r9.scope-decision",
+      "role": "producer",
+      "goal": "冻结 round-09 为第二扩张与第三经营节点的 playable stage pack",
+      "depends_on": [],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "output/agent-runs/elemental-tycoon/round-09/producer-scope-frame.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不拆回单对象 round",
+        "不重开旧交互壳试错"
+      ],
+      "must_follow_rules": [],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "round-09 范围明确为一个完整 playable stage pack",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-009"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "game-designer",
+        "architect"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r9.stage-pack-design",
+      "role": "game-designer",
+      "goal": "定义第二扩张区、第三经营节点和后续挑战入口的整包玩家路径",
+      "depends_on": [
+        "et.r9.scope-decision"
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不引入新资源类型",
+        "不重写已有玩法闭环"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-LIFECYCLE-001"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "round-09 必须描述为整包玩家路径，而不是孤立对象列表",
+          "source_rules": [],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect",
+        "producer"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r9.layout-freeze",
+      "role": "game-designer",
+      "goal": "冻结 round-09 及后续 frontier 扩张的空间布局基线、玩家动线和预留区",
+      "depends_on": [
+        "et.r9.stage-pack-design"
+      ],
+      "must_produce": [
+        {
+          "kind": "doc",
+          "ref": "design/gdd/elemental-tycoon.md",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不把布局工作下放成 unity-configurer 临场决定",
+        "不只给出对象坐标而没有区域和动线意图"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "GDD 和 contract 必须明确 playable lane、stage bands、reserve band 以及布局前置约束",
+          "source_rules": [
+            "DVR-RULE-SCENE-001",
+            "DVR-RULE-RUNTIME-009"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "architect",
+        "unity-configurer",
+        "ui-art",
+        "technical-artist"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r9.contract-freeze",
+      "role": "architect",
+      "goal": "冻结 round-09 阶段包的对象、状态流、HUD/世界提示和验证边界",
+      "depends_on": [
+        "et.r9.stage-pack-design",
+        "et.r9.layout-freeze"
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "docs/elemental-tycoon-lua-unity-contract.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不直接写实现代码"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-RUNTIME-004",
+        "DVR-RULE-RUNTIME-005",
+        "DVR-RULE-RUNTIME-006"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "contract 已覆盖第二扩张区、第三经营节点、新挑战入口和阶段完成态",
+          "source_rules": [
+            "DVR-RULE-SCENE-001",
+            "DVR-RULE-RUNTIME-004"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "lua-programmer",
+        "unity-configurer",
+        "review-checker"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r9.stage-pack-loop",
+      "role": "lua-programmer",
+      "goal": "实现 round-09 阶段包的状态推进、奖励回流和目标编排",
+      "depends_on": [
+        "et.r9.contract-freeze"
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "Assets/GamePlay/Scripts/System/ElementalTycoonSystem.lua",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不引入新资源类型",
+        "不破坏 round-08 已稳定链路"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-EVENT-001",
+        "DVR-RULE-EVENT-002",
+        "DVR-RULE-NET-002",
+        "DVR-RULE-RUNTIME-008"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "第二扩张区、第三经营节点和 Gamma 挑战入口的整包状态推进可运行，关键链路具备最小调试日志",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-008"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "review-checker"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r9.stage-pack-wiring",
+      "role": "unity-configurer",
+      "goal": "在新扩张区中接入 ET_ExpansionZone_B、ET_CatalystPad_B 和 ET_BattleGate_Gamma",
+      "depends_on": [
+        "et.r9.contract-freeze",
+        "et.r9.layout-freeze"
+      ],
+      "must_produce": [
+        {
+          "kind": "scene_change",
+          "ref": "round-09 frontier stage pack wiring",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不重新发明交互壳",
+        "不破坏 round-08 已稳定链路",
+        "不在没有 layout contract 的前提下自行决定宏观摆放"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-SCENE-001",
+        "DVR-RULE-MCP-REF-001",
+        "DVR-RULE-MCP-REF-002",
+        "DVR-RULE-MCP-PARAM-001",
+        "DVR-RULE-MCP-PARAM-002",
+        "DVR-RULE-RUNTIME-004",
+        "DVR-RULE-RUNTIME-005",
+        "DVR-RULE-RUNTIME-006",
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "validation": [
+        {
+          "kind": "mcp_readback",
+          "rule": "round-09 三个新对象、脚本绑定和场景位置可被 MCP 回读确认",
+          "source_rules": [
+            "DVR-RULE-SCENE-001",
+            "DVR-RULE-RUNTIME-009"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "qa-tester",
+        "review-checker"
+      ],
+      "status": "completed"
+    },
+    {
+      "task_id": "et.r9.runtime-playtest",
+      "role": "qa-tester",
+      "goal": "验证 round-09 的完整玩家路径：第二扩张区解锁 -> 催化节点激活 -> Gamma 挑战奖励回流 -> HUD 完成态",
+      "depends_on": [
+        "et.r9.stage-pack-loop",
+        "et.r9.stage-pack-wiring"
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "output/agent-runs/elemental-tycoon/round-09/validation-report.json",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "output/agent-runs/elemental-tycoon/round-09/qa-playtest-report.md",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不跳过真实运行态验证",
+        "不只做静态检查就判定 round 完成"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "validation": [
+        {
+          "kind": "manual",
+          "rule": "Douyin 调试运行中完整通过 round-09 主路径，且出现问题时带回最小必要日志",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-008"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "review-checker",
+        "orchestrator"
+      ],
+      "status": "ready"
+    },
+    {
+      "task_id": "et.r9.validation-closeout",
+      "role": "review-checker",
+      "goal": "基于 runtime playtest 结果完成 round-09 的 root_cause 分层和收敛建议",
+      "depends_on": [
+        "et.r9.runtime-playtest"
+      ],
+      "must_produce": [
+        {
+          "kind": "file",
+          "ref": "output/agent-runs/elemental-tycoon/round-09/validation-report.json",
+          "required": true
+        },
+        {
+          "kind": "file",
+          "ref": "output/agent-runs/elemental-tycoon/round-09/reconciliation.json",
+          "required": true
+        }
+      ],
+      "must_not_change": [
+        "不把运行态问题直接归因为单点代码失误而跳过 root_cause 分层",
+        "不忽略官方规则命中情况"
+      ],
+      "must_follow_rules": [
+        "DVR-RULE-RUNTIME-003",
+        "DVR-RULE-RUNTIME-004",
+        "DVR-RULE-RUNTIME-008",
+        "DVR-RULE-RUNTIME-009"
+      ],
+      "validation": [
+        {
+          "kind": "report_review",
+          "rule": "validation / reconciliation 明确 round-09 是否完成，以及若失败时的 root_cause 和 follow-up",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-003"
+          ],
+          "blocking": true
+        }
+      ],
+      "handoff_to": [
+        "producer",
+        "orchestrator"
+      ],
+      "status": "pending"
+    }
+  ]
+}

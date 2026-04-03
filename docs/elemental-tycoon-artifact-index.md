@@ -62,6 +62,39 @@
 | [output/agent-runs/elemental-tycoon/round-06/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/task-pack.json) | 第六轮运行态任务包，聚焦第二经营节点 ET_RefineryPad_A | yes |
 | [output/agent-runs/elemental-tycoon/round-06/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/status.json) | 第六轮状态摘要，当前等待第二节点 QA | yes |
 | [output/agent-runs/elemental-tycoon/round-06/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-06/run-log.md) | 第六轮运行记录 | yes |
+| [output/agent-runs/elemental-tycoon/round-09/spatial-layout-pack.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-09/spatial-layout-pack.md) | 第九轮空间布局包，冻结基地分区、主路径和预留带 | yes |
+| [output/agent-runs/elemental-tycoon/round-09/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-09/task-pack.json) | 第九轮运行态任务包，当前已补入 layout-freeze 前置 | yes |
+| [output/agent-runs/elemental-tycoon/round-09/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-09/status.json) | 第九轮状态摘要，当前等待 runtime playtest | yes |
+| [output/agent-runs/elemental-tycoon/round-09/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-09/run-log.md) | 第九轮运行记录，含空间布局修正说明 | yes |
+| [output/agent-runs/elemental-tycoon/round-09/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-09/validation-report.json) | 第九轮验证报告，占位为待 runtime QA 回写状态 | yes |
+| [output/agent-runs/elemental-tycoon/round-09/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-09/qa-playtest-report.md) | 第九轮 QA 运行态检查清单与回写入口 | yes |
+| [output/agent-runs/elemental-tycoon/round-10/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/producer-scope-frame.md) | 第十轮 producer scope frame | yes |
+| [output/agent-runs/elemental-tycoon/round-10/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/task-pack.json) | 第十轮运行态任务包，聚焦玩家元素攻击阶段包 | yes |
+| [output/agent-runs/elemental-tycoon/round-10/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/status.json) | 第十轮状态摘要，当前已完成并可开启下一轮 | yes |
+| [output/agent-runs/elemental-tycoon/round-10/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/run-log.md) | 第十轮运行记录，含 QA 收口与主控 closure | yes |
+| [output/agent-runs/elemental-tycoon/round-10/spatial-layout-pack.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/spatial-layout-pack.md) | 第十轮空间布局包，冻结攻击解锁、试炼与 Delta 挑战带 | yes |
+| [output/agent-runs/elemental-tycoon/round-10/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/qa-playtest-report.md) | 第十轮 QA 运行验证报告，已回写通过结果 | yes |
+| [output/agent-runs/elemental-tycoon/round-10/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/validation-report.json) | 第十轮验证报告，状态为 pass | yes |
+| [output/agent-runs/elemental-tycoon/round-10/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-10/reconciliation.json) | 第十轮收敛工件，决策为 advance_round | yes |
+| [output/agent-runs/elemental-tycoon/round-11/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/producer-scope-frame.md) | 第十一轮 producer scope frame | yes |
+| [output/agent-runs/elemental-tycoon/round-11/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/task-pack.json) | 第十一轮运行态任务包，聚焦攻击驱动经营回流阶段包 | yes |
+| [output/agent-runs/elemental-tycoon/round-11/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/status.json) | 第十一轮状态摘要，当前等待 runtime QA | yes |
+| [output/agent-runs/elemental-tycoon/round-11/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/run-log.md) | 第十一轮运行记录，含设计、contract、Lua、Unity 接线进展 | yes |
+| [output/agent-runs/elemental-tycoon/round-11/spatial-layout-pack.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/spatial-layout-pack.md) | 第十一轮空间布局包，冻结充能晶体、Overdrive、Epsilon 与预留带 | yes |
+| [output/agent-runs/elemental-tycoon/round-11/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/qa-playtest-report.md) | 第十一轮 QA 运行验证报告，等待 runtime 回写 | yes |
+| [output/agent-runs/elemental-tycoon/round-11/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/validation-report.json) | 第十一轮验证报告，占位为待执行状态 | yes |
+| [output/agent-runs/elemental-tycoon/round-11/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-11/reconciliation.json) | 第十一轮收敛工件，占位为待执行状态 | yes |
+
+| [output/agent-runs/elemental-tycoon/round-12/producer-scope-frame.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/producer-scope-frame.md) | 第十二轮 producer scope frame，定义 combat prototype stage pack | yes |
+| [output/agent-runs/elemental-tycoon/round-12/combat-experience-pack.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/combat-experience-pack.md) | 第十二轮战斗体验包，冻结 arena / sentinel / zeta 的体验目标 | yes |
+| [output/agent-runs/elemental-tycoon/round-12/spatial-layout-pack.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/spatial-layout-pack.md) | 第十二轮空间布局包，冻结战斗原型区与产品化预留带 | yes |
+| [output/agent-runs/elemental-tycoon/round-12/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/task-pack.json) | 第十二轮运行态任务包，聚焦第一类真实战斗实体阶段包 | yes |
+| [output/agent-runs/elemental-tycoon/round-12/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/status.json) | 第十二轮状态摘要，Lua 与 Unity 已完成，当前等待 runtime QA | yes |
+| [output/agent-runs/elemental-tycoon/round-12/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/run-log.md) | 第十二轮运行记录，含战斗原型阶段包冻结与 Unity 接线进展 | yes |
+| [output/agent-runs/elemental-tycoon/round-12/unity-configurer-delivery.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/unity-configurer-delivery.md) | 第十二轮 Unity 交付记录，包含对象摆位、壳结构与脚本绑定回读 | yes |
+| [output/agent-runs/elemental-tycoon/round-12/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/qa-playtest-report.md) | 第十二轮 QA 运行验证报告，占位为待 runtime 回写状态 | yes |
+| [output/agent-runs/elemental-tycoon/round-12/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/validation-report.json) | 第十二轮验证报告，占位为待执行状态 | yes |
+| [output/agent-runs/elemental-tycoon/round-12/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-12/reconciliation.json) | 第十二轮收敛工件，占位为待执行状态 | yes |
 
 ## Source-Of-Truth Policy
 

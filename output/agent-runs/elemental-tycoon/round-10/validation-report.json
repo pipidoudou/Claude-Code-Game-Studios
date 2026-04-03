@@ -1,0 +1,71 @@
+{
+  "report_id": "elemental-tycoon.round-10.validation",
+  "feature": "Elemental Tycoon",
+  "phase": "round-10",
+  "round": "round-10",
+  "source_contract": "docs/elemental-tycoon-lua-unity-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-10/task-pack.json",
+  "summary": {
+    "status": "pass",
+    "blocking_count": 0,
+    "non_blocking_count": 0,
+    "passed_count": 5,
+    "notes": [
+      "round-10 opened from the stable round-09 baseline as the first player elemental attack stage pack.",
+      "Engineering implementation is present in Lua logic, prefabs, and SampleScene wiring.",
+      "Unity MCP scene readback confirms the three new round-10 objects exist under the expected expansion root.",
+      "Manual runtime verification passed the full unlock -> trial -> Delta challenge path."
+    ]
+  },
+  "root_cause": {
+    "level": "none",
+    "judgement": "round-10 passed without remaining blocking runtime issue after attack-stage wiring, runtime validation, and artifact closure",
+    "preconditions_checked": [
+      "round-10 task pack and contract were frozen before implementation",
+      "SampleScene contains ET_AttackUnlockPad_C, ET_AttackTrialZone_C, and ET_BattleGate_Delta under ET_ExpansionZones",
+      "Lua implementation includes ElementalAttackSystem and dedicated attack-stage views",
+      "local orchestration gates passed with validation and reconciliation artifacts present",
+      "real runtime verification completed the full player attack path"
+    ],
+    "why_not_lower_level": [
+      "No unresolved defect remains in this round after runtime QA confirmation, so no lower-level root cause category applies."
+    ]
+  },
+  "checks": [
+    {
+      "id": "r10-artifact-gate",
+      "status": "passed",
+      "kind": "automation",
+      "detail": "tools/orchestrate-feature-round.sh elemental-tycoon round-10 --write passed all local gates."
+    },
+    {
+      "id": "r10-scene-wiring",
+      "status": "passed",
+      "kind": "mcp_readback",
+      "detail": "SampleScene contains ET_AttackUnlockPad_C, ET_AttackTrialZone_C, and ET_BattleGate_Delta under ET_ExpansionZones."
+    },
+    {
+      "id": "r10-prefab-assets",
+      "status": "passed",
+      "kind": "filesystem",
+      "detail": "Prefab assets ET_AttackUnlockPad_C.prefab, ET_AttackTrialZone_C.prefab, and ET_BattleGate_Delta.prefab exist in Assets/GamePlay/Prefabs/ElementalTycoon."
+    },
+    {
+      "id": "r10-unity-console",
+      "status": "passed",
+      "kind": "mcp_readback",
+      "detail": "Unity MCP console readback returned no recent Error logs during round-10 closure."
+    },
+    {
+      "id": "r10-runtime-playtest",
+      "status": "passed",
+      "kind": "manual",
+      "detail": "Runtime path passed: Gamma complete -> attack unlock -> Throw attack trial -> Delta challenge -> reward feedback -> HUD objective completion."
+    }
+  ],
+  "deviations": [],
+  "recommended_actions": [
+    "advance to round-11 scope framing from the stable round-10 attack-capability baseline",
+    "keep playable stage-pack granularity and spatial-layout-first workflow as standing preconditions"
+  ]
+}

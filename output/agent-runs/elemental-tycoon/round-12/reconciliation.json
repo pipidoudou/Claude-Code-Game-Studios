@@ -1,0 +1,12 @@
+{
+  "reconciliation_id": "elemental-tycoon.round-12.reconcile",
+  "source_report": "output/agent-runs/elemental-tycoon/round-12/validation-report.json",
+  "source_root_cause_level": "",
+  "source_rules": [],
+  "root_cause_applied": false,
+  "decision": "pending",
+  "blocking_deviations": [],
+  "followup_tasks": [],
+  "contract_updates_needed": [],
+  "user_decision_needed": false
+}

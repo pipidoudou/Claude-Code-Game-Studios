@@ -198,6 +198,27 @@
 
 - 设计描述与 AI 占位资源都能服务现有主流程，而不破坏系统主干
 
+## Phase F: Near-Production-Prototype Execution
+
+重点：
+
+- 不再由 round scope 临场决定主产品方向
+- 按主计划顺序推进：
+  - 战斗原型化
+  - 场景与视觉产品化
+  - 新手体验和信息设计产品化
+- 让 Agent 自主交付能力贯穿每个阶段包
+
+主计划文件：
+
+- [docs/near-production-prototype-plan-v2.md](/Users/_work/code/Claude-Code-Game-Studios/docs/near-production-prototype-plan-v2.md)
+
+### Exit Criteria
+
+- 至少完成一个 `combat prototype stage pack`
+- 至少完成一个 `scene / visual productization stage pack`
+- 后续 round 不再承担主计划设计，而只执行已冻结的产品路线
+
 ## Current Recommendation
 
 当前建议只盯住下面 4 个近程目标：
@@ -226,9 +247,9 @@
 
 因此当前更合理的近程焦点是：
 
-1. 用稳定的 `round-08` 版本作为新的 baseline
-2. 先安装提速改造包，再继续扩旗舰样本
-3. 把后续 round 粒度升级为 playable stage packs
+1. 以 `round-11` 作为新的稳定 baseline
+2. 用主计划 v2 冻结 near-production-prototype 路线
+3. 从 `round-12` 开始执行 `combat prototype stage pack`
 
 当前不建议把主要精力转向：
 
