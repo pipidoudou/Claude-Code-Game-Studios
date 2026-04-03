@@ -11,18 +11,21 @@
     "DVR-RULE-UI-003",
     "DVR-RULE-SCENE-001"
   ],
+  "pre_execution_gate": "passed",
+  "artifact_health_gate": "passed",
+  "project_rule_gate": "pending",
   "dispatch": {
     "producer": {
-      "delivery_status": "pending",
-      "capability_status": "pending"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     },
     "architect": {
-      "delivery_status": "pending",
-      "capability_status": "pending"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     },
     "ui-art": {
-      "delivery_status": "pending",
-      "capability_status": "pending"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     },
     "unity-configurer": {
       "delivery_status": "pending",
@@ -38,10 +41,8 @@
     },
     "orchestrator": {
       "delivery_status": "in_progress",
-      "capability_status": "pending"
+      "capability_status": "partially_verified"
     }
   },
-  "next_action": "Dispatch et.r13.hud.scope-freeze to producer",
-  "project_rule_gate": "pending",
-  "artifact_health_gate": "pending"
+  "next_action": "Dispatch et.r13.hud.unity-wiring to unity-configurer"
 }
