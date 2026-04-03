@@ -108,6 +108,10 @@
 | [output/agent-runs/elemental-tycoon/round-13/task-pack.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/task-pack.json) | 第十三轮任务包，聚焦 HUD 合规模块 | yes |
 | [output/agent-runs/elemental-tycoon/round-13/status.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/status.json) | 第十三轮状态摘要，等待 producer 首次派发 | yes |
 | [output/agent-runs/elemental-tycoon/round-13/run-log.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/run-log.md) | 第十三轮运行记录（模块仿真首轮） | yes |
+| [output/agent-runs/elemental-tycoon/round-13/unity-configurer-delivery.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/unity-configurer-delivery.md) | 第十三轮 Unity 交付记录，包含 Canvas/Scaler/UGUI 回读证据 | yes |
+| [output/agent-runs/elemental-tycoon/round-13/validation-report.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/validation-report.json) | 第十三轮验证报告，状态为 concerns（无阻断） | yes |
+| [output/agent-runs/elemental-tycoon/round-13/qa-playtest-report.md](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/qa-playtest-report.md) | 第十三轮 QA 报告，HUD 可读性基线通过 | yes |
+| [output/agent-runs/elemental-tycoon/round-13/reconciliation.json](/Users/_work/code/Claude-Code-Game-Studios/output/agent-runs/elemental-tycoon/round-13/reconciliation.json) | 第十三轮收敛工件，决策为 advance_module | yes |
 
 ## Source-Of-Truth Policy
 

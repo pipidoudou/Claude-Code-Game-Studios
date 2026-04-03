@@ -1,0 +1,67 @@
+{
+  "reconciliation_id": "elemental-tycoon.round-13.reconcile",
+  "source_report": "output/agent-runs/elemental-tycoon/round-13/validation-report.json",
+  "source_root_cause_level": "ui_spec",
+  "source_rules": [
+    "DVR-RULE-UI-001",
+    "DVR-RULE-UI-002",
+    "DVR-RULE-UI-003",
+    "DVR-RULE-SCENE-001"
+  ],
+  "root_cause_applied": true,
+  "decision": "advance_module",
+  "blocking_deviations": [],
+  "pattern_promoted": true,
+  "pattern_scope": [
+    "role:ui-art",
+    "role:unity-configurer",
+    "module_type:ui",
+    "rule_cluster:ui_compliance"
+  ],
+  "next_module_dispatch_ready": true,
+  "followup_tasks": [
+    {
+      "task_id": "et.r14.worldspace-readability-kickoff",
+      "role": "producer",
+      "goal": "开启 module.worldspace_readability.v1 并冻结范围",
+      "must_follow_rules": [
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "validation": [
+        {
+          "kind": "contract_diff",
+          "rule": "只覆盖 world-space 提示可读性，不回退 HUD 合规主链",
+          "source_rules": [
+            "DVR-RULE-RUNTIME-007"
+          ],
+          "blocking": true
+        }
+      ],
+      "validation_source_rules": [
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "must_not_change": [
+        "不重开主计划",
+        "不修改 SDK 与框架"
+      ],
+      "handoff_to": [
+        "architect",
+        "ui-art"
+      ],
+      "simulation_module_id": "module.worldspace_readability.v1",
+      "module_type": "ui",
+      "rule_focus": [
+        "DVR-RULE-RUNTIME-007",
+        "DVR-RULE-SAMPLE-002"
+      ],
+      "workflow_mode": "master_planned",
+      "reusable_pattern_output": [
+        "pattern.worldspace-text-readability"
+      ]
+    }
+  ],
+  "contract_updates_needed": [],
+  "user_decision_needed": false
+}

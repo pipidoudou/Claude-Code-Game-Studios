@@ -394,8 +394,8 @@ If the task is about smoke-test regression, read this next:
 
 If no newer session note overrides this file, resume from:
 
-- `elemental-tycoon` round-13 (`module.screen_hud_compliance.v1`) dispatch
-- next concrete task: dispatch `et.r13.hud.scope-freeze` to producer, then close execution/validation/QA/reconciliation for this module round
+- `elemental-tycoon` round-13 completed (`module.screen_hud_compliance.v1`)
+- next concrete task: dispatch `et.r14.worldspace-readability-kickoff` and keep module-mode four-artifact closure
 - keep `coin-collection` available for smoke-test and checker regression only
 
 ## Auto-Generated Runtime Snapshot

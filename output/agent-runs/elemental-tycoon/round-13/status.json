@@ -1,7 +1,7 @@
 {
   "feature": "elemental-tycoon",
   "round": "round-13",
-  "status": "in_progress",
+  "status": "completed",
   "simulation_module_id": "module.screen_hud_compliance.v1",
   "module_type": "ui",
   "workflow_mode": "master_planned",
@@ -13,7 +13,7 @@
   ],
   "pre_execution_gate": "passed",
   "artifact_health_gate": "passed",
-  "project_rule_gate": "pending",
+  "project_rule_gate": "passed",
   "dispatch": {
     "producer": {
       "delivery_status": "completed",
@@ -28,21 +28,22 @@
       "capability_status": "verified"
     },
     "unity-configurer": {
-      "delivery_status": "pending",
-      "capability_status": "pending"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     },
     "review-checker": {
-      "delivery_status": "pending",
-      "capability_status": "pending"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     },
     "qa-tester": {
-      "delivery_status": "pending",
-      "capability_status": "pending"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     },
     "orchestrator": {
-      "delivery_status": "in_progress",
-      "capability_status": "partially_verified"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     }
   },
-  "next_action": "Dispatch et.r13.hud.unity-wiring to unity-configurer"
+  "next_action": "Dispatch et.r14.worldspace-readability-kickoff to producer",
+  "pre_reconciliation_gate": "passed"
 }

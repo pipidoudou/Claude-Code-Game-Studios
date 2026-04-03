@@ -1,0 +1,159 @@
+{
+  "report_id": "elemental-tycoon.round-13.validation",
+  "feature": "elemental-tycoon",
+  "phase": "round-13",
+  "simulation_module_id": "module.screen_hud_compliance.v1",
+  "module_type": "ui",
+  "rule_focus": [
+    "DVR-RULE-UI-001",
+    "DVR-RULE-UI-002",
+    "DVR-RULE-UI-003",
+    "DVR-RULE-SCENE-001"
+  ],
+  "workflow_mode": "master_planned",
+  "reusable_pattern_output": [
+    "pattern.canvas-hud-compliance",
+    "pattern.creator-ui-safe-zone-layout"
+  ],
+  "source_contract": "docs/elemental-tycoon-simulation-master-contract.md",
+  "source_task_pack": "output/agent-runs/elemental-tycoon/round-13/task-pack.json",
+  "first_pass_rule_result": {
+    "status": "partial",
+    "notes": [
+      "首次实装已命中 Canvas/Scaler 主规则。",
+      "仍存在历史 TextMesh 节点兼容项，需要持续观察。"
+    ]
+  },
+  "repeat_violation_from_previous_modules": [],
+  "summary": {
+    "status": "concerns",
+    "blocking_count": 0,
+    "non_blocking_count": 1,
+    "passed_count": 4,
+    "notes": [
+      "HUD 合规主链路已建立，可进入下一模块。"
+    ]
+  },
+  "root_cause": {
+    "level": "ui_spec",
+    "judgement": "当前剩余问题属于历史显示路径兼容项，不是阻断性实现缺失。",
+    "preconditions_checked": [
+      "Canvas 组件已存在",
+      "CanvasScaler 参数可回读",
+      "UGUI 文本节点已存在"
+    ],
+    "why_not_lower_level": [
+      "未出现框架初始化或场景根对象缺失问题"
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "et.r13.ui.canvas-ugui",
+      "kind": "mcp_readback",
+      "target": "ET_HUDRoot Canvas + UGUI",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "Canvas/CanvasScaler/GraphicRaycaster 已挂载",
+        "ScreenHUD 下存在 UGUI Text 节点"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r13.hud.unity-wiring"
+      ],
+      "related_contract_sections": [
+        "Required Metadata Contract"
+      ]
+    },
+    {
+      "check_id": "et.r13.ui.scaler-config",
+      "kind": "mcp_readback",
+      "target": "CanvasScaler configuration",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "referenceResolution=1170x2532",
+        "screenMatchMode=MatchWidthOrHeight"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r13.hud.unity-wiring"
+      ],
+      "related_contract_sections": [
+        "Rule-Mapping Contract"
+      ]
+    },
+    {
+      "check_id": "et.r13.ui.creator-layer-safe-zone",
+      "kind": "manual",
+      "target": "creator UI overlap risk",
+      "status": "warn",
+      "blocking": false,
+      "evidence": [
+        "已设置固定 top-left 聚合区",
+        "仍需在后续模块继续验证多分辨率遮挡"
+      ],
+      "violated_rules": [
+        "DVR-RULE-UI-003"
+      ],
+      "related_task_ids": [
+        "et.r13.hud.implementation",
+        "et.r13.hud.unity-wiring"
+      ],
+      "related_contract_sections": [
+        "Cross-Domain Boundary Contract"
+      ]
+    },
+    {
+      "check_id": "et.r13.scene.baseline",
+      "kind": "mcp_readback",
+      "target": "DouyinWorldRoot uniqueness",
+      "status": "pass",
+      "blocking": false,
+      "evidence": [
+        "ElementalTycoonRound13 场景基线完整"
+      ],
+      "violated_rules": [],
+      "related_task_ids": [
+        "et.r13.hud.unity-wiring"
+      ],
+      "related_contract_sections": [
+        "Must-Not-Change Contract"
+      ]
+    }
+  ],
+  "deviations": [
+    {
+      "deviation_id": "et.r13.dev.legacy-textmesh-still-present",
+      "severity": "medium",
+      "kind": "validation_gap",
+      "description": "ET_HUDRoot 下历史 TextMesh 子节点仍保留，可能引入 UI 语义混用风险。",
+      "source": "manual",
+      "root_cause_level": "ui_spec",
+      "violated_rules": [
+        "DVR-RULE-UI-003"
+      ],
+      "related_task_ids": [
+        "et.r13.hud.unity-wiring"
+      ],
+      "related_targets": [
+        "ET_HUDRoot/CurrencyText",
+        "ET_HUDRoot/PrimaryElementText",
+        "ET_HUDRoot/ObjectiveText"
+      ],
+      "blocking": false
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "et.r14.ui.textmesh-deprecation-check",
+      "owner_role": "ui-art",
+      "goal": "在下一模块中完成历史 TextMesh HUD 路径去语义化或退役策略。",
+      "addresses": [
+        "et.r13.dev.legacy-textmesh-still-present"
+      ],
+      "priority": "p1",
+      "blocking": false
+    }
+  ]
+}
