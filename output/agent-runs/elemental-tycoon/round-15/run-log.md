@@ -39,15 +39,14 @@
 - first-pass rule result: `partial`
 - blocker count: `0`
 
-## Pending QA
+## QA Update 2026-04-04
 
-- waiting for user runtime validation:
-  - visible replacement result
-  - no main-path regression
+- 用户运行态验证成功
+- Arena / Sentinel 占位替换可见，主路径无回归
 
-## Reconciliation Snapshot
+## Reconciliation
 
-- decision: `await_runtime_validation`
-- pattern_promoted: `false`
-- next_module_dispatch_ready: `false`
-- next_action: `User runtime validation for round-15 art placeholder replacement`
+- decision: `advance_module`
+- pattern_promoted: `true`
+- next_module_dispatch_ready: `true`
+- next_action: `Dispatch et.r16.netspawn-sync-kickoff to producer`

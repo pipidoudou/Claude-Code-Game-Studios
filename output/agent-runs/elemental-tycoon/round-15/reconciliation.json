@@ -1,64 +1,76 @@
 {
   "reconciliation_id": "elemental-tycoon.round-15.reconcile",
   "source_report": "output/agent-runs/elemental-tycoon/round-15/validation-report.json",
-  "source_root_cause_level": "validation_gap",
+  "source_root_cause_level": "none",
   "source_rules": [
     "DVR-RULE-SCENE-001",
     "DVR-RULE-MCP-REF-001",
     "DVR-RULE-MCP-REF-002"
   ],
   "root_cause_applied": true,
-  "decision": "await_runtime_validation",
+  "decision": "advance_module",
   "blocking_deviations": [],
-  "pattern_promoted": false,
+  "pattern_promoted": true,
   "pattern_scope": [
     "role:technical-artist",
     "role:unity-configurer",
     "module_type:art_pipeline",
     "rule_cluster:placeholder_replacement"
   ],
-  "next_module_dispatch_ready": false,
+  "next_module_dispatch_ready": true,
   "followup_tasks": [
     {
-      "task_id": "et.r15.runtime-user-playtest-confirm",
-      "role": "qa-tester",
-      "goal": "完成运行态确认并回写 round-15 QA 结果",
+      "task_id": "et.r16.netspawn-sync-kickoff",
+      "role": "producer",
+      "goal": "开启 module.netspawn_sync.v1 并冻结网络对象与同步范围",
       "must_follow_rules": [
-        "DVR-RULE-SCENE-001"
+        "DVR-RULE-SPAWN-001",
+        "DVR-RULE-NET-001",
+        "DVR-RULE-NET-002",
+        "DVR-RULE-SYNC-001",
+        "DVR-RULE-SYNC-002"
       ],
       "validation": [
         {
-          "kind": "manual",
-          "rule": "用户确认占位替换可见且主路径稳定",
+          "kind": "contract_diff",
+          "rule": "只覆盖 netspawn/sync 模块，不回改已收口 art_pipeline 模块",
           "source_rules": [
-            "DVR-RULE-SCENE-001"
+            "DVR-RULE-SPAWN-001"
           ],
           "blocking": true
         }
       ],
       "validation_source_rules": [
-        "DVR-RULE-SCENE-001"
+        "DVR-RULE-SPAWN-001",
+        "DVR-RULE-NET-001",
+        "DVR-RULE-NET-002",
+        "DVR-RULE-SYNC-001",
+        "DVR-RULE-SYNC-002"
       ],
       "must_not_change": [
-        "不新增模块",
+        "不重开主计划",
         "不修改 SDK 与框架"
       ],
       "handoff_to": [
-        "orchestrator"
+        "architect",
+        "lua-programmer",
+        "unity-configurer"
       ],
-      "simulation_module_id": "module.art_placeholder_replacement.v1",
-      "module_type": "art_pipeline",
+      "simulation_module_id": "module.netspawn_sync.v1",
+      "module_type": "unity_network",
       "rule_focus": [
-        "DVR-RULE-SCENE-001",
-        "DVR-RULE-MCP-REF-001",
-        "DVR-RULE-MCP-REF-002"
+        "DVR-RULE-SPAWN-001",
+        "DVR-RULE-NET-001",
+        "DVR-RULE-NET-002",
+        "DVR-RULE-SYNC-001",
+        "DVR-RULE-SYNC-002"
       ],
       "workflow_mode": "master_planned",
       "reusable_pattern_output": [
-        "pattern.art-placeholder-replacement-safety"
+        "pattern.netspawn-sync-ownership-guard"
       ]
     }
   ],
   "contract_updates_needed": [],
-  "user_decision_needed": true
+  "user_decision_needed": false
 }

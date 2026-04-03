@@ -1,7 +1,7 @@
 {
   "feature": "elemental-tycoon",
   "round": "round-15",
-  "status": "in_progress",
+  "status": "completed",
   "simulation_module_id": "module.art_placeholder_replacement.v1",
   "module_type": "art_pipeline",
   "workflow_mode": "master_planned",
@@ -35,14 +35,14 @@
       "capability_status": "verified"
     },
     "qa-tester": {
-      "delivery_status": "pending",
-      "capability_status": "pending"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     },
     "orchestrator": {
-      "delivery_status": "in_progress",
-      "capability_status": "partially_verified"
+      "delivery_status": "completed",
+      "capability_status": "verified"
     }
   },
-  "next_action": "User runtime validation for round-15 art placeholder replacement",
-  "pre_reconciliation_gate": "pending"
+  "next_action": "Dispatch et.r16.netspawn-sync-kickoff to producer",
+  "pre_reconciliation_gate": "passed"
 }
